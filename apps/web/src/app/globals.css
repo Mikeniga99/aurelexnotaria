@@ -157,7 +157,7 @@ h1, h2, h3 {
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -168,7 +168,7 @@ h1, h2, h3 {
 @keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateX(-40px);
+    transform: translateX(-14px);
   }
   to {
     opacity: 1;
@@ -179,7 +179,7 @@ h1, h2, h3 {
 @keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(40px);
+    transform: translateX(14px);
   }
   to {
     opacity: 1;
@@ -190,45 +190,41 @@ h1, h2, h3 {
 @keyframes blurFocus {
   from {
     opacity: 0;
-    filter: blur(12px);
-    transform: scale(0.97);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    filter: blur(0);
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes pulseSubtle {
   0%, 100% {
-    opacity: 0.5;
-    transform: scale(1);
+    opacity: 0.75;
   }
   50% {
-    opacity: 0.85;
-    transform: scale(1.04);
+    opacity: 0.9;
   }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-slide-left {
-  animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-slide-right {
-  animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-blur-focus {
-  animation: blurFocus 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: blurFocus 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-pulse-glow {
-  animation: pulseSubtle 4s ease-in-out infinite;
+  animation: pulseSubtle 6s ease-in-out infinite;
 }
 
 /* ═══════════════════════════════════════
@@ -295,11 +291,11 @@ h1, h2, h3 {
    Régit la cinétique typographique selon la hiérarchie visuelle
 ═══════════════════════════════════════ */
 
-/* 1. Grands Titres : Masked Editorial Rise (Apple WWDC Display) */
+/* 1. Grands Titres : Masked Editorial Rise */
 @keyframes editorialMaskUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 36px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   100% {
     opacity: 1;
@@ -307,149 +303,140 @@ h1, h2, h3 {
   }
 }
 
-/* 2. Paragraphes & Sous-titres : Lens Focus (Défloutage optique d'encre) */
+/* 2. Paragraphes & Sous-titres : Douce apparition sans flou */
 @keyframes lensFocusIn {
   0% {
     opacity: 0;
-    filter: blur(6px);
-    transform: translate3d(0, 14px, 0);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* 3. Glissement Latéral Soyeux Droite -> Centre (Silk Glide Right - Damping 1.0) */
-@keyframes silkGlideRight {
-  0% {
-    opacity: 0;
-    transform: translate3d(40px, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* 4. Glissement Latéral Soyeux Gauche -> Centre (Silk Glide Left) */
-@keyframes silkGlideLeft {
-  0% {
-    opacity: 0;
-    transform: translate3d(-40px, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* 5. Cartes & Modules : Élévation Ambiante (Ambient Card Float) */
-@keyframes ambientCardFloat {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-/* 6. Surtitres & Badges : Expansion Typographique & Fil doré */
-@keyframes eyebrowExpand {
-  0% {
-    opacity: 0;
-    letter-spacing: 0.12em;
     transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
-    letter-spacing: 0.25em;
     transform: translate3d(0, 0, 0);
   }
 }
 
-/* 7. Citations & Témoignages : Editorial Unfold */
+/* 3. Glissement Latéral Doux Droite -> Centre */
+@keyframes silkGlideRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 4. Glissement Latéral Doux Gauche -> Centre */
+@keyframes silkGlideLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 5. Cartes & Modules : Élévation légère */
+@keyframes ambientCardFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 6. Surtitres & Badges */
+@keyframes eyebrowExpand {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 7. Citations & Témoignages */
 @keyframes quoteUnfold {
   0% {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.98);
-    filter: blur(4px);
+    transform: translate3d(0, 10px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-/* 8. Chiffres & Compteurs : Counter Reveal */
+/* 8. Chiffres & Compteurs */
 @keyframes counterReveal {
   0% {
     opacity: 0;
-    transform: translate3d(0, 20px, 0) scale(0.92);
+    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-/* Base d'initialisation et déclenchement sans à-coups */
+/* Base d'initialisation et déclenchement fluide sans clignotement */
 .reveal-init {
   opacity: 0;
-  visibility: hidden;
-  will-change: transform, opacity;
 }
 
 .reveal-visible {
-  visibility: visible;
-  animation-fill-mode: forwards;
-  animation-duration: 0.8s;
+  animation-fill-mode: both;
+  animation-duration: 0.42s;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Classes utilitaires modulaires */
 .anim-title-rise {
   animation-name: editorialMaskUp;
-  animation-duration: 0.85s;
+  animation-duration: 0.45s;
 }
 
 .anim-lens-focus {
   animation-name: lensFocusIn;
-  animation-duration: 0.75s;
+  animation-duration: 0.4s;
 }
 
 .anim-silk-right {
   animation-name: silkGlideRight;
-  animation-duration: 0.8s;
+  animation-duration: 0.42s;
 }
 
 .anim-silk-left {
   animation-name: silkGlideLeft;
-  animation-duration: 0.8s;
+  animation-duration: 0.42s;
 }
 
 .anim-card-float {
   animation-name: ambientCardFloat;
-  animation-duration: 0.75s;
+  animation-duration: 0.4s;
 }
 
 .anim-eyebrow {
   animation-name: eyebrowExpand;
-  animation-duration: 0.7s;
+  animation-duration: 0.35s;
 }
 
 .anim-quote {
   animation-name: quoteUnfold;
-  animation-duration: 0.85s;
+  animation-duration: 0.45s;
 }
 
 .anim-counter {
   animation-name: counterReveal;
-  animation-duration: 0.7s;
+  animation-duration: 0.38s;
 }
 
 /* ═══════════════════════════════════════

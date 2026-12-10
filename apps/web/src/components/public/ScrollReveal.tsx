@@ -37,9 +37,9 @@ export function ScrollReveal({
   duration,
   className = '',
   as: Component = 'div',
-  threshold = [0, 0.08],
-  rootMargin = '-15px 0px -15px 0px',
-  once = false, // Répète l'animation à chaque passage (haut & bas)
+  threshold = 0.05,
+  rootMargin = '0px 0px -20px 0px',
+  once = true,
 }: ScrollRevealProps) {
   const elementRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -55,17 +55,13 @@ export function ScrollReveal({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Déclenche l'animation dès que l'élément pénètre dans le viewport (vers le bas comme vers le haut)
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.06) {
+        if (entry.isIntersecting) {
           setIsVisible(true);
           if (once) {
             observer.unobserve(node);
           }
-        } else if (!entry.isIntersecting || entry.intersectionRatio <= 0.01) {
-          // Se réinitialise silencieusement dès qu'il sort du champ de vision
-          if (!once) {
-            setIsVisible(false);
-          }
+        } else if (!once) {
+          setIsVisible(false);
         }
       },
       {
@@ -103,8 +99,10 @@ export function ScrollReveal({
     ? `reveal-visible ${variantClassMap[variant]}`
     : 'reveal-init';
 
+  const effectiveDelay = delay > 0 ? Math.min(Math.round(delay * 0.4), 150) : 0;
+
   const style: React.CSSProperties = {
-    animationDelay: delay > 0 ? `${delay}ms` : undefined,
+    animationDelay: effectiveDelay > 0 ? `${effectiveDelay}ms` : undefined,
     animationDuration: duration ? `${duration}s` : undefined,
   };
 
