@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { useTranslations, useLocale } from 'next-intl';
-import { Phone, Mail, MapPin, Linkedin, Youtube, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, Facebook, Linkedin, Youtube, Instagram, ShieldCheck } from 'lucide-react';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -144,7 +144,16 @@ export function Footer() {
             {/* Réseaux sociaux */}
             <div className="flex items-center gap-3 pt-3">
               <a
-                href="https://linkedin.com"
+                href="https://www.facebook.com/share/1MQyhaPQRG/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href="https://fr.linkedin.com/company/notaires-de-france"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
@@ -153,13 +162,33 @@ export function Footer() {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href="https://youtube.com"
+                href="https://x.com/Notaires_CSN?fbclid=IwVERDUAWH6C1leHRuA2FlbQIxMABwZG9mAWZkaWQWUT1WMwTRYEYLsJfb2ZRq5X_SJd6JMnNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR_rw6ny9ZkWOiR4DmD8F12ZrSK6g-zgnYSx3A7GYL4gNMpYHs0TfrWSCz_VQQ_aem_U4c5AFktSCWI5D-Jaiq9Nw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
+                aria-label="X"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.youtube.com/user/NotairesdeFrance1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
                 aria-label="YouTube"
               >
                 <Youtube className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/notairesdefrance_?gwpx=MTdwb3NhcjJlcTZ1bw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
             </div>
           </div>
