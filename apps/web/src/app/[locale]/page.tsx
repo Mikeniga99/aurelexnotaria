@@ -140,13 +140,6 @@ export default async function HomePage({
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
           <div className="max-w-2xl space-y-6">
-            <ScrollReveal variant="eyebrow" delay={40}>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#D4B483] uppercase">
-                <Scale className="w-4 h-4" />
-                <span>{tHero('badge')}</span>
-              </div>
-            </ScrollReveal>
-
             <ScrollReveal variant="title" delay={80}>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
                 Aurelex Notaires
