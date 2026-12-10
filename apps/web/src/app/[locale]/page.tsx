@@ -235,7 +235,7 @@ export default async function HomePage({
               <ScrollReveal variant="glide-left">
                 <div className="relative aspect-[4/5] max-h-[500px] overflow-hidden rounded-3xl shadow-xl border border-slate-200 bg-white">
                   <Image
-                    src="/images/etude_paris.jpg"
+                    src="/images/etude_paris_realiste.jpg"
                     alt="Immeuble de l’office notarial Aurelex Notaires à Paris"
                     fill
                     className="object-cover object-center"
