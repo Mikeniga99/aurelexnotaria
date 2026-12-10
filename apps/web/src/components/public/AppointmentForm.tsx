@@ -120,11 +120,15 @@ export function AppointmentForm() {
       {/* Row 1: Nom & Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
+          <label htmlFor="appt-fullName" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
             {t('fullName')} *
           </label>
           <input
+            id="appt-fullName"
             type="text"
+            autoComplete="name"
+            aria-invalid={Boolean(errors.fullName)}
+            aria-describedby={errors.fullName ? 'appt-fullName-err' : undefined}
             placeholder="Ex : Me ou M. Fleury ACHILLE"
             {...register('fullName')}
             className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-blue-100 ${
@@ -132,16 +136,21 @@ export function AppointmentForm() {
             }`}
           />
           {errors.fullName && (
-            <p className="text-xs text-red-600 font-semibold mt-1">{errors.fullName.message}</p>
+            <p id="appt-fullName-err" role="alert" className="text-xs text-red-600 font-semibold mt-1">{errors.fullName.message}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
+          <label htmlFor="appt-email" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
             {t('email')} *
           </label>
           <input
+            id="appt-email"
             type="email"
+            autoComplete="email"
+            inputMode="email"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'appt-email-err' : undefined}
             placeholder="fleury.achille@exemple.fr"
             {...register('email')}
             className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-blue-100 ${
@@ -149,7 +158,7 @@ export function AppointmentForm() {
             }`}
           />
           {errors.email && (
-            <p className="text-xs text-red-600 font-semibold mt-1">{errors.email.message}</p>
+            <p id="appt-email-err" role="alert" className="text-xs text-red-600 font-semibold mt-1">{errors.email.message}</p>
           )}
         </div>
       </div>
@@ -157,11 +166,16 @@ export function AppointmentForm() {
       {/* Row 2: Téléphone & Motif */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
+          <label htmlFor="appt-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
             {t('phone')} *
           </label>
           <input
+            id="appt-phone"
             type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'appt-phone-err' : undefined}
             placeholder="01 42 68 00 00"
             {...register('phone')}
             className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-blue-100 ${
@@ -169,15 +183,17 @@ export function AppointmentForm() {
             }`}
           />
           {errors.phone && (
-            <p className="text-xs text-red-600 font-semibold mt-1">{errors.phone.message}</p>
+            <p id="appt-phone-err" role="alert" className="text-xs text-red-600 font-semibold mt-1">{errors.phone.message}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
+          <label htmlFor="appt-motif" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
             {t('motif')} *
           </label>
           <select
+            id="appt-motif"
+            aria-invalid={Boolean(errors.motif)}
             {...register('motif')}
             className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-slate-950 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-700"
           >

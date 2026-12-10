@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 import { prisma } from '@/lib/prisma';
 import { FALLBACK_ARTICLES } from '../page';
 
@@ -76,6 +77,13 @@ export default async function ArticleDetailPage({
   return (
     <div className="bg-[#F8FAFC] text-slate-900 pt-32 pb-20">
       <article className="max-w-3xl mx-auto px-5 sm:px-8 space-y-8">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { label: isEn ? 'Insights' : 'Actualités', href: '/actualites' },
+            { label: article.title },
+          ]}
+        />
         <Link
           href="/actualites"
           className="inline-flex items-center gap-2 text-xs font-bold text-[#0B1938] hover:text-blue-700 transition-colors"

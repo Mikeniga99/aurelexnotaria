@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { NotaryFeeSimulator } from '@/components/public/NotaryFeeSimulator';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+import { PrepareAppointmentSection } from '@/components/public/PrepareAppointmentSection';
+import { NotarialFaqSection } from '@/components/public/NotarialFaqSection';
 
 export async function generateMetadata({
   params,
@@ -61,28 +63,28 @@ export default async function HomePage({
       sub: isEn ? 'Marriage, gifts, inheritance' : 'Mariage, donation, succession',
       img: '/images/domaine_famille.jpg',
       icon: Users,
-      href: '/expertises',
+      href: '/expertises#famille',
     },
     {
       title: tExp('realEstate'),
       sub: isEn ? 'Acquisitions, sales, leases' : 'Achat, vente, bail commercial',
       img: '/images/domaine_immobilier.jpg',
       icon: Home,
-      href: '/expertises',
+      href: '/expertises#immobilier',
     },
     {
       title: tExp('wealth'),
       sub: isEn ? 'Tax strategy & asset transfer' : 'Transmission & fiscalité',
       img: '/images/domaine_patrimoine.jpg',
       icon: Shield,
-      href: '/expertises',
+      href: '/expertises#patrimoine',
     },
     {
       title: tExp('business'),
       sub: isEn ? 'Incorporation, M&A, Dutreil' : 'Création, cession, Pacte Dutreil',
       img: '/images/domaine_entreprise.jpg',
       icon: Briefcase,
-      href: '/expertises',
+      href: '/expertises#affaires',
     },
     {
       title: isEn ? 'Dedicated Counsel' : 'Conseil personnalisé',
@@ -131,6 +133,7 @@ export default async function HomePage({
             src="/images/arriere_grand_ecran.jpg"
             alt="Office Notarial Aurelex Notaires Paris"
             fill
+            sizes="100vw"
             className="object-cover object-center"
             priority
           />
@@ -194,11 +197,12 @@ export default async function HomePage({
                       src={card.img}
                       alt={card.title}
                       fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
-                  <div className="-mt-5 mx-auto w-10 h-10 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center relative z-10 text-slate-700 group-hover:text-[#D4B483] group-hover:border-[#D4B483] transition-colors">
+                  <div className="-mt-5 mx-auto w-10 h-10 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center relative z-10 text-slate-700 group-hover:text-[#8A6D3B] group-hover:border-[#D4B483] transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
 
@@ -214,7 +218,7 @@ export default async function HomePage({
 
                     <Link
                       href={card.href}
-                      className="text-xs font-bold text-slate-700 hover:text-[#B08D55] inline-flex items-center justify-center gap-1 mt-3 transition-colors pt-1"
+                      className="text-xs font-bold text-slate-700 hover:text-[#8A6D3B] inline-flex items-center justify-center gap-1 mt-3 transition-colors pt-1"
                     >
                       <span>{tExp('viewDetail')}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -238,6 +242,7 @@ export default async function HomePage({
                     src="/images/etude_paris_realiste.jpg"
                     alt="Immeuble de l’office notarial Aurelex Notaires à Paris"
                     fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-center"
                   />
                 </div>
@@ -246,7 +251,7 @@ export default async function HomePage({
 
             <div className="lg:col-span-4 space-y-5">
               <ScrollReveal variant="eyebrow" delay={40}>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#B08D55]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#8A6D3B]">
                   {tAbout('badge')}
                 </span>
               </ScrollReveal>
@@ -286,7 +291,7 @@ export default async function HomePage({
                 return (
                   <ScrollReveal key={idx} variant="counter" delay={idx * 50}>
                     <div className="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:border-[#D4B483]/60 transition-colors">
-                      <div className="w-11 h-11 rounded-xl bg-[#F9F5EE] text-[#B08D55] flex items-center justify-center shrink-0">
+                      <div className="w-11 h-11 rounded-xl bg-[#F9F5EE] text-[#8A6D3B] flex items-center justify-center shrink-0">
                         <IconComp className="w-5 h-5" />
                       </div>
                       <span className="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
@@ -355,6 +360,7 @@ export default async function HomePage({
                     src="/images/domaine_patrimoine.jpg"
                     alt={isEn ? 'Notarial deed signing' : 'Signature d’acte notarié'}
                     fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F]/40 via-transparent to-transparent" />
@@ -395,6 +401,12 @@ export default async function HomePage({
           </ScrollReveal>
         </div>
       </section>
+
+      {/* ── PRÉPARER VOTRE RENDEZ-VOUS (PIÈCES À RÉUNIR) ── */}
+      <PrepareAppointmentSection isEn={isEn} />
+
+      {/* ── FAQ NOTARIALE ── */}
+      <NotarialFaqSection isEn={isEn} />
 
       {/* ── BANNIÈRE CTA ── */}
       <section className="py-14 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">

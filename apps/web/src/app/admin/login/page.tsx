@@ -224,13 +224,16 @@ function AuthContent() {
         {mode === 'login' && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+              <label htmlFor="login-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                 Adresse e-mail
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
+                  id="login-email"
                   type="email"
+                  autoComplete="email"
+                  inputMode="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -241,13 +244,15 @@ function AuthContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+              <label htmlFor="login-password" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                 Mot de passe
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
+                  id="login-password"
                   type="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -283,13 +288,15 @@ function AuthContent() {
           <form onSubmit={handleRegister} className="space-y-3.5">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                <label htmlFor="reg-firstName" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
                   Prénom
                 </label>
                 <div className="relative">
                   <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                   <input
+                    id="reg-firstName"
                     type="text"
+                    autoComplete="given-name"
                     required
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
@@ -300,11 +307,13 @@ function AuthContent() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                <label htmlFor="reg-lastName" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
                   Nom
                 </label>
                 <input
+                  id="reg-lastName"
                   type="text"
+                  autoComplete="family-name"
                   required
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
@@ -315,13 +324,16 @@ function AuthContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
+              <label htmlFor="reg-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
                 Adresse e-mail
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
+                  id="reg-email"
                   type="email"
+                  autoComplete="email"
+                  inputMode="email"
                   required
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
@@ -332,13 +344,15 @@ function AuthContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
+              <label htmlFor="reg-password" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
                 Mot de passe (8 caractères min.)
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
+                  id="reg-password"
                   type="password"
+                  autoComplete="new-password"
                   required
                   minLength={8}
                   value={regPassword}

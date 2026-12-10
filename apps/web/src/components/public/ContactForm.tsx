@@ -81,37 +81,49 @@ export function ContactForm() {
       )}
 
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
+        <label htmlFor="contact-fullName" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
           {t('fullName')} *
         </label>
         <input
+          id="contact-fullName"
           type="text"
+          autoComplete="name"
+          aria-invalid={Boolean(errors.fullName)}
+          aria-describedby={errors.fullName ? 'contact-fullName-err' : undefined}
           placeholder="Fleury ACHILLE"
           {...register('fullName')}
           className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all outline-none focus:ring-4 focus:ring-blue-100 ${
             errors.fullName ? 'border-red-500' : 'border-slate-300 focus:border-blue-700'
           }`}
         />
-        {errors.fullName && <p className="text-xs text-red-600 font-semibold mt-1">{errors.fullName.message}</p>}
+        {errors.fullName && <p id="contact-fullName-err" role="alert" className="text-xs text-red-600 font-semibold mt-1">{errors.fullName.message}</p>}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Email *</label>
+          <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Email *</label>
           <input
+            id="contact-email"
             type="email"
+            autoComplete="email"
+            inputMode="email"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'contact-email-err' : undefined}
             placeholder="fleury.achille@exemple.fr"
             {...register('email')}
             className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all outline-none focus:ring-4 focus:ring-blue-100 ${
               errors.email ? 'border-red-500' : 'border-slate-300 focus:border-blue-700'
             }`}
           />
-          {errors.email && <p className="text-xs text-red-600 font-semibold mt-1">{errors.email.message}</p>}
+          {errors.email && <p id="contact-email-err" role="alert" className="text-xs text-red-600 font-semibold mt-1">{errors.email.message}</p>}
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Téléphone (facultatif)</label>
+          <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Téléphone (facultatif)</label>
           <input
+            id="contact-phone"
             type="tel"
+            autoComplete="tel"
+            inputMode="tel"
             placeholder="01 42 68 00 00"
             {...register('phone')}
             className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-700"
@@ -120,29 +132,35 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">{t('subject')} *</label>
+        <label htmlFor="contact-subject" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">{t('subject')} *</label>
         <input
+          id="contact-subject"
           type="text"
+          aria-invalid={Boolean(errors.subject)}
+          aria-describedby={errors.subject ? 'contact-subject-err' : undefined}
           placeholder="Ex : Demande de renseignements - Succession"
           {...register('subject')}
           className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all outline-none focus:ring-4 focus:ring-blue-100 ${
             errors.subject ? 'border-red-500' : 'border-slate-300 focus:border-blue-700'
           }`}
         />
-        {errors.subject && <p className="text-xs text-red-600 font-semibold mt-1">{errors.subject.message}</p>}
+        {errors.subject && <p id="contact-subject-err" role="alert" className="text-xs text-red-600 font-semibold mt-1">{errors.subject.message}</p>}
       </div>
 
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">{t('message')} *</label>
+        <label htmlFor="contact-message" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">{t('message')} *</label>
         <textarea
+          id="contact-message"
           rows={5}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'contact-message-err' : undefined}
           placeholder="Votre message à l'attention de nos notaires..."
           {...register('message')}
           className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-700 resize-none ${
             errors.message ? 'border-red-500' : 'border-slate-300'
           }`}
         />
-        {errors.message && <p className="text-xs text-red-600 font-semibold mt-1">{errors.message.message}</p>}
+        {errors.message && <p id="contact-message-err" role="alert" className="text-xs text-red-600 font-semibold mt-1">{errors.message.message}</p>}
       </div>
 
       <button

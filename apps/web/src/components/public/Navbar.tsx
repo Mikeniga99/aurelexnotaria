@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/routing';
 import { Calendar, Search, Menu, X, ArrowRight, User, UserPlus, LogOut, LayoutDashboard, Globe } from 'lucide-react';
+import { QuickSearchModal } from './QuickSearchModal';
 
 interface SessionUser {
   firstName: string;
@@ -19,8 +20,20 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [sessionUser, setSessionUser] = useState<SessionUser | null>(null);
   const [sessionChecked, setSessionChecked] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Vérification session au montage
   useEffect(() => {
@@ -196,14 +209,15 @@ export function Navbar() {
               <span>{t('appointment')}</span>
             </a>
 
-            <a
-              href={`/${locale}/#simulateur`}
-              onClick={handleNavClick('/#simulateur')}
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
               className="hidden xl:flex w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 items-center justify-center text-white/90 hover:text-white transition-all duration-200 hover:scale-105 active:scale-[0.94] cursor-pointer shrink-0"
-              title={t('simulator')}
+              title={locale === 'en' ? 'Quick search (Ctrl+K)' : 'Recherche rapide (Ctrl+K)'}
+              aria-label={locale === 'en' ? 'Quick search' : 'Recherche rapide'}
             >
               <Search className="w-3.5 h-3.5" />
-            </a>
+            </button>
 
             {/* Boutons selon l'état de session */}
             {sessionChecked && sessionUser ? (
@@ -350,6 +364,7 @@ export function Navbar() {
           </div>
         </div>
       )}
+      <QuickSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} locale={locale} />
     </header>
   );
 }

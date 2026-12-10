@@ -95,6 +95,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/#faq" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
+                  FAQ
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
                   {tNav('contact')}
                 </Link>

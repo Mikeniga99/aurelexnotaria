@@ -5,6 +5,7 @@ import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { ShieldCheck, Award, Users, Building2, CheckCircle2, Scale, Calendar, ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 
 export async function generateMetadata({
   params,
@@ -66,7 +67,8 @@ export default function AboutPage() {
 
       {/* ── NARRATIVE ── */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+          <Breadcrumbs items={[{ label: t('badge') }]} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
             {/* Carte institutionnelle de prestige */}

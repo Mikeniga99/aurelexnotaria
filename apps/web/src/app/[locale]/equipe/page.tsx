@@ -5,6 +5,7 @@ import { Link } from '@/i18n/routing';
 import { getTranslations } from 'next-intl/server';
 import { Mail, Calendar, Phone } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 import { prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
@@ -138,7 +139,8 @@ export default async function TeamPage({
       </section>
 
       <section className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+          <Breadcrumbs locale={locale} items={[{ label: isEn ? 'Our Team' : 'L’Équipe' }]} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {members.map((member, idx) => (
               <ScrollReveal key={idx} variant="card" delay={idx * 50} className="h-full">

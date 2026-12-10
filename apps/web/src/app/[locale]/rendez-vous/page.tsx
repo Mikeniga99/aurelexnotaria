@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { AppointmentForm } from '@/components/public/AppointmentForm';
 import { Calendar, Clock, Video, Phone } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 
 export async function generateMetadata({
   params,
@@ -59,7 +60,8 @@ export default function AppointmentPage() {
 
       {/* ── CORPS DE PAGE ── */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+          <Breadcrumbs items={[{ label: t('title') }]} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
             {/* Infos pratiques */}

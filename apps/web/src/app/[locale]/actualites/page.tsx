@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { Calendar, ArrowRight, Clock } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 import { prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
@@ -163,7 +164,8 @@ export default async function NewsPage({
       </section>
 
       <section className="py-16 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+          <Breadcrumbs locale={locale} items={[{ label: isEn ? 'Insights' : 'Actualités' }]} />
           <ScrollReveal variant="eyebrow" delay={40}>
             <div className="inline-flex items-center gap-2 bg-[#F9F5EE] text-[#0B1938] border border-[#D4B483]/50 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-8">
               <span>{isEn ? 'Featured Publication' : 'Publication à la Une'}</span>

@@ -5,6 +5,7 @@ import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { Building, HeartHandshake, Briefcase, TrendingUp, Globe2, Calendar, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 
 export async function generateMetadata({
   params,
@@ -27,6 +28,7 @@ export default function ExpertisesPage() {
 
   const expertises = [
     {
+      id: 'immobilier',
       icon: Building,
       img: '/images/domaine_immobilier.jpg',
       num: '01',
@@ -41,6 +43,7 @@ export default function ExpertisesPage() {
       ],
     },
     {
+      id: 'famille',
       icon: HeartHandshake,
       img: '/images/domaine_famille.jpg',
       num: '02',
@@ -55,6 +58,7 @@ export default function ExpertisesPage() {
       ],
     },
     {
+      id: 'affaires',
       icon: Briefcase,
       img: '/images/domaine_entreprise.jpg',
       num: '03',
@@ -69,6 +73,7 @@ export default function ExpertisesPage() {
       ],
     },
     {
+      id: 'patrimoine',
       icon: TrendingUp,
       img: '/images/domaine_patrimoine.jpg',
       num: '04',
@@ -83,6 +88,7 @@ export default function ExpertisesPage() {
       ],
     },
     {
+      id: 'international',
       icon: Globe2,
       img: '/images/domaine_international.jpg',
       num: '05',
@@ -133,14 +139,16 @@ export default function ExpertisesPage() {
       {/* ── CARTES ÉDITORIALES D'EXPERTISES ── */}
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+          <Breadcrumbs items={[{ label: t('title') }]} />
           {expertises.map((item, idx) => {
             const Icon = item.icon;
             const isEven = idx % 2 === 0;
 
             return (
               <div
-                key={idx}
-                className="bg-white rounded-3xl border-2 border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
+                key={item.id}
+                id={item.id}
+                className="scroll-mt-28 bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
 
@@ -151,6 +159,7 @@ export default function ExpertisesPage() {
                         src={item.img}
                         alt={item.title}
                         fill
+                        sizes="(max-width: 1024px) 100vw, 40vw"
                         className="object-cover object-center"
                       />
                       <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200 text-xs font-bold text-blue-900 flex items-center gap-2 shadow-sm">

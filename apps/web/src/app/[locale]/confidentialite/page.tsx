@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { Lock } from 'lucide-react';
+import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 
 export async function generateMetadata({
   params,
@@ -29,6 +30,7 @@ export default async function ConfidentialitePage({
   return (
     <div className="bg-[#F8FAFC] text-slate-900 pt-32 pb-20">
       <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-10">
+        <Breadcrumbs locale={locale} items={[{ label: isEn ? 'Privacy Policy' : 'Confidentialité' }]} />
         <div className="space-y-3 border-b border-slate-200 pb-6">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B08D55]">
             <Lock className="w-4 h-4" />
