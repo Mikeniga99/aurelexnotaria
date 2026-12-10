@@ -204,7 +204,7 @@ export default function AdminDocumentsPage() {
                             <AlertCircle className="w-3.5 h-3.5 text-red-600" /> Rejeté
                           </span>
                           {doc.rejectionReason && (
-                            <div className="text-[10px] text-red-600 mt-0.5 italic">{doc.rejectionReason}</div>
+                            <div className="text-xs text-red-600 mt-1 font-medium">{doc.rejectionReason}</div>
                           )}
                         </div>
                       )}
@@ -219,6 +219,7 @@ export default function AdminDocumentsPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <a
                           href={doc.url}
+                          download={doc.originalName}
                           target="_blank"
                           rel="noreferrer"
                           className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100"

@@ -1,9 +1,26 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { Building, HeartHandshake, Briefcase, TrendingUp, Globe2, Calendar, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEn = locale === 'en';
+  return {
+    title: isEn ? 'Practice Areas & Notarial Services' : 'Domaines d’Expertise Notariale',
+    description: isEn
+      ? 'Real estate, family & succession law, corporate law, wealth strategy, and international private law.'
+      : 'Droit immobilier, droit de la famille et successions, droit des sociétés, stratégie patrimoniale et droit international privé.',
+    alternates: { canonical: `/${locale}/expertises`, languages: { fr: '/fr/expertises', en: '/en/expertises' } },
+  };
+}
 
 export default function ExpertisesPage() {
   const t = useTranslations('expertises');

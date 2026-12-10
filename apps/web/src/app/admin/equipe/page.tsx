@@ -297,8 +297,8 @@ export default function AdminEquipePage() {
                     </div>
 
                     {tr.bio && (
-                      <p className="text-xs text-slate-600 line-clamp-3 italic">
-                        "{tr.bio}"
+                      <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                        {tr.bio}
                       </p>
                     )}
 

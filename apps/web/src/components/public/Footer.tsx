@@ -8,6 +8,8 @@ import { Phone, Mail, MapPin, Facebook, Linkedin, Youtube, Instagram, ShieldChec
 
 export function Footer() {
   const t = useTranslations('footer');
+  const tNav = useTranslations('nav');
+  const tContact = useTranslations('contact');
   const locale = useLocale();
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -50,17 +52,17 @@ export function Footer() {
                 <span className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-white leading-tight uppercase group-hover:text-[#D4B483] transition-colors">
                   Aurelex
                 </span>
-                <span className="text-[9px] uppercase tracking-[0.35em] text-[#D4B483] font-bold">
+                <span className="text-[11px] uppercase tracking-[0.25em] text-[#D4B483] font-bold">
                   Notaire
                 </span>
               </div>
             </a>
 
             <p className="text-sm text-slate-300 font-normal leading-relaxed max-w-sm">
-              Conseiller aujourd'hui, sécuriser demain.
+              {t('tagline')}
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-slate-300">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
               <ShieldCheck className="w-3.5 h-3.5 text-[#D4B483]" />
               <span>Office Notarial · Paris Ier</span>
             </div>
@@ -68,38 +70,38 @@ export function Footer() {
 
           {/* Colonne 2 : Liens de navigation centraux */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D4B483]">
-              Navigation
+            <div className="text-xs font-bold uppercase tracking-wider text-[#D4B483]">
+              {t('quickLinks')}
             </div>
             <ul className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-1 gap-3 text-xs font-medium text-slate-300">
               <li>
                 <Link href="/etude" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  Le cabinet
+                  {tNav('about')}
                 </Link>
               </li>
               <li>
                 <Link href="/expertises" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  Nos services
+                  {tNav('expertises')}
                 </Link>
               </li>
               <li>
                 <Link href="/actualites" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  Actualités
+                  {tNav('news')}
                 </Link>
               </li>
               <li>
                 <Link href="/#simulateur" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  Simulateur & FAQ
+                  {tNav('simulator')}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  Contact
+                  {tNav('contact')}
                 </Link>
               </li>
               <li>
                 <Link href="/rendez-vous" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  Prendre RDV
+                  {tNav('appointment')}
                 </Link>
               </li>
             </ul>
@@ -107,37 +109,37 @@ export function Footer() {
 
           {/* Colonne 3 : Coordonnées & Réseaux sociaux */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D4B483]">
-              Contact & Accès
+            <div className="text-xs font-bold uppercase tracking-wider text-[#D4B483]">
+              {t('contactAccess')}
             </div>
             <ul className="space-y-3.5 text-xs text-slate-300">
               <li>
                 <a
-                  href="tel:0142934567"
+                  href="tel:+33142685000"
                   className="inline-flex items-center gap-3 hover:text-white transition-colors group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#D4B483] group-hover:border-[#D4B483]/50 transition-colors shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
-                  <span className="font-semibold text-slate-200 group-hover:text-white">01 42 93 45 67</span>
+                  <span className="font-semibold text-slate-200 group-hover:text-white">{tContact('phone')}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:contact@aurelex-notaire.fr"
+                  href="mailto:contact@aurelex-notaires.fr"
                   className="inline-flex items-center gap-3 hover:text-white transition-colors group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#D4B483] group-hover:border-[#D4B483]/50 transition-colors shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <span className="text-slate-300 group-hover:text-white">contact@aurelex-notaire.fr</span>
+                  <span className="text-slate-300 group-hover:text-white">{tContact('email')}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#D4B483] shrink-0 mt-0.5">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <span className="text-slate-300 leading-relaxed pt-1">12 Place de la République, 75001 Paris</span>
+                <span className="text-slate-300 leading-relaxed pt-1">{tContact('address')}</span>
               </li>
             </ul>
 
@@ -202,21 +204,21 @@ export function Footer() {
           
           {/* Copyright */}
           <p className="text-xs text-slate-400 text-center md:text-left font-normal order-2 md:order-1">
-            © 2026 AURELEX Notaire. Tous droits réservés.
+            {t('copyright')}
           </p>
 
           {/* Liens légaux parfaitement alignés sur une seule ligne */}
           <div className="flex items-center justify-center gap-4 sm:gap-6 text-xs text-slate-400 order-1 md:order-2">
             <Link href="/mentions-legales" className="hover:text-[#D4B483] transition-colors whitespace-nowrap">
-              Mentions légales
+              {t('legalNotice')}
             </Link>
             <span className="text-slate-600">·</span>
             <Link href="/confidentialite" className="hover:text-[#D4B483] transition-colors whitespace-nowrap">
-              Confidentialité
+              {t('privacyPolicy')}
             </Link>
             <span className="text-slate-600">·</span>
-            <Link href="/contact" className="hover:text-[#D4B483] transition-colors whitespace-nowrap">
-              Plan du site
+            <Link href="/equipe" className="hover:text-[#D4B483] transition-colors whitespace-nowrap">
+              {t('sitemap')}
             </Link>
           </div>
 

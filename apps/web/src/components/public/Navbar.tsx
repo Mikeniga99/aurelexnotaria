@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/routing';
-import { Calendar, Search, ChevronDown, Menu, X, ArrowRight, User, UserPlus, LogOut, LayoutDashboard } from 'lucide-react';
+import { Calendar, Search, Menu, X, ArrowRight, User, UserPlus, LogOut, LayoutDashboard, Globe } from 'lucide-react';
 
 interface SessionUser {
   firstName: string;
@@ -96,13 +96,19 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: '/', label: 'Accueil' },
-    { href: '/etude', label: 'Le cabinet', hasDropdown: true },
-    { href: '/expertises', label: 'Nos services', hasDropdown: true },
-    { href: '/actualites', label: 'Actualités' },
-    { href: '/#simulateur', label: 'Simulateur' },
-    { href: '/contact', label: 'Contact' },
+    { href: '/', label: t('home') },
+    { href: '/etude', label: t('about') },
+    { href: '/expertises', label: t('expertises') },
+    { href: '/actualites', label: t('news') },
+    { href: '/#simulateur', label: t('simulator') },
+    { href: '/contact', label: t('contact') },
   ];
+
+  const nextLocale = locale === 'fr' ? 'en' : 'fr';
+  const handleLocaleSwitch = () => {
+    setMobileMenuOpen(false);
+    router.replace(pathname || '/', { locale: nextLocale });
+  };
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
@@ -136,7 +142,7 @@ export function Navbar() {
               <span className="font-serif text-lg font-bold tracking-widest text-white leading-tight uppercase group-hover:text-[#D4B483] transition-colors">
                 Aurelex
               </span>
-              <span className="text-[8px] uppercase tracking-[0.3em] text-[#D4B483] font-bold">
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#D4B483] font-bold">
                 Notaire
               </span>
             </div>
@@ -161,9 +167,6 @@ export function Navbar() {
                   }`}
                 >
                   <span>{link.label}</span>
-                  {link.hasDropdown && (
-                    <ChevronDown className="w-3 h-3 text-white/60 -mr-0.5 mt-0.5" />
-                  )}
                   {isActive && (
                     <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#D4B483] rounded-full" />
                   )}
@@ -174,77 +177,84 @@ export function Navbar() {
 
           {/* Right Action (Desktop) */}
           <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleLocaleSwitch}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-2.5 py-2 rounded-full transition-colors cursor-pointer uppercase"
+              title={locale === 'fr' ? 'Switch to English' : 'Passer en français'}
+            >
+              <Globe className="w-3.5 h-3.5 text-[#D4B483]" />
+              <span>{nextLocale}</span>
+            </button>
+
             <a
               href={`/${locale}/rendez-vous`}
               onClick={handleNavClick('/rendez-vous')}
               className="inline-flex items-center gap-2 bg-[#060D1F]/90 hover:bg-[#060D1F] text-white px-3.5 py-2 rounded-full text-xs font-semibold tracking-wider border border-white/20 shadow-md hover:border-[#D4B483] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5 text-[#D4B483]" />
-              <span>Rendez-vous</span>
+              <span>{t('appointment')}</span>
             </a>
 
             <a
               href={`/${locale}/#simulateur`}
               onClick={handleNavClick('/#simulateur')}
               className="hidden xl:flex w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 items-center justify-center text-white/90 hover:text-white transition-all duration-200 hover:scale-105 active:scale-[0.94] cursor-pointer shrink-0"
-              title="Simulateur de frais"
+              title={t('simulator')}
             >
               <Search className="w-3.5 h-3.5" />
             </a>
 
             {/* Boutons selon l'état de session */}
             {sessionChecked && sessionUser ? (
-              // ── Utilisateur connecté ──
               <>
                 {isAdmin && (
                   <a
                     href="/admin"
                     className="inline-flex items-center gap-1.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-2 rounded-full transition-all duration-200 hover:border-[#D4B483]/60 whitespace-nowrap"
-                    title="Tableau de bord"
+                    title={t('admin')}
                   >
                     <LayoutDashboard className="w-3.5 h-3.5 text-[#D4B483]" />
-                    <span>Admin</span>
+                    <span>{t('admin')}</span>
                   </a>
                 )}
                 <a
                   href="/espace-client"
                   className="inline-flex items-center gap-1.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-[#D4B483]/40 px-3 py-2 rounded-full transition-all duration-200 whitespace-nowrap"
-                  title="Mon espace"
+                  title={t('mySpace')}
                 >
                   <User className="w-3.5 h-3.5 text-[#D4B483]" />
-                  <span className="max-w-[90px] truncate">{sessionUser.firstName || 'Mon espace'}</span>
+                  <span className="max-w-[90px] truncate">{sessionUser.firstName || t('mySpace')}</span>
                 </a>
                 <button
                   onClick={handleLogout}
                   className="inline-flex items-center gap-1.5 text-xs text-white/75 hover:text-white bg-white/5 hover:bg-red-500/20 border border-white/15 hover:border-red-400/40 px-3 py-2 rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap"
-                  title="Se déconnecter"
+                  title={t('logout')}
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span className="hidden xl:inline">Déconnexion</span>
+                  <span className="hidden xl:inline">{t('logout')}</span>
                 </button>
               </>
             ) : sessionChecked && !sessionUser ? (
-              // ── Non connecté ──
               <>
                 <a
                   href="/admin/login?mode=login"
-                  className="inline-flex items-center gap-1.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-2 rounded-full transition-all duration-200 hover:border-[#D4B483]/60"
-                  title="Se connecter"
+                  className="inline-flex items-center gap-1.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-2 rounded-full transition-all duration-200 hover:border-[#D4B483]/60 whitespace-nowrap"
+                  title={t('login')}
                 >
                   <User className="w-3.5 h-3.5 text-[#D4B483]" />
-                  <span>Connexion</span>
+                  <span>{t('login')}</span>
                 </a>
                 <a
                   href="/admin/login?mode=register"
-                  className="inline-flex items-center gap-1.5 text-xs text-white bg-aurelex-bordeaux/90 hover:bg-aurelex-bordeaux border border-[#D4B483]/40 hover:border-[#D4B483] px-3 py-2 rounded-full transition-all duration-200 shadow-sm"
-                  title="Créer un compte"
+                  className="inline-flex items-center gap-1.5 text-xs text-white bg-blue-700 hover:bg-blue-800 border border-[#D4B483]/50 hover:border-[#D4B483] px-3 py-2 rounded-full transition-all duration-200 shadow-sm whitespace-nowrap"
+                  title={t('register')}
                 >
-                  <UserPlus className="w-3.5 h-3.5 text-aurelex-champagne-light" />
-                  <span>Inscription</span>
+                  <UserPlus className="w-3.5 h-3.5 text-[#D4B483]" />
+                  <span>{t('register')}</span>
                 </a>
               </>
             ) : (
-              // ── Chargement (skeleton discret) ──
               <div className="w-28 h-8 rounded-full bg-white/10 animate-pulse" />
             )}
           </div>
@@ -286,7 +296,7 @@ export function Navbar() {
               className="w-full inline-flex items-center justify-center gap-2 bg-[#D4B483] text-slate-950 font-bold py-3 rounded-full text-xs uppercase tracking-wider cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
-              <span>Prendre rendez-vous en ligne</span>
+              <span>{t('bookOnline')}</span>
             </a>
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">
@@ -298,14 +308,14 @@ export function Navbar() {
                     className="col-span-1 w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium py-2.5 rounded-full text-xs border border-white/20 transition-colors"
                   >
                     <User className="w-3.5 h-3.5 text-[#D4B483]" />
-                    <span className="truncate">{sessionUser.firstName || 'Mon espace'}</span>
+                    <span className="truncate">{sessionUser.firstName || t('mySpace')}</span>
                   </a>
                   <button
                     onClick={() => { setMobileMenuOpen(false); handleLogout(); }}
                     className="col-span-1 w-full inline-flex items-center justify-center gap-2 bg-red-500/20 hover:bg-red-500/30 text-white font-medium py-2.5 rounded-full text-xs border border-red-400/30 transition-colors cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5 text-red-300" />
-                    <span>Déconnexion</span>
+                    <span>{t('logout')}</span>
                   </button>
                 </>
               ) : (
@@ -316,19 +326,27 @@ export function Navbar() {
                     className="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium py-2.5 rounded-full text-xs border border-white/20 transition-colors"
                   >
                     <User className="w-3.5 h-3.5 text-[#D4B483]" />
-                    <span>Connexion</span>
+                    <span>{t('login')}</span>
                   </a>
                   <a
                     href="/admin/login?mode=register"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-aurelex-bordeaux/90 hover:bg-aurelex-bordeaux text-white font-medium py-2.5 rounded-full text-xs border border-[#D4B483]/40 transition-colors shadow-sm"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-medium py-2.5 rounded-full text-xs border border-[#D4B483]/50 transition-colors shadow-sm"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-aurelex-champagne-light" />
-                    <span>Inscription</span>
+                    <UserPlus className="w-3.5 h-3.5 text-[#D4B483]" />
+                    <span>{t('register')}</span>
                   </a>
                 </>
               )}
             </div>
+            <button
+              type="button"
+              onClick={handleLocaleSwitch}
+              className="w-full inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white/80 py-2 rounded-full text-xs border border-white/10 transition-colors cursor-pointer"
+            >
+              <Globe className="w-3.5 h-3.5 text-[#D4B483]" />
+              <span>{locale === 'fr' ? 'English version' : 'Version française'}</span>
+            </button>
           </div>
         </div>
       )}

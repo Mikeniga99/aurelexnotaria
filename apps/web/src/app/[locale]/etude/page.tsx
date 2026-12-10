@@ -1,9 +1,26 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { ShieldCheck, Award, Users, Building2, CheckCircle2, Scale, Calendar, ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEn = locale === 'en';
+  return {
+    title: isEn ? 'The Firm — Paris Place Vendôme' : 'L’Étude — Place Vendôme, Paris',
+    description: isEn
+      ? 'History, values, and notarial certifications of Aurelex Notaires in Paris.'
+      : 'Histoire, engagements déontologiques et certifications de l’office notarial Aurelex Notaires à Paris Ier.',
+    alternates: { canonical: `/${locale}/etude`, languages: { fr: '/fr/etude', en: '/en/etude' } },
+  };
+}
 
 const timeline = [
   { year: '1998', event: "Fondation de l'étude par Me Alexandre de Saint-Germain, Place Vendôme, Paris Ier." },

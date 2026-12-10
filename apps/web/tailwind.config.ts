@@ -48,8 +48,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'liquid-blue': '0 8px 32px 0 rgba(37, 99, 235, 0.25)',

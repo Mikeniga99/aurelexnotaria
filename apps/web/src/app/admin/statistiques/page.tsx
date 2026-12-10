@@ -78,7 +78,7 @@ export default function AdminStatistiquesPage() {
                 <span className="text-xs font-semibold uppercase tracking-wider">Rendez-vous Reçus</span>
                 <Calendar className="w-4 h-4 text-blue-700" />
               </div>
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+              <div className="text-2xl sm:text-3xl font-sans tabular-nums font-bold text-slate-900">
                 {stats?.counts?.appointments ?? 0}
               </div>
               <div className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
@@ -92,7 +92,7 @@ export default function AdminStatistiquesPage() {
                 <span className="text-xs font-semibold uppercase tracking-wider">Demandes en attente</span>
                 <Clock className="w-4 h-4 text-amber-500" />
               </div>
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-amber-600">
+              <div className="text-2xl sm:text-3xl font-sans tabular-nums font-bold text-amber-600">
                 {stats?.counts?.pendingAppointments ?? 0}
               </div>
               <div className="text-[11px] text-slate-400">À valider par le secrétariat</div>
@@ -103,7 +103,7 @@ export default function AdminStatistiquesPage() {
                 <span className="text-xs font-semibold uppercase tracking-wider">Messages de Contact</span>
                 <Mail className="w-4 h-4 text-blue-600" />
               </div>
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+              <div className="text-2xl sm:text-3xl font-sans tabular-nums font-bold text-slate-900">
                 {stats?.counts?.messages ?? 0}
               </div>
               <div className="text-[11px] text-slate-400">
@@ -116,7 +116,7 @@ export default function AdminStatistiquesPage() {
                 <span className="text-xs font-semibold uppercase tracking-wider">Articles & Guides</span>
                 <Layers className="w-4 h-4 text-emerald-600" />
               </div>
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+              <div className="text-2xl sm:text-3xl font-sans tabular-nums font-bold text-slate-900">
                 {stats?.counts?.articles ?? 0}
               </div>
               <div className="text-[11px] text-slate-400">Publications juridiques actives</div>

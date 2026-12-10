@@ -64,10 +64,33 @@ export async function POST(req: NextRequest) {
     const {
       originalName,
       category = 'PIECE_IDENTITE',
-      size = 1024 * 150,
+      size = 0,
       mimeType = 'application/pdf',
-      url = '/documents/piece-justificative-demo.pdf',
+      url = '',
     } = body;
+
+    const MAX_BYTES = 3.5 * 1024 * 1024;
+    if (size > MAX_BYTES) {
+      return NextResponse.json(
+        { success: false, error: 'Le fichier dépasse la limite autorisée de 3,5 Mo.' },
+        { status: 400 }
+      );
+    }
+
+    const allowedMimes = ['application/pdf', 'image/png', 'image/jpeg', 'image/jpg'];
+    if (mimeType && !allowedMimes.includes(mimeType)) {
+      return NextResponse.json(
+        { success: false, error: 'Format non autorisé. Utilisez PDF, PNG ou JPG.' },
+        { status: 400 }
+      );
+    }
+
+    if (!url || (!url.startsWith('data:') && !url.startsWith('https://'))) {
+      return NextResponse.json(
+        { success: false, error: 'Contenu du fichier manquant ou invalide.' },
+        { status: 400 }
+      );
+    }
 
     const meta = {
       category,

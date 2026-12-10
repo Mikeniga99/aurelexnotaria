@@ -1,9 +1,26 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { ContactForm } from '@/components/public/ContactForm';
 import { MapPin, Phone, Mail, Clock, ShieldCheck, Scale } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEn = locale === 'en';
+  return {
+    title: isEn ? 'Contact Us — Place Vendôme, Paris' : 'Contact — 18 Place Vendôme, Paris',
+    description: isEn
+      ? 'Contact Aurelex Notaires in Paris by phone, email, or online inquiry form.'
+      : 'Contactez l’office notarial Aurelex Notaires à Paris Ier par téléphone, e-mail ou formulaire sécurisé.',
+    alternates: { canonical: `/${locale}/contact`, languages: { fr: '/fr/contact', en: '/en/contact' } },
+  };
+}
 
 export default function ContactPage() {
   const t = useTranslations('contact');

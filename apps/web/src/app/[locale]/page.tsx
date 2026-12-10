@@ -1,5 +1,7 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import {
   Users,
@@ -12,172 +14,188 @@ import {
   Lock,
   Calendar,
   ArrowRight,
-  ArrowLeft,
-  Play,
-  Star,
+  FileCheck2,
+  Building2,
 } from 'lucide-react';
 import { NotaryFeeSimulator } from '@/components/public/NotaryFeeSimulator';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
 
-export default function HomePage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEn = locale === 'en';
+  return {
+    title: isEn
+      ? 'Aurelex Notaires | Civil Law Notary Practice in Paris'
+      : 'Aurelex Notaires | Office Notarial Paris Ier',
+    description: isEn
+      ? 'Paris-based civil law notary practice advising individuals, families, and businesses on real estate, estate planning, and corporate transactions.'
+      : 'Office notarial à Paris Ier : actes authentiques en droit immobilier, droit de la famille, successions, transmission d’entreprise et gestion de patrimoine.',
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        fr: '/fr',
+        en: '/en',
+      },
+    },
+  };
+}
+
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const isEn = locale === 'en';
+  const tHero = await getTranslations('hero');
+  const tExp = await getTranslations('expertises');
+  const tAbout = await getTranslations('about');
+
   const serviceCards = [
     {
-      title: 'Droit de la famille',
-      sub: 'Mariage, divorce, succession',
+      title: tExp('family'),
+      sub: isEn ? 'Marriage, gifts, inheritance' : 'Mariage, donation, succession',
       img: '/images/domaine_famille.jpg',
       icon: Users,
       href: '/expertises',
     },
     {
-      title: 'Droit immobilier',
-      sub: 'Achat, vente, bail',
+      title: tExp('realEstate'),
+      sub: isEn ? 'Acquisitions, sales, leases' : 'Achat, vente, bail commercial',
       img: '/images/domaine_immobilier.jpg',
       icon: Home,
       href: '/expertises',
     },
     {
-      title: 'Droit patrimonial',
-      sub: 'Contrat, transmission',
+      title: tExp('wealth'),
+      sub: isEn ? 'Tax strategy & asset transfer' : 'Transmission & fiscalité',
       img: '/images/domaine_patrimoine.jpg',
       icon: Shield,
       href: '/expertises',
     },
     {
-      title: 'Droit des affaires',
-      sub: 'Création, cession, accompagnement',
+      title: tExp('business'),
+      sub: isEn ? 'Incorporation, M&A, Dutreil' : 'Création, cession, Pacte Dutreil',
       img: '/images/domaine_entreprise.jpg',
       icon: Briefcase,
       href: '/expertises',
     },
     {
-      title: 'Conseil personnalisé',
-      sub: 'Un interlocuteur unique',
+      title: isEn ? 'Dedicated Counsel' : 'Conseil personnalisé',
+      sub: isEn ? 'Direct notary contact' : 'Un interlocuteur unique',
       img: '/images/domaine_international.jpg',
       icon: UserCheck,
       href: '/rendez-vous',
     },
   ];
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Notary',
+    name: 'Aurelex Notaires',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://aurelexnotaria.vercel.app',
+    telephone: '+33 1 42 68 50 00',
+    email: 'contact@aurelex-notaires.fr',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '18, Place Vendôme',
+      addressLocality: 'Paris',
+      postalCode: '75001',
+      addressCountry: 'FR',
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:30',
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#F8FAFC] text-slate-900 overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
-      {/* ══════════════════════════════════════════════════════
-          1. HERO IMMERSIF (IDENTIQUE À LA MAQUETTE)
-      ═══════════════════════════════════════════════════════ */}
-      <section className="relative min-h-[82vh] lg:min-h-[88vh] flex flex-col justify-center overflow-hidden pt-28 pb-32 lg:pb-36">
-
-        {/* Image architecturale moderne crépusculaire */}
+      {/* ── HERO ── */}
+      <section className="relative min-h-[80vh] lg:min-h-[86vh] flex flex-col justify-center overflow-hidden pt-28 pb-32 lg:pb-36">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/arriere_grand_ecran.jpg"
-            alt="Cabinet Aurelex Notaire"
+            alt="Office Notarial Aurelex Notaires Paris"
             fill
             className="object-cover object-center"
             priority
           />
-          {/* Gradient d'ombre doux pour garantir 100% de lisibilité */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/50 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#060D1F]/90 via-[#060D1F]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F]/70 via-transparent to-black/30" />
         </div>
 
-        {/* Courbe dorée fluide en bas à gauche (Ruban décoratif) */}
-        <div className="absolute bottom-6 left-0 w-80 sm:w-96 h-40 pointer-events-none opacity-40 z-10">
-          <svg viewBox="0 0 400 200" fill="none" className="w-full h-full">
-            <path
-              d="M-50 180 C 100 170, 180 120, 260 50 C 310 10, 360 40, 420 80"
-              stroke="#D4B483"
-              strokeWidth="2"
-            />
-            <path
-              d="M-60 195 C 90 185, 170 135, 250 65 C 300 25, 350 55, 410 95"
-              stroke="#D4B483"
-              strokeWidth="1"
-              strokeDasharray="4 4"
-            />
-          </svg>
-        </div>
-
-        {/* Contenu textuel Hero */}
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
           <div className="max-w-2xl space-y-6">
-
-            {/* Surtitre doré avec expansion typographique */}
-            <ScrollReveal variant="eyebrow" delay={80}>
-              <div className="flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-[#D4B483] uppercase">
-                <span className="w-8 h-px bg-[#D4B483]" />
-                <span>CONSEIL · ACCOMPAGNEMENT · SÉCURITÉ</span>
-                <span className="w-8 h-px bg-[#D4B483]" />
+            <ScrollReveal variant="eyebrow" delay={40}>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#D4B483] uppercase">
+                <Scale className="w-4 h-4" />
+                <span>{tHero('badge')}</span>
               </div>
             </ScrollReveal>
 
-            {/* Titre principal : Révélation éditoriale masquée (Apple Display Rise) */}
-            <ScrollReveal variant="title" delay={160}>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white uppercase leading-none">
-                Aurelex Notaire
+            <ScrollReveal variant="title" delay={80}>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+                Aurelex Notaires
               </h1>
             </ScrollReveal>
 
-            {/* Sous-titre cursif : Défloutage d'encre optique */}
-            <ScrollReveal variant="focus" delay={240}>
-              <p className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light italic text-white/95 leading-tight pt-1">
-                À vos côtés, à chaque étape de votre vie
+            <ScrollReveal variant="focus" delay={120}>
+              <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-white/95 leading-snug">
+                {tHero('title')}
               </p>
             </ScrollReveal>
 
-            {/* Paragraphe descriptif */}
-            <ScrollReveal variant="focus" delay={320}>
-              <p className="text-sm sm:text-base text-white/80 max-w-lg leading-relaxed font-normal">
-                Un accompagnement juridique sur mesure, avec rigueur et bienveillance.
+            <ScrollReveal variant="focus" delay={150}>
+              <p className="text-sm sm:text-base text-slate-200 max-w-lg leading-relaxed font-normal">
+                {tHero('subtitle')}
               </p>
             </ScrollReveal>
 
-            {/* Boutons d'action Apple-grade */}
-            <ScrollReveal variant="card" delay={380}>
-              <div className="flex flex-wrap items-center gap-4 pt-3">
-                {/* Bouton Or Plein */}
+            <ScrollReveal variant="card" delay={180}>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/rendez-vous"
-                  className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-7 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-black/30 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:scale-[0.96]"
+                  className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-7 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96]"
                 >
-                  <span>Prendre rendez-vous</span>
+                  <span>{tHero('ctaAppointment')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
-                {/* Bouton Verre Dépoli Translucide avec Play */}
                 <Link
                   href="/etude"
-                  className="inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-full text-xs uppercase tracking-wider border border-white/30 backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:scale-[0.96]"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-full text-xs uppercase tracking-wider border border-white/30 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96]"
                 >
-                  <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
-                    <Play className="w-2.5 h-2.5 text-white fill-white ml-0.5" />
-                  </div>
-                  <span>Découvrir le cabinet</span>
+                  <Building2 className="w-4 h-4 text-[#D4B483]" />
+                  <span>{isEn ? 'Discover the firm' : 'Découvrir l’étude'}</span>
                 </Link>
               </div>
             </ScrollReveal>
-
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          2. LES 5 CARTES FLOTTANTES (OVERLAPPING HERO)
-      ═══════════════════════════════════════════════════════ */}
+      {/* ── DOMAINES D'EXPERTISE ── */}
       <section className="relative z-20 -mt-16 sm:-mt-20 lg:-mt-24 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {serviceCards.map((card, idx) => {
             const Icon = card.icon;
             return (
-              <ScrollReveal
-                key={idx}
-                variant="card"
-                delay={idx * 60}
-                className="h-full"
-              >
-                <div
-                  className="bg-white rounded-2xl shadow-[0_6px_25px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.12),0_4px_10px_rgba(0,0,0,0.04)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 active:scale-[0.98] overflow-hidden flex flex-col border border-slate-100 group h-full"
-                >
-                  {/* Photo en haut */}
+              <ScrollReveal key={idx} variant="card" delay={idx * 40} className="h-full">
+                <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col border border-slate-100 group h-full">
                   <div className="h-32 sm:h-36 relative overflow-hidden bg-slate-100">
                     <Image
                       src={card.img}
@@ -187,12 +205,10 @@ export default function HomePage() {
                     />
                   </div>
 
-                  {/* Pastille icône flottante au centre */}
-                  <div className="-mt-5 mx-auto w-10 h-10 rounded-full bg-white shadow-md border border-slate-100 flex items-center justify-center relative z-10 text-slate-700 group-hover:text-[#D4B483] group-hover:border-[#D4B483] transition-colors">
+                  <div className="-mt-5 mx-auto w-10 h-10 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center relative z-10 text-slate-700 group-hover:text-[#D4B483] group-hover:border-[#D4B483] transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
 
-                  {/* Contenu textuel */}
                   <div className="p-4 pt-2 text-center flex-1 flex flex-col justify-between space-y-2">
                     <div className="space-y-1">
                       <h3 className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
@@ -205,10 +221,10 @@ export default function HomePage() {
 
                     <Link
                       href={card.href}
-                      className="text-[11px] font-bold text-slate-700 hover:text-[#C5A065] inline-flex items-center justify-center gap-1 mt-3 transition-colors pt-1"
+                      className="text-xs font-bold text-slate-700 hover:text-[#B08D55] inline-flex items-center justify-center gap-1 mt-3 transition-colors pt-1"
                     >
-                      <span>En savoir plus</span>
-                      <ArrowRight className="w-3 h-3" />
+                      <span>{tExp('viewDetail')}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -218,25 +234,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          3. SECTION « NOTRE ÉTUDE » (HAUSSMANNIEN + 3 PILIERS)
-      ═══════════════════════════════════════════════════════ */}
+      {/* ── PRÉSENTATION DE L'ÉTUDE ── */}
       <section className="py-20 lg:py-28 relative overflow-hidden">
-        {/* Filigrane discret du grand "A" à droite */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none select-none opacity-[0.03] text-slate-900 font-serif text-[420px] font-light leading-none">
-          A
-        </div>
-
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-
-            {/* Colonne Gauche : Immeuble Haussmannien de prestige */}
             <div className="lg:col-span-5">
               <ScrollReveal variant="glide-left">
-                <div className="relative aspect-[4/5] max-h-[500px] overflow-hidden rounded-[2.5rem] shadow-xl border-2 border-slate-100 bg-white">
+                <div className="relative aspect-[4/5] max-h-[500px] overflow-hidden rounded-3xl shadow-xl border border-slate-200 bg-white">
                   <Image
                     src="/images/etude_paris.jpg"
-                    alt="Immeuble de prestige Aurelex Notaires"
+                    alt="Immeuble de l’office notarial Aurelex Notaires à Paris"
                     fill
                     className="object-cover object-center"
                   />
@@ -244,56 +251,49 @@ export default function HomePage() {
               </ScrollReveal>
             </div>
 
-            {/* Colonne Centre : Descriptif et engagement */}
-            <div className="lg:col-span-4 space-y-6">
-              {/* Surtitre or avec expansion */}
-              <ScrollReveal variant="eyebrow" delay={80}>
-                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#C5A065] uppercase">
-                  <span>NOTRE ÉTUDE</span>
-                  <span className="w-8 h-px bg-[#C5A065]" />
-                </div>
+            <div className="lg:col-span-4 space-y-5">
+              <ScrollReveal variant="eyebrow" delay={40}>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#B08D55]">
+                  {tAbout('badge')}
+                </span>
               </ScrollReveal>
 
-              {/* Titre : Révélation éditoriale majestueuse */}
-              <ScrollReveal variant="title" delay={150}>
+              <ScrollReveal variant="title" delay={80}>
                 <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-950 leading-tight">
-                  Une étude notariale moderne et engagée
+                  {tAbout('title')}
                 </h2>
               </ScrollReveal>
 
-              {/* Texte : Défloutage d'encre */}
-              <ScrollReveal variant="focus" delay={230}>
+              <ScrollReveal variant="focus" delay={120}>
                 <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                  Installés au cœur de votre région, nous mettons notre expertise juridique au service de vos projets, avec une approche humaine et une exigence de qualité.
+                  {tAbout('description')}
                 </p>
               </ScrollReveal>
 
-              {/* Bouton sombre pilule */}
-              <ScrollReveal variant="glide-right" delay={300}>
-                <div>
+              <ScrollReveal variant="glide-right" delay={150}>
+                <div className="pt-1">
                   <Link
                     href="/etude"
-                    className="inline-flex items-center gap-2 bg-[#060D1F] hover:bg-[#0B1938] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-md transition-all hover:-translate-y-0.5 active:scale-[0.96]"
+                    className="inline-flex items-center gap-2 bg-[#0B1938] hover:bg-[#060D1F] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-md transition-all hover:-translate-y-0.5 active:scale-[0.96]"
                   >
-                    <span>En savoir plus</span>
+                    <span>{isEn ? 'Learn more' : 'Découvrir l’office'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </ScrollReveal>
             </div>
 
-            {/* Colonne Droite : 3 Piliers de réassurance avec carrés champagne */}
-            <div className="lg:col-span-3 space-y-5">
+            <div className="lg:col-span-3 space-y-4">
               {[
-                { icon: Scale, label: 'Une expertise reconnue' },
-                { icon: Handshake, label: 'Un accompagnement personnalisé' },
-                { icon: Lock, label: 'Une confidentialité garantie' },
+                { icon: Scale, label: tAbout('value1Title') },
+                { icon: Lock, label: tAbout('value2Title') },
+                { icon: Handshake, label: tAbout('value3Title') },
               ].map((item, idx) => {
                 const IconComp = item.icon;
                 return (
-                  <ScrollReveal key={idx} variant="counter" delay={idx * 90}>
-                    <div className="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-xs hover:border-[#D4B483]/50 transition-colors">
-                      <div className="w-12 h-12 rounded-xl bg-[#F9F5EE] text-[#C5A065] flex items-center justify-center shrink-0">
+                  <ScrollReveal key={idx} variant="counter" delay={idx * 50}>
+                    <div className="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:border-[#D4B483]/60 transition-colors">
+                      <div className="w-11 h-11 rounded-xl bg-[#F9F5EE] text-[#B08D55] flex items-center justify-center shrink-0">
                         <IconComp className="w-5 h-5" />
                       </div>
                       <span className="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
@@ -304,185 +304,141 @@ export default function HomePage() {
                 );
               })}
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          4. SECTION « ILS NOUS FONT CONFIANCE » (AVIS & DÉCOUPE STYLO)
-      ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 lg:py-24 bg-[#F8FAFC]">
+      {/* ── ENGAGEMENTS & GARANTIES DÉONTOLOGIQUES ── */}
+      <section className="py-16 lg:py-24 bg-[#F8FAFC] border-t border-slate-200/70">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
-
-          {/* Surtitre & Titre */}
-          <div className="space-y-2">
-            <ScrollReveal variant="eyebrow">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#C5A065] uppercase">
-                <span className="w-6 h-px bg-[#C5A065]" />
-                <span>ILS NOUS FONT CONFIANCE</span>
-              </div>
-            </ScrollReveal>
-            <ScrollReveal variant="title" delay={120}>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-950">
-                Leur satisfaction, notre plus belle réussite
-              </h2>
-            </ScrollReveal>
-          </div>
-
-          {/* Disposition Split : Carte Témoignage gauche + Découpe Stylo droite */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <ScrollReveal variant="title">
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-950 leading-tight">
+                  {tAbout('valuesTitle')}
+                </h2>
+              </ScrollReveal>
 
-            {/* Carte Avis Blanc Luxe */}
-            <div className="lg:col-span-6 space-y-6">
-              <ScrollReveal variant="quote" delay={140}>
-                <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-100 shadow-lg relative space-y-5">
-                  {/* Guillemet doré */}
-                  <div className="text-4xl font-serif text-[#D4B483] leading-none select-none">
-                    “
+              <ScrollReveal variant="card" delay={60}>
+                <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200 shadow-sm space-y-5">
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#0B1938] text-[#D4B483] flex items-center justify-center shrink-0">
+                      <FileCheck2 className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <h3 className="font-bold text-slate-900 text-base">
+                        {isEn ? 'Authentic deeds & national jurisdiction' : 'Actes authentiques & compétence nationale'}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {isEn
+                          ? 'In accordance with French notarial law, our deeds carry enforceable legal force across the entire territory, backed by mandatory professional liability insurance.'
+                          : 'Conformément au statut d’officier public et ministériel, nos actes confèrent date certaine et force exécutoire sur l’ensemble du territoire national.'}
+                      </p>
+                    </div>
                   </div>
 
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
-                    "Un cabinet à l'écoute, très professionnel et d'une grande réactivité.{' '}
-                    <strong className="text-slate-950 font-bold">
-                      Nous recommandons vivement AURELEX Notaire.
-                    </strong>"
-                  </p>
-
-                  {/* Auteur et étoiles or */}
-                  <div className="flex items-center gap-3 pt-2">
-                    <span className="text-xs font-bold text-slate-900">— Sophie M.</span>
-                    <div className="flex items-center gap-1 text-[#D4B483]">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#D4B483]" />
-                      ))}
+                  <div className="pt-4 border-t border-slate-100 grid grid-cols-3 gap-4 text-center">
+                    <div>
+                      <div className="text-xl sm:text-2xl font-bold text-[#0B1938] tabular-nums">100 %</div>
+                      <div className="text-xs text-slate-500 mt-0.5">{isEn ? 'Regulated fees' : 'Tarif réglementé'}</div>
+                    </div>
+                    <div>
+                      <div className="text-xl sm:text-2xl font-bold text-[#0B1938] tabular-nums">48 h</div>
+                      <div className="text-xs text-slate-500 mt-0.5">{isEn ? 'First response' : 'Réponse initiale'}</div>
+                    </div>
+                    <div>
+                      <div className="text-xl sm:text-2xl font-bold text-[#0B1938] tabular-nums">RGPD</div>
+                      <div className="text-xs text-slate-500 mt-0.5">{isEn ? 'Encrypted portal' : 'GED sécurisée'}</div>
                     </div>
                   </div>
                 </div>
               </ScrollReveal>
-
-              {/* Boutons flèches de navigation carrousel */}
-              <ScrollReveal variant="card" delay={220}>
-                <div className="flex items-center gap-3">
-                  <button
-                    className="w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-slate-700 flex items-center justify-center shadow-xs transition-colors"
-                    aria-label="Témoignage précédent"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    className="w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-slate-700 flex items-center justify-center shadow-xs transition-colors"
-                    aria-label="Témoignage suivant"
-                  >
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </ScrollReveal>
             </div>
 
-            {/* Photo Découpée en Biseau : Stylo de prestige sur cuir */}
             <div className="lg:col-span-6">
-              <ScrollReveal variant="glide-right" delay={180}>
-                <div className="relative h-[260px] sm:h-[320px] rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+              <ScrollReveal variant="glide-right" delay={80}>
+                <div className="relative h-[280px] sm:h-[340px] rounded-3xl overflow-hidden shadow-lg border border-slate-200">
                   <Image
                     src="/images/domaine_patrimoine.jpg"
-                    alt="Signature d'acte notarié"
+                    alt={isEn ? 'Notarial deed signing' : 'Signature d’acte notarié'}
                     fill
                     className="object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC]/40 via-transparent to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F]/40 via-transparent to-transparent" />
                 </div>
               </ScrollReveal>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          5. SIMULATEUR DE FRAIS (REQUIS POUR LE TEST TECHNIQUE)
-      ═══════════════════════════════════════════════════════ */}
+      {/* ── SIMULATEUR DE FRAIS ── */}
       <section id="simulateur" className="py-16 lg:py-24 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <ScrollReveal variant="eyebrow" delay={80}>
-              <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-900 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-                <span>Barème Légal Officiel</span>
+            <ScrollReveal variant="eyebrow" delay={40}>
+              <div className="inline-flex items-center gap-2 bg-[#F9F5EE] text-[#0B1938] border border-[#D4B483]/50 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                <span>{isEn ? 'Official Statutory Scale' : 'Barème Légal Officiel'}</span>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal variant="title" delay={150}>
+            <ScrollReveal variant="title" delay={80}>
               <h2 className="font-serif text-3xl sm:text-4xl font-extrabold text-slate-950">
-                Simulateur Réglementé des Frais Notariaux
+                {isEn ? 'Notarial Fee Estimator' : 'Simulateur Réglementé des Frais Notariaux'}
               </h2>
             </ScrollReveal>
 
-            <ScrollReveal variant="focus" delay={230}>
+            <ScrollReveal variant="focus" delay={110}>
               <p className="text-sm text-slate-600">
-                Estimez immédiatement les débours, droits de mutation et émoluments réglementés de votre acquisition.
+                {isEn
+                  ? 'Estimate disbursements, transfer taxes, and regulated notarial emoluments for your acquisition.'
+                  : 'Estimez immédiatement les débours, droits de mutation et émoluments réglementés de votre acquisition.'}
               </p>
             </ScrollReveal>
           </div>
 
-          <ScrollReveal variant="card" delay={260}>
+          <ScrollReveal variant="card" delay={120}>
             <NotaryFeeSimulator />
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          6. BANNIÈRE CTA BLEU NUIT (IDENTIQUE À LA MAQUETTE)
-      ═══════════════════════════════════════════════════════ */}
+      {/* ── BANNIÈRE CTA ── */}
       <section className="py-14 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-        <div className="bg-[#0B1938] rounded-3xl p-8 sm:p-10 lg:p-12 relative overflow-hidden shadow-2xl text-white">
-
-          {/* Courbe dorée lumineuse en arrière-plan */}
-          <div className="absolute inset-0 pointer-events-none opacity-20">
-            <svg viewBox="0 0 1000 200" fill="none" className="w-full h-full">
-              <path
-                d="M0 150 C 300 180, 600 50, 1000 80"
-                stroke="#D4B483"
-                strokeWidth="2"
-              />
-            </svg>
-          </div>
-
+        <div className="bg-[#0B1938] rounded-3xl p-8 sm:p-10 lg:p-12 relative overflow-hidden shadow-xl text-white border border-[#D4B483]/25">
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-
-            {/* Gauche : Icône calendrier + Textes */}
-            <ScrollReveal variant="glide-left" delay={120}>
+            <ScrollReveal variant="glide-left" delay={60}>
               <div className="flex items-center gap-6 text-center lg:text-left flex-col sm:flex-row">
                 <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
                   <Calendar className="w-7 h-7 text-[#D4B483]" />
                 </div>
                 <div className="space-y-1">
                   <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-                    Prenez rendez-vous en quelques clics
+                    {isEn ? 'Schedule an appointment online' : 'Prenez rendez-vous en ligne'}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 font-normal">
-                    Un créneau vous sera proposé rapidement
+                    {isEn
+                      ? 'Our secretariat will confirm your slot within 48 business hours.'
+                      : 'Notre secrétariat vous confirme votre créneau sous 48 heures ouvrées.'}
                   </p>
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* Droite : Bouton Pilule Doré */}
-            <ScrollReveal variant="card" delay={200}>
+            <ScrollReveal variant="card" delay={100}>
               <div className="shrink-0">
                 <Link
                   href="/rendez-vous"
                   className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-8 py-4 rounded-full text-xs uppercase tracking-wider shadow-lg transition-transform hover:-translate-y-0.5 active:scale-[0.96]"
                 >
-                  <span>Réserver un rendez-vous</span>
+                  <span>{tHero('ctaAppointment')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </ScrollReveal>
-
           </div>
         </div>
       </section>
-
     </div>
   );
 }

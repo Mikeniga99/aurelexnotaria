@@ -4,10 +4,16 @@
     "about": "The Firm",
     "expertises": "Practice Areas",
     "team": "Our Team",
-    "news": "Insights & Guides",
+    "news": "Insights",
+    "simulator": "Fee Calculator",
     "contact": "Contact",
-    "appointment": "Book Consultation",
-    "admin": "Portal"
+    "appointment": "Appointment",
+    "bookOnline": "Book an appointment online",
+    "admin": "Admin",
+    "login": "Sign in",
+    "register": "Sign up",
+    "logout": "Sign out",
+    "mySpace": "Client Portal"
   },
   "hero": {
     "badge": "Civil Law Notary Practice — Paris, France",
@@ -91,12 +97,14 @@
     "successMessage": "We have received your message and will respond promptly."
   },
   "footer": {
-    "tagline": "Civil Law Notary Practice — Certainty, Authenticity & Estate Counsel.",
-    "quickLinks": "Quick Links",
+    "tagline": "Civil Law Notary Practice — Authentic deeds, estate counsel, and legal certainty.",
+    "quickLinks": "Navigation",
+    "contactAccess": "Contact & Location",
     "legalNotice": "Legal Notice",
     "privacyPolicy": "Privacy Policy",
+    "sitemap": "Team & Firm",
     "regulatedFees": "Statutory Notarial Tariffs",
     "mediator": "Notarial Ombudsman",
-    "copyright": "© 2026 Aurelex Notaires. All rights reserved. Fictional office designed for technical demonstration."
+    "copyright": "© 2026 Aurelex Notaires. All rights reserved."
   }
 }

@@ -1,9 +1,26 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { AppointmentForm } from '@/components/public/AppointmentForm';
 import { Calendar, Clock, Video, Phone } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEn = locale === 'en';
+  return {
+    title: isEn ? 'Book a Consultation' : 'Prendre Rendez-vous en Ligne',
+    description: isEn
+      ? 'Request an in-person or video consultation with a notary at Aurelex Notaires Paris.'
+      : 'Demandez un rendez-vous à l’étude ou en visioconférence avec un notaire d’Aurelex Notaires.',
+    alternates: { canonical: `/${locale}/rendez-vous`, languages: { fr: '/fr/rendez-vous', en: '/en/rendez-vous' } },
+  };
+}
 
 export default function AppointmentPage() {
   const t = useTranslations('appointment');

@@ -167,7 +167,7 @@ export default function AdminDashboardPage() {
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold text-slate-900 font-serif">
+            <div className="text-3xl font-bold text-slate-900 font-sans tabular-nums">
               {stats.kpi.appointments.total}
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-500 mt-2">
@@ -196,7 +196,7 @@ export default function AdminDashboardPage() {
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold text-slate-900 font-serif">
+            <div className="text-3xl font-bold text-slate-900 font-sans tabular-nums">
               {stats.kpi.messages.total}
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-500 mt-2">
@@ -225,7 +225,7 @@ export default function AdminDashboardPage() {
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold text-slate-900 font-serif">
+            <div className="text-3xl font-bold text-slate-900 font-sans tabular-nums">
               {stats.kpi.articles.published}
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-500 mt-2">

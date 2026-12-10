@@ -128,7 +128,7 @@ export function ExpertisesShowcase() {
               {current.title}
             </h3>
 
-            <p className={`font-serif text-lg font-medium italic ${current.accent}`}>
+            <p className={`text-base sm:text-lg font-semibold ${current.accent}`}>
               {current.subtitle}
             </p>
 

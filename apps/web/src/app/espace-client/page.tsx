@@ -42,6 +42,7 @@ export default function EspaceClientPage() {
   const [uploading, setUploading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('PIECE_IDENTITE');
   const [uploadSuccess, setUploadSuccess] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const fetchUserDocs = async () => {
@@ -75,14 +76,30 @@ export default function EspaceClientPage() {
       });
   }, [router]);
 
-  const handleSimulatedUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setUploading(true);
+    setUploadError(null);
     setUploadSuccess(false);
 
+    const MAX_BYTES = 3.5 * 1024 * 1024;
+    if (file.size > MAX_BYTES) {
+      setUploadError('Le fichier dépasse la taille maximale autorisée de 3,5 Mo.');
+      e.target.value = '';
+      return;
+    }
+
+    setUploading(true);
+
     try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Lecture du fichier impossible'));
+        reader.readAsDataURL(file);
+      });
+
       const res = await fetch('/api/v1/documents', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -91,7 +108,7 @@ export default function EspaceClientPage() {
           category: selectedCategory,
           size: file.size,
           mimeType: file.type || 'application/pdf',
-          url: '/documents/demo.pdf',
+          url: dataUrl,
         }),
       });
 
@@ -100,9 +117,12 @@ export default function EspaceClientPage() {
         setUploadSuccess(true);
         setTimeout(() => setUploadSuccess(false), 4000);
         fetchUserDocs();
+      } else {
+        setUploadError(json.error || 'Échec lors de la transmission du fichier.');
       }
     } catch (err) {
       console.error(err);
+      setUploadError('Erreur réseau lors de la transmission du fichier.');
     } finally {
       setUploading(false);
       e.target.value = '';
@@ -283,7 +303,7 @@ export default function EspaceClientPage() {
           <div className="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3">
             <div className="text-xs font-semibold text-slate-700 flex items-center justify-between">
               <span>Ajouter un nouveau justificatif à votre dossier :</span>
-              <span className="text-[11px] text-slate-400 font-normal hidden sm:inline">Formats acceptés : PDF, PNG, JPG (max 20 Mo)</span>
+              <span className="text-[11px] text-slate-400 font-normal hidden sm:inline">Formats acceptés : PDF, PNG, JPG (max 3,5 Mo)</span>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -312,13 +332,20 @@ export default function EspaceClientPage() {
                 <input
                   type="file"
                   className="hidden"
-                  onChange={handleSimulatedUpload}
+                  onChange={handleFileUpload}
                   disabled={uploading}
                   accept=".pdf,.png,.jpg,.jpeg"
                 />
               </label>
             </div>
           </div>
+
+          {uploadError && (
+            <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+              <span>{uploadError}</span>
+            </div>
+          )}
 
           {uploadSuccess && (
             <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
@@ -367,7 +394,7 @@ export default function EspaceClientPage() {
                             <AlertCircle className="w-3 h-3 text-red-600" /> À remplacer
                           </span>
                           {doc.rejectionReason && (
-                            <div className="text-[10px] text-red-600 italic">{doc.rejectionReason}</div>
+                            <div className="text-xs text-red-600 mt-1 font-medium">{doc.rejectionReason}</div>
                           )}
                         </div>
                       )}
@@ -397,7 +424,7 @@ export default function EspaceClientPage() {
           </p>
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center gap-3">
             <Phone className="w-4 h-4 text-blue-700 shrink-0" />
-            <span>Un besoin urgent ? Contactez le standard de l'étude au <strong>+33 (0)1 42 68 55 00</strong> (du lundi au vendredi, 9h-19h).</span>
+            <span>Un besoin urgent ? Contactez le standard de l'étude au <strong>+33 (0)1 42 68 50 00</strong> (du lundi au vendredi, 9h-18h30).</span>
           </div>
         </div>
       </main>

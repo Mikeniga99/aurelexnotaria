@@ -4,10 +4,16 @@
     "about": "L'Étude",
     "expertises": "Expertises",
     "team": "L'Équipe",
-    "news": "Actualités & Guides",
+    "news": "Actualités",
+    "simulator": "Simulateur",
     "contact": "Contact",
-    "appointment": "Prendre Rendez-vous",
-    "admin": "Espace Gestion"
+    "appointment": "Rendez-vous",
+    "bookOnline": "Prendre rendez-vous en ligne",
+    "admin": "Admin",
+    "login": "Connexion",
+    "register": "Inscription",
+    "logout": "Déconnexion",
+    "mySpace": "Mon espace"
   },
   "hero": {
     "badge": "Office Notarial — Paris & Région Île-de-France",
@@ -91,12 +97,14 @@
     "successMessage": "Nous avons bien reçu votre message et y apporterons une réponse soignée."
   },
   "footer": {
-    "tagline": "Office Notarial — Sécurité, Authenticité & Conseil Patrimonial.",
-    "quickLinks": "Liens Rapides",
-    "legalNotice": "Mentions Légales",
-    "privacyPolicy": "Politique de Confidentialité",
+    "tagline": "Office Notarial — Authentification des actes, conseil patrimonial et sécurité juridique.",
+    "quickLinks": "Navigation",
+    "contactAccess": "Contact & Accès",
+    "legalNotice": "Mentions légales",
+    "privacyPolicy": "Confidentialité",
+    "sitemap": "Équipe & Étude",
     "regulatedFees": "Tarifs & Émoluments Réglementés",
     "mediator": "Médiateur du Notariat",
-    "copyright": "© 2026 Aurelex Notaires. Tous droits réservés. Étude fictive conçue pour démonstration technique."
+    "copyright": "© 2026 Aurelex Notaires. Tous droits réservés."
   }
 }
