@@ -176,7 +176,7 @@ export function AppointmentForm() {
             inputMode="tel"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'appt-phone-err' : undefined}
-            placeholder="01 42 68 00 00"
+            placeholder="06 12 34 56 78"
             {...register('phone')}
             className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-blue-100 ${
               errors.phone ? 'border-red-500' : 'border-slate-300 focus:border-blue-700'

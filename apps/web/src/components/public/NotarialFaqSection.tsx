@@ -20,6 +20,22 @@ export function NotarialFaqSection({ isEn = false }: { isEn?: boolean }) {
           q: 'How do I submit my supporting documents before an appointment?',
           a: 'Once logged in, you can upload your ID, marital status, and property documents directly in the encrypted Client Portal (GED) for verification by our clerks.',
         },
+        {
+          q: 'What is the cost of an authentic will?',
+          a: 'The regulated fees for drafting an authentic will are fixed by law at an affordable standard rate (approx. €116 excl. tax).',
+        },
+        {
+          q: 'What is a Dutreil Pact and how does it reduce inheritance tax?',
+          a: 'The Dutreil Pact grants a 75% tax exemption on the transmission of family business shares upon fulfilling holding and management commitments.',
+        },
+        {
+          q: 'How is a succession settlement handled?',
+          a: 'Settling an estate involves establishing the deed of notoriety, asset inventory, inheritance tax return, and final distribution among heirs.',
+        },
+        {
+          q: 'What is the difference between manual gifts and partition-donations?',
+          a: 'Manual gifts involve movable assets without notarial deeds, whereas partition-donations freeze the valuation of assets given to all children during your lifetime to prevent future disputes.',
+        },
       ]
     : [
         {
@@ -38,7 +54,26 @@ export function NotarialFaqSection({ isEn = false }: { isEn?: boolean }) {
           q: 'Comment transmettre mes pièces justificatives avant le rendez-vous ?',
           a: 'Depuis votre Espace Client sécurisé (GED), vous pouvez déposer votre pièce d’identité, vos justificatifs de domicile ou titres de propriété afin que notre secrétariat instruise votre dossier en amont.',
         },
+        {
+          q: 'Quel est le coût d’un testament authentique ?',
+          a: 'Les émoluments de rédaction d’un testament authentique sont fixés par la loi et s’élèvent à un tarif réglementé accessible (environ 116 € HT).',
+        },
+        {
+          q: 'Qu’est-ce qu’un pacte Dutreil et comment en bénéficier ?',
+          a: 'Le pacte Dutreil permet de bénéficier d’une exonération de 75 % des droits de mutation lors de la transmission d’entreprises familiales sous conditions de conservation des titres.',
+        },
+        {
+          q: 'Comment se déroule le règlement d’une succession ?',
+          a: 'Le règlement comprend l’établissement de l’acte de notoriété, l’inventaire des biens, la déclaration fiscale de succession et le partage final entre les héritiers.',
+        },
+        {
+          q: 'Quelle est la différence entre un don manuel et une donation-partage ?',
+          a: 'Le don manuel porte sur des biens meubles sans formalité notariale (mais déclarable), tandis que la donation-partage fige la valeur des biens transmis entre tous les enfants de son vivant, évitant les conflits futurs.',
+        },
       ];
+
+  const leftColumn = faqs.slice(0, 4);
+  const rightColumn = faqs.slice(4, 8);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -59,7 +94,7 @@ export function NotarialFaqSection({ isEn = false }: { isEn?: boolean }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div className="text-center space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-[#8A6D3B]">
             {isEn ? 'Frequently Asked Questions' : 'Questions fréquentes'}
@@ -69,16 +104,30 @@ export function NotarialFaqSection({ isEn = false }: { isEn?: boolean }) {
           </h2>
         </div>
 
-        <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl bg-white overflow-hidden">
-          {faqs.map((item, idx) => (
-            <details key={idx} className="group p-5 sm:p-6">
-              <summary className="flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-950 cursor-pointer list-none">
-                <span>{item.q}</span>
-                <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 group-open:rotate-180" />
-              </summary>
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed pr-6">{item.a}</p>
-            </details>
-          ))}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl bg-white overflow-hidden">
+            {leftColumn.map((item, idx) => (
+              <details key={idx} className="group p-5 sm:p-6">
+                <summary className="flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-950 cursor-pointer list-none">
+                  <span>{item.q}</span>
+                  <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-sm text-slate-600 leading-relaxed pr-6">{item.a}</p>
+              </details>
+            ))}
+          </div>
+
+          <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl bg-white overflow-hidden">
+            {rightColumn.map((item, idx) => (
+              <details key={idx} className="group p-5 sm:p-6">
+                <summary className="flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-950 cursor-pointer list-none">
+                  <span>{item.q}</span>
+                  <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-sm text-slate-600 leading-relaxed pr-6">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

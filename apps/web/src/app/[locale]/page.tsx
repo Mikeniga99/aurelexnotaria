@@ -4,22 +4,16 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import {
-  Users,
-  Home,
-  Shield,
   Briefcase,
-  UserCheck,
-  Scale,
-  Handshake,
-  Lock,
   Calendar,
   ArrowRight,
-  FileCheck2,
+  TrendingUp,
+  ShieldCheck,
+  Building2,
+  HeartHandshake,
+  Scale,
 } from 'lucide-react';
-import { NotaryFeeSimulator } from '@/components/public/NotaryFeeSimulator';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
-import { PrepareAppointmentSection } from '@/components/public/PrepareAppointmentSection';
-import { NotarialFaqSection } from '@/components/public/NotarialFaqSection';
 import { TypingTitle } from '@/components/public/TypingTitle';
 import { HeroBackgroundCarousel } from '@/components/public/HeroBackgroundCarousel';
 
@@ -35,17 +29,124 @@ export async function generateMetadata({
       ? 'Aurelex Notaires | Civil Law Notary Practice in Paris'
       : 'Aurelex Notaires | Office Notarial Paris Ier',
     description: isEn
-      ? 'Paris-based civil law notary practice advising individuals, families, and businesses on real estate, estate planning, and corporate transactions.'
-      : 'Office notarial à Paris Ier : actes authentiques en droit immobilier, droit de la famille, successions, transmission d’entreprise et gestion de patrimoine.',
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        fr: '/fr',
-        en: '/en',
-      },
-    },
+      ? 'Aurelex Notaires provides high-level legal counsel for real estate transactions, family & estate planning, corporate transactions, and asset protection in Paris.'
+      : 'Office notarial à Paris Ier : actes authentiques en droit immobilier, droit de la famille, successions, gestion de patrimoine et transmission d’entreprise.',
   };
 }
+
+const expertisePoles = [
+  {
+    key: 'strategie',
+    img: '/images/strategie-patrimoine.webp',
+    titleFr: 'La stratégie patrimoniale',
+    titleEn: 'Wealth Strategy',
+    descFr:
+      '« Un Patrimoine, Une stratégie »… telle est notre approche du conseil délivré à nos clients. Pour le patrimoine de chacun d\'eux - quelle que soit leur taille ou leur importance - correspond une stratégie qu\'il convient d\'analyser et de mettre en œuvre dans le respect de leurs objectifs.',
+    descEn:
+      '"One Estate, One Strategy"... this is our approach to advising our clients. For each estate, regardless of size or value, we analyze and implement a custom strategy aligned with personal goals.',
+    href: '/expertises#strategie-patrimoniale',
+  },
+  {
+    key: 'patrimoine',
+    img: '/images/patrimoine.webp',
+    titleFr: 'Le Patrimoine',
+    titleEn: 'Estate & Wealth',
+    descFr:
+      'Qu\'il s\'agisse de le constituer, de le transmettre ou de le protéger, le patrimoine est en constante évolution. Il existe de nombreux outils et techniques qui permettent de le gérer et de le transmettre en préservant son équilibre. Nous construirons avec vous un projet patrimonial sur-mesure et au long-terme.',
+    descEn:
+      'Whether creating, transferring, or protecting your wealth, an estate is constantly evolving. We build long-term, tailor-made strategies using balanced legal tools.',
+    href: '/expertises#patrimoine',
+  },
+  {
+    key: 'entreprise',
+    img: '/images/entreprises.jpg',
+    titleFr: 'L’Entreprise',
+    titleEn: 'Corporate & Business',
+    descFr:
+      'L\'entreprise est une composante sensible du patrimoine. Les opérations qui la concernent sont toujours particulières, techniques et doivent être structurées avec attention et précision. Nous savons que la volonté d\'entreprendre est avant tout une aventure humaine : le désir de partager une même réussite. Nous vous aiderons à créer, structurer et transmettre votre entreprise …',
+    descEn:
+      'A business is a sensitive component of wealth requiring precise structuring. Entrepreneurship is a human adventure: we support you in creating, structuring, and transmitting your business.',
+    href: '/expertises#entreprise',
+  },
+  {
+    key: 'immobilier',
+    img: '/images/immobilier.avif',
+    titleFr: 'L’Immobilier',
+    titleEn: 'Real Estate',
+    descFr:
+      'Aurelex Notaires accompagne ses clients dans la réalisation de l\'ensemble de leurs opérations immobilières. Particuliers ou professionnels, nous garantissons pour chaque projet immobilier, un conseil adapté, et des interlocuteurs disponibles dans le contexte d\'un marché où la réactivité est essentielle.',
+    descEn:
+      'Aurelex Notaires guides clients through all real estate transactions with responsiveness, availability, and tailored counsel for individuals and professionals alike.',
+    href: '/expertises#immobilier',
+  },
+  {
+    key: 'famille',
+    img: '/images/famille.webp',
+    titleFr: 'La Famille',
+    titleEn: 'Family & Succession',
+    descFr:
+      'Officiers ministériels, les notaires d\'Aurelex Notaires vous accompagnent dans tous les moments clefs de la vie de votre famille par un conseil juridique et fiscal adapté à chacune de vos situations. Nous vous aiderons à prendre les bonnes décisions et à rendre vos projets plus sûrs.',
+    descEn:
+      'As public officers, Aurelex Notaires supports your family through key life events with tailored legal and tax advice to ensure informed and secure decisions.',
+    href: '/expertises#famille',
+  },
+  {
+    key: 'financement',
+    img: '/images/financement.jpg',
+    titleFr: 'Le Financement',
+    titleEn: 'Financing & Loans',
+    descFr:
+      'Aurelex Notaires assiste les établissements financiers, investisseurs et entrepreneurs dans leurs projets de financement professionnels et personnels (crédits structurés, crédit-baux, crédits professionnels…).',
+    descEn:
+      'Aurelex Notaires assists financial institutions, investors, and entrepreneurs with personal and professional financing projects (structured loans, leasing, commercial credit).',
+    href: '/expertises#financement',
+  },
+];
+
+const saleItems = [
+  {
+    key: 'appartement-mers',
+    img: '/images/appartement-effet-mers.jpg',
+    tagFr: 'Immobilier · Mers-les-Bains',
+    tagEn: 'Real Estate · Mers-les-Bains',
+    titleFr: 'Appartement L’Effet Mers',
+    titleEn: 'L’Effet Mers Apartment',
+    descFr:
+      'Appartement l’effet Mers se trouve à Mers-les-Bains, à respectivement 400 mètres, 35 km et 35 km de ces lieux d’intérêt : Plage de Mers-les-Bains, Gare de Dieppe et Casino de Dieppe.',
+    descEn:
+      'L’Effet Mers apartment is located in Mers-les-Bains, 400 m from Mers-les-Bains Beach and 35 km from Dieppe Train Station and Dieppe Casino.',
+    priceFr: '245 000 €',
+    priceEn: '€245,000',
+  },
+  {
+    key: 'camping-car',
+    img: '/images/camping-cars.jpg',
+    tagFr: 'Véhicule · Millésime 2025',
+    tagEn: 'Motorhome · 2025 Model',
+    titleFr: 'Camping-car Mercedes Sprinter 415 CDI',
+    titleEn: 'Mercedes Sprinter 415 CDI Motorhome',
+    descFr:
+      'Mercedes Sprinter 415 CDI Traction (2,0 l · 150 ch, boîte automatique) • 4 places carte grise, 2 couchages (lits jumeaux) • Dimensions : 6,92 × 2,30 × 2,75 m • Frigo 142 l, chauffage gasoil 6 000 W.',
+    descEn:
+      'Mercedes Sprinter 415 CDI FWD (2.0L · 150 hp, automatic) • 4 seats, 2 twin berths • 6.92 × 2.30 × 2.75 m • 142L fridge, 6,000 W diesel heater.',
+    priceFr: 'À partir de 88 375 €',
+    priceEn: 'From €88,375',
+  },
+  {
+    key: 'terrain-alleriot',
+    img: '/images/terrain.jpg',
+    tagFr: 'Foncier · Commune d’Allériot',
+    tagEn: 'Land · Allériot',
+    titleFr: 'ALLERIOT « Rue de l’Étang Bonnot » – Dernier Terrain',
+    titleEn: 'ALLERIOT “Rue de l’Étang Bonnot” – Last Plot',
+    descFr:
+      'ALLERIOT « Rue de l’Étang Bonnot » – DERNIER TERRAIN. Commune d’Allériot — Terrain à Bâtir.',
+    descEn:
+      'ALLERIOT “Rue de l’Étang Bonnot” – LAST PLOT. Municipality of Allériot — Building plot.',
+    priceFr: '69 000 €',
+    priceEn: '€69,000',
+  },
+];
 
 export default async function HomePage({
   params,
@@ -55,46 +156,7 @@ export default async function HomePage({
   const { locale } = await params;
   const isEn = locale === 'en';
   const tHero = await getTranslations('hero');
-  const tExp = await getTranslations('expertises');
   const tAbout = await getTranslations('about');
-
-  const serviceCards = [
-    {
-      title: tExp('family'),
-      sub: isEn ? 'Marriage, gifts, inheritance' : 'Mariage, donation, succession',
-      img: '/images/domaine_famille.jpg',
-      icon: Users,
-      href: '/expertises#famille',
-    },
-    {
-      title: tExp('realEstate'),
-      sub: isEn ? 'Acquisitions, sales, leases' : 'Achat, vente, bail commercial',
-      img: '/images/domaine_immobilier.jpg',
-      icon: Home,
-      href: '/expertises#immobilier',
-    },
-    {
-      title: tExp('wealth'),
-      sub: isEn ? 'Tax strategy & asset transfer' : 'Transmission & fiscalité',
-      img: '/images/domaine_patrimoine.jpg',
-      icon: Shield,
-      href: '/expertises#patrimoine',
-    },
-    {
-      title: tExp('business'),
-      sub: isEn ? 'Incorporation, M&A, Dutreil' : 'Création, cession, Pacte Dutreil',
-      img: '/images/domaine_entreprise.jpg',
-      icon: Briefcase,
-      href: '/expertises#affaires',
-    },
-    {
-      title: isEn ? 'Dedicated Counsel' : 'Conseil personnalisé',
-      sub: isEn ? 'Direct notary contact' : 'Un interlocuteur unique',
-      img: '/images/domaine_international.jpg',
-      icon: UserCheck,
-      href: '/rendez-vous',
-    },
-  ];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -128,7 +190,7 @@ export default async function HomePage({
       />
 
       {/* ── HERO ── */}
-      <section className="relative min-h-[84vh] lg:min-h-[88vh] flex flex-col justify-center overflow-hidden pt-36 pb-36 lg:pt-40 lg:pb-44">
+      <section className="relative min-h-[80vh] flex flex-col justify-center overflow-hidden pt-36 pb-24 lg:pt-40 lg:pb-28">
         <HeroBackgroundCarousel />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
@@ -138,77 +200,26 @@ export default async function HomePage({
           />
 
           <div className="max-w-2xl space-y-7 sm:space-y-8">
-            <ScrollReveal variant="focus" delay={120}>
-              <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-white/95 leading-[1.35]">
-                {tHero('title')}
-              </p>
-            </ScrollReveal>
+            <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-white/95 leading-[1.35]">
+              {tHero('title')}
+            </p>
 
-            <ScrollReveal variant="card" delay={180}>
-              <div className="flex flex-wrap items-center gap-5 pt-4">
-                <Link
-                  href="/rendez-vous"
-                  className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-7 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96]"
-                >
-                  <span>{tHero('ctaAppointment')}</span>
-                </Link>
+            <div className="flex flex-wrap items-center gap-5 pt-4">
+              <Link
+                href="/rendez-vous"
+                className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-7 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96]"
+              >
+                <span>{tHero('ctaAppointment')}</span>
+              </Link>
 
-                <Link
-                  href="/etude"
-                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-full text-xs uppercase tracking-wider border border-white/30 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96]"
-                >
-                  <span>{isEn ? 'Discover the firm' : 'Découvrir l’étude'}</span>
-                </Link>
-              </div>
-            </ScrollReveal>
+              <Link
+                href="/etude"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-full text-xs uppercase tracking-wider border border-white/30 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96]"
+              >
+                <span>{isEn ? 'Discover the firm' : 'Découvrir l’étude'}</span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── DOMAINES D'EXPERTISE ── */}
-      <section className="relative z-20 -mt-16 sm:-mt-20 lg:-mt-24 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {serviceCards.map((card, idx) => {
-            const Icon = card.icon;
-            return (
-              <ScrollReveal key={idx} variant="card" delay={idx * 40} className="h-full">
-                <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col border border-slate-100 group h-full">
-                  <div className="h-32 sm:h-36 relative overflow-hidden bg-slate-100">
-                    <Image
-                      src={card.img}
-                      alt={card.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-
-                  <div className="-mt-5 mx-auto w-10 h-10 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center relative z-10 text-slate-700 group-hover:text-[#8A6D3B] group-hover:border-[#D4B483] transition-colors">
-                    <Icon className="w-4 h-4" />
-                  </div>
-
-                  <div className="p-4 pt-2 text-center flex-1 flex flex-col justify-between space-y-2">
-                    <div className="space-y-1">
-                      <h3 className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
-                        {card.title}
-                      </h3>
-                      <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                        {card.sub}
-                      </p>
-                    </div>
-
-                    <Link
-                      href={card.href}
-                      className="text-xs font-bold text-slate-700 hover:text-[#8A6D3B] inline-flex items-center justify-center gap-1 mt-3 transition-colors pt-1"
-                    >
-                      <span>{tExp('viewDetail')}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </ScrollReveal>
-            );
-          })}
         </div>
       </section>
 
@@ -217,211 +228,218 @@ export default async function HomePage({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5">
-              <ScrollReveal variant="glide-left">
-                <div className="relative aspect-[4/5] max-h-[500px] overflow-hidden rounded-3xl shadow-xl border border-slate-200 bg-white">
-                  <Image
-                    src="/images/etude_paris_realiste.jpg"
-                    alt="Immeuble de l’office notarial Aurelex Notaires à Paris"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </ScrollReveal>
+              <div className="relative aspect-[4/5] max-h-[500px] overflow-hidden rounded-3xl shadow-xl border border-slate-200 bg-white">
+                <Image
+                  src="/images/etude_paris_realiste.jpg"
+                  alt="Immeuble de l’office notarial Aurelex Notaires à Paris"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center"
+                />
+              </div>
             </div>
 
-            <div className="lg:col-span-4 space-y-5">
-              <ScrollReveal variant="eyebrow" delay={40}>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#8A6D3B]">
-                  {tAbout('badge')}
-                </span>
-              </ScrollReveal>
+            <div className="lg:col-span-7 space-y-5">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#8A6D3B]">
+                {tAbout('badge')}
+              </span>
 
-              <ScrollReveal variant="title" delay={80}>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-950 leading-tight">
-                  {tAbout('title')}
-                </h2>
-              </ScrollReveal>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-950 leading-tight">
+                {tAbout('title')}
+              </h2>
 
-              <ScrollReveal variant="focus" delay={120}>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                  {tAbout('description')}
-                </p>
-              </ScrollReveal>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                {tAbout('description')}
+              </p>
 
-              <ScrollReveal variant="glide-right" delay={150}>
-                <div className="pt-1">
-                  <Link
-                    href="/etude"
-                    className="inline-flex items-center gap-2 bg-[#0B1938] hover:bg-[#060D1F] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-md transition-all hover:-translate-y-0.5 active:scale-[0.96]"
-                  >
-                    <span>{isEn ? 'Learn more' : 'Découvrir l’office'}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            <div className="lg:col-span-3 space-y-4">
-              {[
-                { icon: Scale, label: tAbout('value1Title') },
-                { icon: Lock, label: tAbout('value2Title') },
-                { icon: Handshake, label: tAbout('value3Title') },
-              ].map((item, idx) => {
-                const IconComp = item.icon;
-                return (
-                  <ScrollReveal key={idx} variant="counter" delay={idx * 50}>
-                    <div className="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:border-[#D4B483]/60 transition-colors">
-                      <div className="w-11 h-11 rounded-xl bg-[#F9F5EE] text-[#8A6D3B] flex items-center justify-center shrink-0">
-                        <IconComp className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
-                        {item.label}
-                      </span>
-                    </div>
-                  </ScrollReveal>
-                );
-              })}
+              <div className="pt-2">
+                <Link
+                  href="/etude"
+                  className="inline-flex items-center gap-2 bg-[#0B1938] hover:bg-[#060D1F] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-md transition-all hover:-translate-y-0.5 active:scale-[0.96]"
+                >
+                  <span>{isEn ? 'Learn more' : 'Découvrir l’office'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── ENGAGEMENTS & GARANTIES DÉONTOLOGIQUES ── */}
-      <section className="py-16 lg:py-24 bg-[#F8FAFC] border-t border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <ScrollReveal variant="title">
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-950 leading-tight">
-                  {tAbout('valuesTitle')}
-                </h2>
-              </ScrollReveal>
+      {/* ── NOTRE EXPERTISE ── */}
+      <section className="py-20 lg:py-28 bg-white border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b border-line">
+            <div className="lg:col-span-6 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+                {isEn ? 'Poles of Competence' : 'Nos Pôles de Compétences'}
+              </p>
 
-              <ScrollReveal variant="card" delay={60}>
-                <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200 shadow-sm space-y-5">
-                  <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#0B1938] text-[#D4B483] flex items-center justify-center shrink-0">
-                      <FileCheck2 className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-1.5">
-                      <h3 className="font-bold text-slate-900 text-base">
-                        {isEn ? 'Authentic deeds & national jurisdiction' : 'Actes authentiques & compétence nationale'}
-                      </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">
-                        {isEn
-                          ? 'In accordance with French notarial law, our deeds carry enforceable legal force across the entire territory, backed by mandatory professional liability insurance.'
-                          : 'Conformément au statut d’officier public et ministériel, nos actes confèrent date certaine et force exécutoire sur l’ensemble du territoire national.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 grid grid-cols-3 gap-4 text-center">
-                    <div>
-                      <div className="text-xl sm:text-2xl font-bold text-[#0B1938] tabular-nums">100 %</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{isEn ? 'Regulated fees' : 'Tarif réglementé'}</div>
-                    </div>
-                    <div>
-                      <div className="text-xl sm:text-2xl font-bold text-[#0B1938] tabular-nums">48 h</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{isEn ? 'First response' : 'Réponse initiale'}</div>
-                    </div>
-                    <div>
-                      <div className="text-xl sm:text-2xl font-bold text-[#0B1938] tabular-nums">RGPD</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{isEn ? 'Encrypted portal' : 'GED sécurisée'}</div>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink tracking-tight">
+                {isEn ? 'Our Expertise' : 'Notre expertise'}
+              </h2>
             </div>
 
             <div className="lg:col-span-6">
-              <ScrollReveal variant="glide-right" delay={80}>
-                <div className="relative h-[280px] sm:h-[340px] rounded-3xl overflow-hidden shadow-lg border border-slate-200">
-                  <Image
-                    src="/images/domaine_patrimoine.jpg"
-                    alt={isEn ? 'Notarial deed signing' : 'Signature d’acte notarié'}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F]/40 via-transparent to-transparent" />
-                </div>
-              </ScrollReveal>
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl lg:ml-auto">
+                {isEn
+                  ? 'The expertise and know-how of Aurelex Notaires team combine across six core areas of competence.'
+                  : 'L’expertise et le savoir-faire des Notaires et collaborateurs d’Aurelex Notaires se conjuguent en six principaux pôles de compétences.'}
+              </p>
             </div>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            {expertisePoles.map((pole, idx) => {
+              const revealVariant =
+                idx % 3 === 0 ? 'glide-left' : idx % 3 === 2 ? 'glide-right' : 'card';
+              return (
+                <ScrollReveal
+                  key={pole.key}
+                  variant={revealVariant}
+                  delay={idx * 90}
+                  duration={0.75}
+                  once={false}
+                >
+                  <article className="group flex flex-col h-full">
+                    <Link
+                      href={pole.href}
+                      className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-line bg-paper-surface block"
+                    >
+                      <Image
+                        src={pole.img}
+                        alt={isEn ? pole.titleEn : pole.titleFr}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    </Link>
+
+                    <div className="pt-5 flex-1 flex flex-col">
+                      <h3 className="font-serif text-2xl font-semibold text-ink leading-snug group-hover:text-accent transition-colors">
+                        <Link href={pole.href}>
+                          {isEn ? pole.titleEn : pole.titleFr}
+                        </Link>
+                      </h3>
+
+                      <p className="mt-2.5 text-[14px] text-ink-muted leading-relaxed flex-1">
+                        {isEn ? pole.descEn : pole.descFr}
+                      </p>
+                    </div>
+                  </article>
+                </ScrollReveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* ── SIMULATEUR DE FRAIS ── */}
-      <section id="simulateur" className="py-16 lg:py-24 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <ScrollReveal variant="eyebrow" delay={40}>
-              <div className="inline-flex items-center gap-2 bg-[#F9F5EE] text-[#0B1938] border border-[#D4B483]/50 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-                <span>{isEn ? 'Official Statutory Scale' : 'Barème Légal Officiel'}</span>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal variant="title" delay={80}>
-              <h2 className="font-serif text-3xl sm:text-4xl font-extrabold text-slate-950">
-                {isEn ? 'Notarial Fee Estimator' : 'Simulateur Réglementé des Frais Notariaux'}
-              </h2>
-            </ScrollReveal>
-
-            <ScrollReveal variant="focus" delay={110}>
-              <p className="text-sm text-slate-600">
-                {isEn
-                  ? 'Estimate disbursements, transfer taxes, and regulated notarial emoluments for your acquisition.'
-                  : 'Estimez immédiatement les débours, droits de mutation et émoluments réglementés de votre acquisition.'}
+      {/* ── NOS BIENS EN VENTES ── */}
+      <section className="py-20 lg:py-24 bg-paper border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b border-line">
+            <div className="lg:col-span-6 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+                {isEn ? 'Notarial Negotiation' : 'Négociation Notariale'}
               </p>
-            </ScrollReveal>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink tracking-tight">
+                {isEn ? 'Properties for Sale' : 'Nos biens en Ventes'}
+              </h2>
+            </div>
+
+            <div className="lg:col-span-6">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl lg:ml-auto">
+                {isEn
+                  ? 'Selected real estate and assets offered for sale with the legal security of our notarial office.'
+                  : 'Sélection de biens immobiliers et mobiliers proposés à la vente sous l’accompagnement juridique de l’étude.'}
+              </p>
+            </div>
           </div>
 
-          <ScrollReveal variant="card" delay={120}>
-            <NotaryFeeSimulator />
-          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {saleItems.map((item, idx) => (
+              <ScrollReveal
+                key={item.key}
+                variant="focus"
+                delay={idx * 140}
+                duration={0.85}
+                once={false}
+                className="h-full"
+              >
+                <article className="group flex flex-col h-full bg-white border border-line rounded-[2px] overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-surface border-b border-line">
+                    <Image
+                      src={item.img}
+                      alt={isEn ? item.titleEn : item.titleFr}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <div className="p-6 flex-1 flex flex-col">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                      {isEn ? item.tagEn : item.tagFr}
+                    </span>
+
+                    <h3 className="mt-2 font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                      {isEn ? item.titleEn : item.titleFr}
+                    </h3>
+
+                    <p className="mt-3 text-[13.5px] text-ink-muted leading-relaxed flex-1">
+                      {isEn ? item.descEn : item.descFr}
+                    </p>
+
+                    <div className="mt-5 pt-4 border-t border-line flex items-baseline justify-between gap-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                        {isEn ? 'Price' : 'Prix'}
+                      </span>
+                      <span className="font-serif text-xl font-semibold text-ink tabular-nums">
+                        {isEn ? item.priceEn : item.priceFr}
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <div className="pt-2 text-center">
+            <Link
+              href="/expertises#immobilier"
+              className="inline-flex items-center gap-2.5 bg-ink hover:bg-info text-white px-7 py-3.5 rounded-lg text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+            >
+              <span>{isEn ? 'View more listings' : "Voir plus d'articles"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
-
-      {/* ── PRÉPARER VOTRE RENDEZ-VOUS (PIÈCES À RÉUNIR) ── */}
-      <PrepareAppointmentSection isEn={isEn} />
-
-      {/* ── FAQ NOTARIALE ── */}
-      <NotarialFaqSection isEn={isEn} />
 
       {/* ── BANNIÈRE CTA ── */}
       <section className="py-14 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         <div className="bg-[#0B1938] rounded-3xl p-8 sm:p-10 lg:p-12 relative overflow-hidden shadow-xl text-white border border-[#D4B483]/25">
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <ScrollReveal variant="glide-left" delay={60}>
-              <div className="flex items-center gap-6 text-center lg:text-left flex-col sm:flex-row">
-                <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                  <Calendar className="w-7 h-7 text-[#D4B483]" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-                    {isEn ? 'Schedule an appointment online' : 'Prenez rendez-vous en ligne'}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 font-normal">
-                    {isEn
-                      ? 'Our secretariat will confirm your slot within 48 business hours.'
-                      : 'Notre secrétariat vous confirme votre créneau sous 48 heures ouvrées.'}
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
+            <div className="space-y-3 text-center lg:text-left max-w-2xl">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold">
+                {isEn ? 'Need legal assistance for your project?' : 'Un projet immobilier, familial ou professionnel ?'}
+              </h2>
+              <p className="text-sm text-slate-300">
+                {isEn
+                  ? 'Contact Aurelex Notaires to arrange a consultation with a civil law notary in Paris.'
+                  : 'Prenez rendez-vous avec un notaire de l’étude Aurelex Notaires pour concrétiser vos démarches.'}
+              </p>
+            </div>
 
-            <ScrollReveal variant="card" delay={100}>
-              <div className="shrink-0">
-                <Link
-                  href="/rendez-vous"
-                  className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-8 py-4 rounded-full text-xs uppercase tracking-wider shadow-lg transition-transform hover:-translate-y-0.5 active:scale-[0.96]"
-                >
-                  <span>{tHero('ctaAppointment')}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </ScrollReveal>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <Link
+                href="/rendez-vous"
+                className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-7 py-3.5 rounded-full text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5 active:scale-[0.96] shadow-lg shadow-black/30"
+              >
+                <Calendar className="w-4 h-4 text-slate-950" />
+                <span>{isEn ? 'Book an appointment' : 'Prendre rendez-vous'}</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
-import { Link, usePathname, useRouter } from '@/i18n/routing';
+import { usePathname, useRouter } from '@/i18n/routing';
 import {
   Menu,
   X,
@@ -11,6 +11,7 @@ import {
   User,
   LogOut,
   LayoutDashboard,
+  ChevronDown,
 } from 'lucide-react';
 
 interface SessionUser {
@@ -19,6 +20,31 @@ interface SessionUser {
   role: string;
 }
 
+interface DropdownItem {
+  href: string;
+  labelFr: string;
+  labelEn: string;
+}
+
+const expertiseItems: DropdownItem[] = [
+  { href: '/expertises#strategie-patrimoniale', labelFr: 'Stratégie patrimoniale', labelEn: 'Asset Strategy' },
+  { href: '/expertises#patrimoine', labelFr: 'Patrimoine', labelEn: 'Wealth & Estate' },
+  { href: '/expertises#entreprise', labelFr: 'Entreprise', labelEn: 'Corporate & Business' },
+  { href: '/expertises#immobilier', labelFr: 'Immobilier', labelEn: 'Real Estate' },
+  { href: '/expertises#famille', labelFr: 'Famille', labelEn: 'Family & Succession' },
+  { href: '/expertises#financement', labelFr: 'Financement', labelEn: 'Financing & Loans' },
+];
+
+const outilsTarifsItems: DropdownItem[] = [
+  { href: '/rendez-vous', labelFr: 'Prise de RDV', labelEn: 'Appointment Booking' },
+  { href: '/outils#telechargements', labelFr: 'Téléchargements utiles', labelEn: 'Useful Downloads' },
+  { href: '/outils#dossiers', labelFr: 'Dossiers thématiques', labelEn: 'Thematic Guides' },
+  { href: '/#simulateur', labelFr: 'Outils de calculs', labelEn: 'Calculation Tools' },
+  { href: '/outils#liens', labelFr: 'Liens utiles', labelEn: 'Useful Links' },
+  { href: '/outils#satisfaction', labelFr: 'Satisfaction client', labelEn: 'Client Reviews' },
+  { href: '/outils#tarifs', labelFr: 'Politique tarifaire', labelEn: 'Fee Schedule' },
+];
+
 export function Navbar() {
   const t = useTranslations('nav');
   const locale = useLocale();
@@ -26,8 +52,22 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const [sessionUser, setSessionUser] = useState<SessionUser | null>(null);
   const [sessionChecked, setSessionChecked] = useState(false);
+  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleMouseEnter = (key: string) => {
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    setOpenDropdown(key);
+  };
+
+  const handleMouseLeave = () => {
+    closeTimeoutRef.current = setTimeout(() => {
+      setOpenDropdown(null);
+    }, 180);
+  };
 
   useEffect(() => {
     fetch('/api/v1/auth/me', { credentials: 'include' })
@@ -72,6 +112,7 @@ export function Navbar() {
   const handleNavClick = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    setOpenDropdown(null);
 
     if (href.startsWith('/#')) {
       const anchor = href.replace('/', '');
@@ -103,12 +144,24 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: '/', label: t('home') },
-    { href: '/etude', label: t('about') },
-    { href: '/expertises', label: t('expertises') },
-    { href: '/actualites', label: t('news') },
-    { href: '/#simulateur', label: t('simulator') },
-    { href: '/contact', label: t('contact') },
+    { key: 'home', href: '/', labelFr: 'Accueil', labelEn: 'Home' },
+    {
+      key: 'expertises',
+      href: '/expertises',
+      labelFr: 'Expertises',
+      labelEn: 'Expertise',
+      dropdownItems: expertiseItems,
+    },
+    { key: 'actualites', href: '/actualites', labelFr: 'Actualités', labelEn: 'News' },
+    {
+      key: 'outils-et-tarifs',
+      href: '/outils-et-tarifs',
+      labelFr: 'Outils et tarifs',
+      labelEn: 'Tools & Fees',
+      dropdownItems: outilsTarifsItems,
+    },
+    { key: 'simulateur', href: '/#simulateur', labelFr: 'Simulateur', labelEn: 'Simulator' },
+    { key: 'contact', href: '/contact', labelFr: 'Contact', labelEn: 'Contact' },
   ];
 
   const nextLocale = locale === 'fr' ? 'en' : 'fr';
@@ -117,7 +170,6 @@ export function Navbar() {
     router.replace(pathname || '/', { locale: nextLocale });
   };
 
-  const linkBase = 'text-[13px] transition-colors duration-150';
   const actionBase =
     'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-[12px] font-medium transition-all duration-150';
 
@@ -131,12 +183,12 @@ export function Navbar() {
         }`}
       >
         <div
-          className={`max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-6 transition-[padding] duration-200 ${
+          className={`max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4 transition-[padding] duration-200 ${
             scrolled ? 'py-2.5' : 'py-3.5'
           }`}
         >
           {/* Identité */}
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-3.5 shrink-0">
             <a
               href={`/${locale}`}
               onClick={handleLogoClick}
@@ -180,28 +232,88 @@ export function Navbar() {
           </div>
 
           {/* Navigation desktop */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-9 ml-8">
+          <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 ml-4">
             {navLinks.map((link) => {
+              const label = locale === 'fr' ? link.labelFr : link.labelEn;
+              const hasDropdown = Boolean(link.dropdownItems && link.dropdownItems.length > 0);
+              const isOpen = openDropdown === link.key;
               const isActive =
-                link.href === '/'
+                link.key !== 'home' &&
+                (link.href === '/'
                   ? pathname === '/'
-                  : pathname.startsWith(link.href) && !link.href.includes('#');
+                  : pathname.startsWith(link.href) && !link.href.includes('#'));
+
+              if (hasDropdown) {
+                return (
+                  <div
+                    key={link.key}
+                    className="relative group py-1"
+                    onMouseEnter={() => handleMouseEnter(link.key)}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    <a
+                      href={`/${locale}${link.href}`}
+                      onClick={handleNavClick(link.href)}
+                      aria-current={isActive ? 'page' : undefined}
+                      aria-expanded={isOpen}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-bold text-[12px] xl:text-[13px] tracking-wider uppercase transition-all duration-200 ${
+                        isOpen || isActive
+                          ? 'bg-[#031b38] text-white shadow-sm'
+                          : 'text-ink/85 hover:text-white hover:bg-[#031b38]'
+                      }`}
+                    >
+                      <span>{label.toUpperCase()}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-white' : 'text-current'
+                        }`}
+                      />
+                    </a>
+
+                    {/* Menu déroulant au hover */}
+                    <div
+                      className={`absolute left-0 top-full pt-1.5 w-64 z-50 transition-all duration-200 origin-top-left ${
+                        isOpen
+                          ? 'opacity-100 scale-100 pointer-events-auto visible'
+                          : 'opacity-0 scale-95 pointer-events-none invisible group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto group-hover:visible'
+                      }`}
+                    >
+                      <div className="bg-white rounded-lg shadow-2xl border border-slate-200/90 py-1 overflow-hidden">
+                        {link.dropdownItems!.map((item, index) => {
+                          const itemLabel = locale === 'fr' ? item.labelFr : item.labelEn;
+                          const isLast = index === link.dropdownItems!.length - 1;
+                          return (
+                            <a
+                              key={item.labelFr}
+                              href={`/${locale}${item.href}`}
+                              onClick={handleNavClick(item.href)}
+                              className={`block px-5 py-2.5 text-[13.5px] font-normal text-slate-600 hover:text-[#031b38] hover:bg-slate-50 transition-colors ${
+                                !isLast ? 'border-b border-dashed border-slate-200/70' : ''
+                              }`}
+                            >
+                              {itemLabel}
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
                 <a
-                  key={link.label}
+                  key={link.key}
                   href={link.href === '/' ? `/${locale}` : `/${locale}${link.href}`}
                   onClick={handleNavClick(link.href)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-1 ${linkBase} ${
+                  className={`inline-flex items-center px-3.5 py-2 rounded-lg font-bold text-[12px] xl:text-[13px] tracking-wider uppercase transition-all duration-200 ${
                     isActive
-                      ? 'text-ink font-semibold'
-                      : 'font-medium text-ink/70 hover:text-ink'
+                      ? 'bg-[#031b38] text-white shadow-sm'
+                      : 'text-ink/85 hover:text-white hover:bg-[#031b38]'
                   }`}
                 >
-                  {link.label}
-                  {isActive && (
-                    <span className="absolute left-0 right-0 -bottom-1 h-[2px] rounded-full bg-info" />
-                  )}
+                  {label.toUpperCase()}
                 </a>
               );
             })}
@@ -290,17 +402,65 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="lg:hidden absolute top-full inset-x-0 max-h-[calc(100vh-64px)] overflow-y-auto bg-white/[0.98] backdrop-blur-xl backdrop-saturate-150 border-b border-ink/10 shadow-[0_24px_48px_-16px_rgba(14,34,68,0.18)]">
           <nav className="px-5 sm:px-8 py-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href === '/' ? `/${locale}` : `/${locale}${link.href}`}
-                onClick={handleNavClick(link.href)}
-                className="flex items-center justify-between py-3.5 border-b border-ink/10 text-[15px] text-ink/85 hover:text-ink transition-colors"
-              >
-                <span>{link.label}</span>
-                <ArrowRight className="w-4 h-4 text-ink/35" />
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const label = locale === 'fr' ? link.labelFr : link.labelEn;
+              const hasDropdown = Boolean(link.dropdownItems && link.dropdownItems.length > 0);
+              const isAccordionOpen = mobileAccordion === link.key;
+
+              if (hasDropdown) {
+                return (
+                  <div key={link.key} className="border-b border-ink/10">
+                    <div className="flex items-center justify-between py-3.5">
+                      <a
+                        href={`/${locale}${link.href}`}
+                        onClick={handleNavClick(link.href)}
+                        className="text-[15px] text-ink/85 font-semibold hover:text-ink transition-colors"
+                      >
+                        <span>{label}</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setMobileAccordion(isAccordionOpen ? null : link.key)}
+                        className="p-1.5 rounded-md text-ink/50 hover:text-ink hover:bg-slate-100 transition-colors"
+                        aria-label={`Afficher le sous-menu ${label}`}
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isAccordionOpen ? 'rotate-180 text-ink' : ''
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    {isAccordionOpen && (
+                      <div className="pl-4 pb-3 space-y-1 border-t border-ink/5 pt-2 bg-slate-50/70 rounded-lg mb-2">
+                        {link.dropdownItems!.map((item) => (
+                          <a
+                            key={item.labelFr}
+                            href={`/${locale}${item.href}`}
+                            onClick={handleNavClick(item.href)}
+                            className="block py-2 px-3 text-[13.5px] text-slate-700 hover:text-[#031b38] hover:bg-slate-100 rounded-md transition-colors"
+                          >
+                            {locale === 'fr' ? item.labelFr : item.labelEn}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  key={link.key}
+                  href={link.href === '/' ? `/${locale}` : `/${locale}${link.href}`}
+                  onClick={handleNavClick(link.href)}
+                  className="flex items-center justify-between py-3.5 border-b border-ink/10 text-[15px] text-ink/85 hover:text-ink transition-colors"
+                >
+                  <span>{label}</span>
+                  <ArrowRight className="w-4 h-4 text-ink/35" />
+                </a>
+              );
+            })}
           </nav>
 
           <div className="px-5 sm:px-8 pt-4 pb-6">
@@ -309,7 +469,7 @@ export function Navbar() {
                 <a
                   href="/espace-client"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 h-10 rounded-lg border border-ink/15 bg-white text-ink text-[12px]"
+                  className="flex items-center justify-center gap-2 h-10 rounded-lg border border-ink/15 bg-[#031b38] text-white text-[12px]"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span className="truncate">{sessionUser.firstName || t('mySpace')}</span>
@@ -330,7 +490,7 @@ export function Navbar() {
               <a
                 href="/admin/login?mode=login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 h-11 rounded-lg bg-info text-white text-[13px] font-medium hover:bg-ink transition-colors shadow-sm"
+                className="flex items-center justify-center gap-2 h-11 rounded-lg bg-[#031b38] text-white text-[13px] font-medium hover:bg-ink transition-colors shadow-sm"
               >
                 <User className="w-4 h-4" />
                 <span>{t('login')}</span>
