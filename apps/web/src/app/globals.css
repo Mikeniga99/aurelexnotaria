@@ -2,16 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════════════════════════════════════════════════════════
+   AURELEX — DESIGN TOKENS
+   Charte : papier / encre / bordeaux
+   Proportion cible : 70 % papier — 25 % encre — 5 % accent
+   ═══════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #F8FAFC;
-  --foreground: #0F172A;
-  --navy: #0B1938;
-  --navy-deep: #060D1F;
-  --blue-vibrant: #2563EB;
-  --blue-electric: #0284C7;
-  --bordeaux: #6B0F1A;
-  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --apple-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  color-scheme: light;
+
+  /* Papier */
+  --paper: #FAF9F6;
+  --paper-surface: #F1EEE7;
+  --line: #E3DED3;
+
+  /* Encre */
+  --ink: #0E2244;
+  --ink-deep: #081527;
+  --ink-muted: #5B6472;
+
+  /* Accent */
+  --accent: #6B0F1A;
+  --accent-hover: #56101A;
+
+  /* Laiton — emblème et sceau uniquement. Jamais un texte, un bouton
+     ou un élément d'interface. Contraste insuffisant sur papier. */
+  --brass: #A8895C;
+
+  /* Sémantique */
+  --success: #1F6B45;
+  --success-bg: #EDF5F0;
+  --success-border: #C7DFD2;
+
+  --error: #9B1C24;
+  --error-bg: #FBEEEE;
+  --error-border: #EFC9CB;
+
+  --warning: #8A5A12;
+  --warning-bg: #FBF4E6;
+  --warning-border: #EAD9B4;
+
+  --info: #1E4E79;
+  --info-bg: #EDF3F8;
+  --info-border: #C8D9E8;
+
+  /* Alias de compatibilité — à supprimer en Phase 5 */
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 html {
@@ -20,9 +57,9 @@ html {
 }
 
 body {
-  color: var(--foreground);
-  background-color: var(--background);
-  font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  font-family: var(--font-sans), 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -37,111 +74,66 @@ textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
-.apple-press {
-  transition: transform 120ms var(--apple-ease), opacity 120ms var(--apple-ease);
-}
-.apple-press:active {
-  transform: scale(0.97);
+/* Focus clavier visible et sobre.
+   currentColor garantit un anneau lisible sur papier clair comme sur encre :
+   14.99:1 sur les deux fonds, 11.68:1 sur un bouton accent. */
+:where(a, button, [role='button'], input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   text-wrap: balance;
-  letter-spacing: -0.025em;
-}
-
-.tracking-display {
-  letter-spacing: -0.03em;
-}
-
-.leading-display {
-  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 /* ═══════════════════════════════════════
-   TYPOGRAPHY
-═══════════════════════════════════════ */
+   TYPOGRAPHIE
+   ═══════════════════════════════════════ */
 
 .font-serif {
-  font-family: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
-  font-feature-settings: "liga" 1, "kern" 1;
+  font-family: var(--font-serif), 'Newsreader', Georgia, serif;
+  font-feature-settings: 'liga' 1, 'kern' 1;
 }
 
 .font-sans {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: var(--font-sans), 'IBM Plex Sans', system-ui, sans-serif;
 }
 
 /* ═══════════════════════════════════════
-   LIQUID GLASS (EFFETS DE VERRE CRISTALLIN CLAIR)
-═══════════════════════════════════════ */
+   SCROLLBAR & SÉLECTION
+   ═══════════════════════════════════════ */
 
-/* Liquid Glass Clair (pour cartes, formulaires, conteneurs) */
-.liquid-glass-dark,
-.liquid-glass-light {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06),
-              0 0 1px 1px rgba(255, 255, 255, 0.9) inset;
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC8BA;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B3AA98;
 }
 
-/* Liquid Glass Lumineux Azur */
-.liquid-glass-blue {
-  background: linear-gradient(135deg, rgba(239, 246, 255, 0.92) 0%, rgba(255, 255, 255, 0.95) 100%);
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  border: 1px solid rgba(191, 219, 254, 0.85);
-  box-shadow: 0 20px 45px -12px rgba(37, 99, 235, 0.12),
-              inset 0 1px 2px 0 rgba(255, 255, 255, 0.9);
+::selection {
+  background-color: var(--accent);
+  color: var(--paper);
 }
 
-/* Liquid Glass Ultra-Clear (boutons & pilules) */
-.liquid-glass-pill {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
+/* ═══════════════════════════════════════════════════════════
+   LEGACY — COMPATIBILITÉ TEMPORAIRE
+   Ces classes sont encore utilisées par des composants non
+   migrés. Ne pas modifier avant leur migration effective.
+   Suppression prévue en Phase 5.
+   ═══════════════════════════════════════════════════════════ */
 
-.liquid-glass-pill:hover {
-  background: #FFFFFF;
-  border-color: rgba(37, 99, 235, 0.4);
-  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.12);
-}
-
-/* ═══════════════════════════════════════
-   DÉGRADÉS & COULEURS DU THÈME CLAIR
-═══════════════════════════════════════ */
-
-.blue-gradient-text {
-  background: linear-gradient(135deg, #0B1938 0%, #1D4ED8 55%, #2563EB 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.bordeaux-gradient-text {
-  background: linear-gradient(135deg, #6B0F1A 0%, #881337 60%, #991B1B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.blue-glow-text {
-  text-shadow: 0 0 20px rgba(37, 99, 235, 0.25);
-}
-
-/* Ligne subtile azur */
-.neon-line {
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.35) 50%, transparent 100%);
-}
-
-/* ═══════════════════════════════════════
-   ANIMATIONS AU DÉFILEMENT & APPARITION
-═══════════════════════════════════════ */
-
+/* Utilisée par Navbar (menu mobile) et ExpertisesShowcase */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -153,74 +145,13 @@ h1, h2, h3 {
   }
 }
 
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes blurFocus {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulseSubtle {
-  0%, 100% {
-    opacity: 0.75;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
 .animate-fade-in-up {
   animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.animate-slide-left {
-  animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-slide-right {
-  animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-blur-focus {
-  animation: blurFocus 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-pulse-glow {
-  animation: pulseSubtle 6s ease-in-out infinite;
-}
-
-/* ═══════════════════════════════════════
-   BOUTONS MODERNES HAUT DE GAMME
-═══════════════════════════════════════ */
-
+/* Utilisés par ContactForm, AppointmentForm et ExpertisesShowcase */
 .btn-liquid-primary {
-  @apply relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 
+  @apply relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5
          text-xs uppercase tracking-widest font-bold text-white
          rounded-full overflow-hidden transition-all duration-300;
   background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 50%, #3B82F6 100%);
@@ -233,7 +164,7 @@ h1, h2, h3 {
 }
 
 .btn-liquid-secondary {
-  @apply relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 
+  @apply relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5
          text-xs uppercase tracking-widest font-semibold text-slate-800
          rounded-full overflow-hidden transition-all duration-300;
   background: rgba(255, 255, 255, 0.95);
@@ -251,35 +182,9 @@ h1, h2, h3 {
 }
 
 /* ═══════════════════════════════════════
-   SCROLLBAR FLUIDE THÈME CLAIR
-═══════════════════════════════════════ */
+   RÉVÉLATION AU DÉFILEMENT (ScrollReveal)
+   ═══════════════════════════════════════ */
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #F1F5F9;
-}
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
-}
-
-::selection {
-  background-color: #2563EB;
-  color: #FFFFFF;
-}
-
-/* ═══════════════════════════════════════
-   LUXURY EDITORIAL MOTION & APPLE DESIGN SYSTEM
-   Régit la cinétique typographique selon la hiérarchie visuelle
-═══════════════════════════════════════ */
-
-/* 1. Grands Titres : Masked Editorial Rise */
 @keyframes editorialMaskUp {
   0% {
     opacity: 0;
@@ -291,7 +196,6 @@ h1, h2, h3 {
   }
 }
 
-/* 2. Paragraphes & Sous-titres : Douce apparition sans flou */
 @keyframes lensFocusIn {
   0% {
     opacity: 0;
@@ -303,7 +207,6 @@ h1, h2, h3 {
   }
 }
 
-/* 3. Glissement Latéral Doux Droite -> Centre */
 @keyframes silkGlideRight {
   0% {
     opacity: 0;
@@ -315,7 +218,6 @@ h1, h2, h3 {
   }
 }
 
-/* 4. Glissement Latéral Doux Gauche -> Centre */
 @keyframes silkGlideLeft {
   0% {
     opacity: 0;
@@ -327,7 +229,6 @@ h1, h2, h3 {
   }
 }
 
-/* 5. Cartes & Modules : Élévation légère */
 @keyframes ambientCardFloat {
   0% {
     opacity: 0;
@@ -339,7 +240,6 @@ h1, h2, h3 {
   }
 }
 
-/* 6. Surtitres & Badges */
 @keyframes eyebrowExpand {
   0% {
     opacity: 0;
@@ -351,7 +251,6 @@ h1, h2, h3 {
   }
 }
 
-/* 7. Citations & Témoignages */
 @keyframes quoteUnfold {
   0% {
     opacity: 0;
@@ -363,7 +262,6 @@ h1, h2, h3 {
   }
 }
 
-/* 8. Chiffres & Compteurs */
 @keyframes counterReveal {
   0% {
     opacity: 0;
@@ -375,7 +273,6 @@ h1, h2, h3 {
   }
 }
 
-/* Base d'initialisation et déclenchement fluide sans clignotement */
 .reveal-init {
   opacity: 0;
 }
@@ -386,7 +283,6 @@ h1, h2, h3 {
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Classes utilitaires modulaires */
 .anim-title-rise {
   animation-name: editorialMaskUp;
   animation-duration: 0.45s;
@@ -428,76 +324,8 @@ h1, h2, h3 {
 }
 
 /* ═══════════════════════════════════════
-   ANIMATIONS NOTARIALES D'AUTHENTIFICATION (ACTE & SCEAU)
-═══════════════════════════════════════ */
-
-@keyframes parchmentUnroll {
-  0% {
-    opacity: 0;
-    transform: translateY(20px) scale(0.92);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(0) scale(1.01);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes signatureDraw {
-  0% {
-    stroke-dashoffset: 450;
-    opacity: 0.2;
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-@keyframes sealStamp {
-  0% {
-    opacity: 0;
-    transform: scale(2.4) rotate(-25deg);
-    filter: blur(4px);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(0.94) rotate(0deg);
-    filter: blur(0px);
-  }
-  85% {
-    transform: scale(1.05) rotate(1deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@keyframes quillFloat {
-  0%, 100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(-3px, -4px) rotate(-3deg);
-  }
-}
-
-.anim-parchment {
-  animation: parchmentUnroll 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.anim-seal-stamp {
-  animation: sealStamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* ── NOUVELLE ANIMATION : BALANCE DE JUSTICE & MAILLET NOTARIAL ── */
+   LOADER NOTARIAL (NotarialActLoader)
+   ═══════════════════════════════════════ */
 
 @keyframes balanceBeamSway {
   0%, 100% {
@@ -575,15 +403,6 @@ h1, h2, h3 {
   }
 }
 
-@keyframes progressGleam {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
 .anim-balance-beam {
   transform-origin: 110px 42px;
   animation: balanceBeamSway 3.2s ease-in-out infinite;
@@ -609,11 +428,14 @@ h1, h2, h3 {
   animation: shockwavePulse 2.2s ease-out infinite;
 }
 
-.anim-progress-gleam {
-  animation: progressGleam 1.8s ease-in-out infinite;
-}
+/* ═══════════════════════════════════════
+   ACCESSIBILITÉ — MOUVEMENT RÉDUIT
+   ═══════════════════════════════════════ */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .reveal-init {
     opacity: 1 !important;
     visibility: visible !important;
@@ -624,5 +446,12 @@ h1, h2, h3 {
     transform: none !important;
     filter: none !important;
   }
+  .animate-fade-in-up,
+  .anim-balance-beam,
+  .anim-plate-left,
+  .anim-plate-right,
+  .anim-gavel,
+  .anim-shockwave {
+    animation: none !important;
+  }
 }
-

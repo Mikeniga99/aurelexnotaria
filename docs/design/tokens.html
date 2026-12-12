@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aurelex — Planche de tokens · Phase 0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #FAF9F6;
+    --paper-surface: #F1EEE7;
+    --line: #E3DED3;
+    --ink: #0E2244;
+    --ink-deep: #081527;
+    --ink-muted: #5B6472;
+    --accent: #6B0F1A;
+    --accent-hover: #56101A;
+    --brass: #A8895C;
+    --success: #1F6B45;
+    --success-bg: #EDF5F0;
+    --success-border: #C7DFD2;
+    --error: #9B1C24;
+    --error-bg: #FBEEEE;
+    --error-border: #EFC9CB;
+    --warning: #8A5A12;
+    --warning-bg: #FBF4E6;
+    --warning-border: #EAD9B4;
+    --info: #1E4E79;
+    --info-bg: #EDF3F8;
+    --info-border: #C8D9E8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: 'Newsreader', Georgia, serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 96px; }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::after { content: ''; height: 1px; width: 48px; background: var(--line); }
+  h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 52px; line-height: 1.05; margin: 18px 0 10px; letter-spacing: -.02em; }
+  .lede { font-size: 16px; line-height: 1.65; color: var(--ink-muted); max-width: 620px; margin: 0; }
+  .rule { height: 1px; background: var(--line); border: 0; margin: 56px 0 36px; }
+  h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 28px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .section-note { font-size: 13px; color: var(--ink-muted); margin: 0 0 22px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .swatch { border: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; }
+  .swatch .chip { height: 96px; border-bottom: 1px solid var(--line); position: relative; }
+  .swatch .meta { padding: 12px 14px 14px; }
+  .swatch .name { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+  .swatch .hex { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .swatch .use { font-size: 11.5px; color: var(--ink-muted); margin-top: 8px; line-height: 1.45; }
+  .ratio { font-size: 11px; font-weight: 600; padding: 2px 7px; border: 1px solid var(--line); border-radius: 2px; white-space: nowrap; }
+  .pass { color: #1F6B45; border-color: var(--success-border); background: var(--success-bg); }
+  .fail { color: var(--accent); border-color: var(--error-border); background: var(--error-bg); }
+
+  .semantic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sem { border-radius: 2px; padding: 16px; border: 1px solid; }
+  .sem .lab { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .sem .txt { font-size: 13px; margin-top: 8px; line-height: 1.5; }
+  .sem .hexes { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; margin-top: 12px; opacity: .85; }
+
+  .type-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-sample { margin: 0; }
+  .type-meta { font-size: 11px; color: var(--ink-muted); white-space: nowrap; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  .display { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 56px; line-height: 1.02; letter-spacing: -.025em; }
+  .h1s { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; }
+  .h2s { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.15; letter-spacing: -.015em; }
+  .h3s { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.25; }
+  .body-s { font-size: 16px; line-height: 1.7; color: var(--ink); max-width: 640px; }
+  .label-s { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted); }
+
+  .ratio-bar { display: flex; height: 40px; border: 1px solid var(--line); }
+  .ratio-bar div { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+  .rb-paper { flex: 70; background: var(--paper); color: var(--ink); border-right: 1px solid var(--line); }
+  .rb-ink { flex: 25; background: var(--ink); color: var(--paper); }
+  .rb-accent { flex: 5; background: var(--accent); color: var(--paper); }
+
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rule-card { border: 1px solid var(--line); padding: 18px 20px; background: #fff; }
+  .rule-card h3 { font-family: 'Newsreader', Georgia, serif; font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+  .rule-card p { font-size: 13px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
+  .rule-card code { font-family: ui-monospace, monospace; font-size: 12px; color: var(--ink); background: var(--paper-surface); padding: 1px 4px; }
+
+  .focus-card { grid-column: 1 / -1; }
+  .focus-strip { display: flex; align-items: center; gap: 18px; padding: 16px; margin-top: 10px; border: 1px solid var(--line); }
+  .focus-strip.dark { background: var(--ink); border-color: var(--ink); }
+  .focus-chip { padding: 8px 15px; font-size: 13px; font-weight: 600; outline: 2px solid currentColor; outline-offset: 2px; }
+  .focus-strip.light .focus-chip { color: var(--ink); }
+  .focus-strip.dark .focus-chip { color: var(--paper); }
+
+  .removed { display: flex; flex-wrap: wrap; gap: 8px; }
+  .removed span { border: 1px dashed var(--line); padding: 6px 10px; font-size: 11.5px; color: var(--ink-muted); text-decoration: line-through; text-decoration-color: var(--accent); }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 40px 20px 64px; }
+    h1 { font-size: 38px; }
+    .swatches, .semantic, .rules { grid-template-columns: 1fr 1fr; }
+    .display { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Phase 0 · Fondations</div>
+  <h1>Planche de tokens</h1>
+  <p class="lede">Charte papier / encre / bordeaux. Les ratios de contraste affichés sont calculés selon la formule WCAG 2.1 (sRGB, luminance relative) sur le fond indiqué.</p>
+
+  <hr class="rule" />
+
+  <h2>Palette structurante</h2>
+  <p class="section-note">Contraste mesuré sur <code>paper #FAF9F6</code>.</p>
+  <div class="swatches">
+    <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div class="meta"><div class="name">paper <span class="ratio">fond</span></div><div class="hex">#FAF9F6</div><div class="use">Fond de page. 70 % de la surface.</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--paper-surface)"></div><div class="meta"><div class="name">paper-surface <span class="ratio">surface</span></div><div class="hex">#F1EEE7</div><div class="use">Cartes, sections alternées. Non textuel.</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--line)"></div><div class="meta"><div class="name">line <span class="ratio">filet</span></div><div class="hex">#E3DED3</div><div class="use">Filets 1px. Décoratif, jamais porteur d'information seule.</div></div></div>
+
+    <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><div class="name">ink <span class="ratio pass" data-fg="#0E2244" data-bg="#FAF9F6">—</span></div><div class="hex">#0E2244</div><div class="use">Structure : nav, titres, footer. 25 %.</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--ink-deep)"></div><div class="meta"><div class="name">ink-deep <span class="ratio pass" data-fg="#081527" data-bg="#FAF9F6">—</span></div><div class="hex">#081527</div><div class="use">Footer bas, aplats profonds.</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--ink-muted)"></div><div class="meta"><div class="name">ink-muted <span class="ratio pass" data-fg="#5B6472" data-bg="#FAF9F6">—</span></div><div class="hex">#5B6472</div><div class="use">Texte secondaire, labels. AA dès 14px.</div></div></div>
+
+    <div class="swatch"><div class="chip" style="background:var(--accent)"></div><div class="meta"><div class="name">accent <span class="ratio pass" data-fg="#6B0F1A" data-bg="#FAF9F6">—</span></div><div class="hex">#6B0F1A</div><div class="use">Filet actif, focus, sceau. 5 % maximum.</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--accent-hover)"></div><div class="meta"><div class="name">accent-hover <span class="ratio pass" data-fg="#56101A" data-bg="#FAF9F6">—</span></div><div class="hex">#56101A</div><div class="use">Survol des éléments accent.</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--brass)"></div><div class="meta"><div class="name">brass <span class="ratio">décoratif</span></div><div class="hex">#A8895C</div><div class="use">Emblème et sceau uniquement. 3.12:1 sur papier, 4.81:1 sur encre. Jamais texte courant.</div></div></div>
+  </div>
+
+  <hr class="rule" />
+
+  <h2>Sémantique</h2>
+  <p class="section-note">Texte sur son propre fond. Le couple texte/fond est vérifié, pas la couleur seule.</p>
+  <div class="semantic">
+    <div class="sem" style="background:var(--success-bg);border-color:var(--success-border)">
+      <div class="lab" style="color:var(--success)">Success</div>
+      <div class="txt" style="color:var(--success)">Acte validé, dossier complet. <span class="ratio pass" data-fg="#1F6B45" data-bg="#EDF5F0">—</span></div>
+      <div class="hexes" style="color:var(--success)">#1F6B45 · #EDF5F0 · #C7DFD2</div>
+    </div>
+    <div class="sem" style="background:var(--error-bg);border-color:var(--error-border)">
+      <div class="lab" style="color:var(--error)">Error</div>
+      <div class="txt" style="color:var(--error)">Pièce manquante, champ invalide. <span class="ratio pass" data-fg="#9B1C24" data-bg="#FBEEEE">—</span></div>
+      <div class="hexes" style="color:var(--error)">#9B1C24 · #FBEEEE · #EFC9CB</div>
+    </div>
+    <div class="sem" style="background:var(--warning-bg);border-color:var(--warning-border)">
+      <div class="lab" style="color:var(--warning)">Warning</div>
+      <div class="txt" style="color:var(--warning)">Délai à confirmer, pièce à vérifier. <span class="ratio pass" data-fg="#8A5A12" data-bg="#FBF4E6">—</span></div>
+      <div class="hexes" style="color:var(--warning)">#8A5A12 · #FBF4E6 · #EAD9B4</div>
+    </div>
+    <div class="sem" style="background:var(--info-bg);border-color:var(--info-border)">
+      <div class="lab" style="color:var(--info)">Info</div>
+      <div class="txt" style="color:var(--info)">Information neutre, aide contextuelle. <span class="ratio pass" data-fg="#1E4E79" data-bg="#EDF3F8">—</span></div>
+      <div class="hexes" style="color:var(--info)">#1E4E79 · #EDF3F8 · #C8D9E8</div>
+    </div>
+  </div>
+
+  <hr class="rule" />
+
+  <h2>Typographies</h2>
+  <p class="section-note">Newsreader (titres) · IBM Plex Sans (textes et interface).</p>
+  <div class="type-row"><p class="type-sample display serif">L'acte authentique</p><span class="type-meta">Newsreader 500 · 56/1.02</span></div>
+  <div class="type-row"><p class="type-sample h1s serif">Un office, une continuité</p><span class="type-meta">Newsreader 500 · 40/1.08</span></div>
+  <div class="type-row"><p class="type-sample h2s serif">Droit de la famille et successions</p><span class="type-meta">Newsreader 500 · 30/1.15</span></div>
+  <div class="type-row"><p class="type-sample h3s serif">Prendre rendez-vous</p><span class="type-meta">Newsreader 600 · 22/1.25</span></div>
+  <div class="type-row"><p class="type-sample body-s">Chaque acte est reçu par un notaire, officier public et ministériel. Le conseil s'inscrit dans la durée : transmission, immobilier, patrimoine.</p><span class="type-meta">IBM Plex Sans 400 · 16/1.7</span></div>
+  <div class="type-row"><p class="type-sample label-s">Barème légal officiel</p><span class="type-meta">IBM Plex Sans 600 · 11 · +0.16em</span></div>
+
+  <hr class="rule" />
+
+  <h2>Règles d'usage</h2>
+  <div class="ratio-bar" aria-label="Répartition 70 % papier, 25 % encre, 5 % accent">
+    <div class="rb-paper">70 % PAPIER</div>
+    <div class="rb-ink">25 % ENCRE</div>
+    <div class="rb-accent">5 %</div>
+  </div>
+  <div class="rules" style="margin-top:14px">
+    <div class="rule-card">
+      <h3>Le bordeaux ne remplit pas</h3>
+      <p>Il ne porte qu'un signal : filet de 2px, état actif, focus, sceau. Jamais un aplat de footer, jamais une grande surface à côté du navy.</p>
+    </div>
+    <div class="rule-card">
+      <h3>Le laiton est décoratif</h3>
+      <p><code>#A8895C</code> n'atteint pas 4.5:1 sur papier. Il reste réservé à l'emblème et au sceau, en grande taille ou purement graphique.</p>
+    </div>
+    <div class="rule-card">
+      <h3>Le filet n'informe pas seul</h3>
+      <p><code>line</code> sépare. Un état ne doit jamais dépendre uniquement d'un changement de filet : texte, icône ou libellé l'accompagnent.</p>
+    </div>
+    <div class="rule-card focus-card">
+      <h3>Focus clavier — fond clair et fond sombre</h3>
+      <p>Contour <code>2px currentColor</code>, offset 2px. Il suit la couleur du texte : 14.99:1 sur papier comme sur encre.</p>
+      <div class="focus-strip light">
+        <span class="focus-chip">Découvrir l'étude</span>
+        <span class="type-meta">ink sur paper · 14.99:1</span>
+      </div>
+      <div class="focus-strip dark">
+        <span class="focus-chip">Prendre rendez-vous</span>
+        <span class="type-meta" style="color:var(--paper);opacity:.6">paper sur ink · 14.99:1</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule" />
+
+  <h2>Retiré de la charte</h2>
+  <p class="section-note">Conservé temporairement en compatibilité uniquement là où des composants non migrés l'utilisent encore.</p>
+  <div class="removed">
+    <span>#2563EB bleu SaaS</span>
+    <span>#D4B483 champagne UI</span>
+    <span>#0B1938 navy template</span>
+    <span>liquid glass</span>
+    <span>gradient text</span>
+    <span>parchemin / sceau / maillet</span>
+  </div>
+
+  <footer>
+    <span>Aurelex Notaires — Phase 0 · Fondations</span>
+    <span>Contrastes calculés WCAG 2.1 AA</span>
+  </footer>
+</div>
+
+<script>
+  function lum(hex) {
+    const c = hex.replace('#', '').match(/.{2}/g).map(h => parseInt(h, 16) / 255)
+      .map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(fg, bg) {
+    const l1 = lum(fg), l2 = lum(bg);
+    return ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(2);
+  }
+  document.querySelectorAll('[data-fg]').forEach(el => {
+    const r = ratio(el.dataset.fg, el.dataset.bg);
+    const ok = parseFloat(r) >= 4.5;
+    el.textContent = r + ':1';
+    el.classList.toggle('pass', ok);
+    el.classList.toggle('fail', !ok);
+  });
+</script>
+</body>
+</html>

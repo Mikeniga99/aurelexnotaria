@@ -15,12 +15,13 @@ import {
   Calendar,
   ArrowRight,
   FileCheck2,
-  Building2,
 } from 'lucide-react';
 import { NotaryFeeSimulator } from '@/components/public/NotaryFeeSimulator';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
 import { PrepareAppointmentSection } from '@/components/public/PrepareAppointmentSection';
 import { NotarialFaqSection } from '@/components/public/NotarialFaqSection';
+import { TypingTitle } from '@/components/public/TypingTitle';
+import { HeroBackgroundCarousel } from '@/components/public/HeroBackgroundCarousel';
 
 export async function generateMetadata({
   params,
@@ -127,55 +128,35 @@ export default async function HomePage({
       />
 
       {/* ── HERO ── */}
-      <section className="relative min-h-[80vh] lg:min-h-[86vh] flex flex-col justify-center overflow-hidden pt-28 pb-32 lg:pb-36">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/arriere_grand_ecran.jpg"
-            alt="Office Notarial Aurelex Notaires Paris"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#060D1F]/90 via-[#060D1F]/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F]/70 via-transparent to-black/30" />
-        </div>
+      <section className="relative min-h-[84vh] lg:min-h-[88vh] flex flex-col justify-center overflow-hidden pt-36 pb-36 lg:pt-40 lg:pb-44">
+        <HeroBackgroundCarousel />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
-          <div className="max-w-2xl space-y-6">
-            <ScrollReveal variant="title" delay={80}>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
-                Aurelex Notaires
-              </h1>
-            </ScrollReveal>
+          <TypingTitle
+            text="Aurelex Notaires"
+            className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight [word-spacing:0.25em] text-white leading-[1.08] min-h-[1.08em] text-center w-full mb-12 sm:mb-14 lg:mb-16"
+          />
 
+          <div className="max-w-2xl space-y-7 sm:space-y-8">
             <ScrollReveal variant="focus" delay={120}>
-              <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-white/95 leading-snug">
+              <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-white/95 leading-[1.35]">
                 {tHero('title')}
               </p>
             </ScrollReveal>
 
-            <ScrollReveal variant="focus" delay={150}>
-              <p className="text-sm sm:text-base text-slate-200 max-w-lg leading-relaxed font-normal">
-                {tHero('subtitle')}
-              </p>
-            </ScrollReveal>
-
             <ScrollReveal variant="card" delay={180}>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-5 pt-4">
                 <Link
                   href="/rendez-vous"
                   className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-7 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96]"
                 >
                   <span>{tHero('ctaAppointment')}</span>
-                  <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <Link
                   href="/etude"
                   className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-full text-xs uppercase tracking-wider border border-white/30 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96]"
                 >
-                  <Building2 className="w-4 h-4 text-[#D4B483]" />
                   <span>{isEn ? 'Discover the firm' : 'Découvrir l’étude'}</span>
                 </Link>
               </div>

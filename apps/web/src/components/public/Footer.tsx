@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { useTranslations, useLocale } from 'next-intl';
-import { Phone, Mail, MapPin, Facebook, Linkedin, Youtube, Instagram, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, Video, Facebook, Linkedin, Youtube, Instagram } from 'lucide-react';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -26,207 +26,245 @@ export function Footer() {
     }
   };
 
-  return (
-    <footer className="bg-[#050B18] text-white border-t border-white/10">
-      {/* ── Zone Principale du Footer ── */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+  const labelClass =
+    'text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/55';
+  const linkClass =
+    'text-[13px] text-paper/75 hover:text-paper transition-colors duration-150';
 
-          {/* Colonne 1 : Identité & Slogan officiel */}
-          <div className="lg:col-span-4 space-y-5">
+  const navItems = [
+    { href: '/etude', label: tNav('about') },
+    { href: '/expertises', label: tNav('expertises') },
+    { href: '/actualites', label: tNav('news') },
+    { href: '/#simulateur', label: tNav('simulator') },
+    { href: '/#faq', label: 'FAQ' },
+    { href: '/contact', label: tNav('contact') },
+    { href: '/rendez-vous', label: tNav('appointment') },
+  ];
+
+  const socials = [
+    {
+      href: 'https://www.facebook.com/share/1MQyhaPQRG/?mibextid=wwXIfr',
+      label: 'Facebook',
+      icon: Facebook,
+    },
+    {
+      href: 'https://fr.linkedin.com/company/notaires-de-france',
+      label: 'LinkedIn',
+      icon: Linkedin,
+    },
+    {
+      href: 'https://www.youtube.com/user/NotairesdeFrance1',
+      label: 'YouTube',
+      icon: Youtube,
+    },
+    {
+      href: 'https://www.instagram.com/notairesdefrance_?gwpx=MTdwb3NhcjJlcTZ1bw==',
+      label: 'Instagram',
+      icon: Instagram,
+    },
+  ];
+
+  return (
+    <footer className="bg-ink text-paper">
+      {/* Micro-accent : filet de 2px, jamais un aplat */}
+      <div className="h-[2px] bg-accent" aria-hidden="true" />
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-8 md:pt-14 md:pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-10 lg:gap-8 items-start">
+          {/* Identité */}
+          <div className="lg:col-span-3 space-y-4 md:space-y-5">
             <a
               href={`/${locale}`}
               onClick={handleLogoClick}
-              className="inline-flex items-center gap-3.5 group cursor-pointer"
-              title="Accueil Aurelex Notaire (Actualiser)"
+              className="inline-flex items-center gap-3.5 group"
+              title="Accueil Aurelex Notaires"
             >
-              <div className="relative w-12 h-12 rounded-xl overflow-hidden shadow-lg border border-[#D4B483]/50 group-hover:border-[#D4B483] transition-colors shrink-0 bg-white/95 p-0.5">
+              <span className="relative w-11 h-11 rounded-[2px] overflow-hidden bg-paper border border-white/20 shrink-0">
                 <Image
                   src="/images/favicon.png"
-                  alt="Aurelex Notaire"
+                  alt="Aurelex Notaires"
                   fill
-                  className="object-contain"
+                  className="object-contain p-0.5"
                 />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-white leading-tight uppercase group-hover:text-[#D4B483] transition-colors">
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="font-serif text-[22px] tracking-[0.005em] text-paper">
                   Aurelex
                 </span>
-                <span className="text-[11px] uppercase tracking-[0.25em] text-[#D4B483] font-bold">
-                  Notaire
+                <span className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.28em] text-paper/50">
+                  Notaires
                 </span>
-              </div>
+              </span>
             </a>
 
-            <p className="text-sm text-slate-300 font-normal leading-relaxed max-w-sm">
+            <p className="text-[13px] text-paper/60 leading-relaxed max-w-xs">
               {t('tagline')}
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D4B483]" />
-              <span>Office Notarial · Paris Ier</span>
+            <div className="flex flex-col items-stretch gap-3 w-full sm:w-fit">
+              <Link
+                href="/rendez-vous"
+                className="inline-flex items-center justify-center gap-2.5 px-3.5 py-2 rounded-[2px] border border-white/15 bg-white/5 text-paper/80 hover:text-paper hover:border-white/30 transition-colors text-[12px]"
+              >
+                <Video className="w-4 h-4 text-paper/75 shrink-0" />
+                <span>
+                  {locale === 'en'
+                    ? 'Video conference appointments'
+                    : 'Rendez-vous en visioconférence'}
+                </span>
+              </Link>
+
+              <Image
+                src="/images/drapeau-france.png"
+                alt="France"
+                width={240}
+                height={16}
+                className="w-full h-4 object-cover rounded-[1px]"
+              />
             </div>
           </div>
 
-          {/* Colonne 2 : Liens de navigation centraux */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#D4B483]">
-              {t('quickLinks')}
-            </div>
-            <ul className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-1 gap-3 text-xs font-medium text-slate-300">
-              <li>
-                <Link href="/etude" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  {tNav('about')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/expertises" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  {tNav('expertises')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/actualites" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  {tNav('news')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#simulateur" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  {tNav('simulator')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#faq" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  {tNav('contact')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/rendez-vous" className="hover:text-[#D4B483] transition-colors py-0.5 inline-block">
-                  {tNav('appointment')}
-                </Link>
-              </li>
+          {/* Navigation */}
+          <div className="lg:col-span-3 border-t border-white/10 pt-7 md:border-t-0 md:pt-0">
+            <div className={labelClass}>{t('quickLinks')}</div>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
+              {navItems.map((item) => (
+                <li key={item.href + item.label}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Colonne 3 : Coordonnées & Réseaux sociaux */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#D4B483]">
-              {t('contactAccess')}
-            </div>
-            <ul className="space-y-3.5 text-xs text-slate-300">
+          {/* Contact */}
+          <div className="lg:col-span-3 border-t border-white/10 pt-7 md:border-t-0 md:pt-0">
+            <div className={labelClass}>{t('contactAccess')}</div>
+            <ul className="mt-4 space-y-3">
               <li>
                 <a
                   href="tel:+33142685000"
-                  className="inline-flex items-center gap-3 hover:text-white transition-colors group"
+                  className="inline-flex items-center gap-2.5 text-[13px] text-paper/75 hover:text-paper transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#D4B483] group-hover:border-[#D4B483]/50 transition-colors shrink-0">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <span className="font-semibold text-slate-200 group-hover:text-white">{tContact('phone')}</span>
+                  <Phone className="w-3.5 h-3.5 text-paper/40 shrink-0" />
+                  <span>{tContact('phone')}</span>
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:contact@aurelex-notaires.fr"
-                  className="inline-flex items-center gap-3 hover:text-white transition-colors group"
+                  className="inline-flex items-center gap-2.5 text-[13px] text-paper/75 hover:text-paper transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#D4B483] group-hover:border-[#D4B483]/50 transition-colors shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <span className="text-slate-300 group-hover:text-white">{tContact('email')}</span>
+                  <Mail className="w-3.5 h-3.5 text-paper/40 shrink-0" />
+                  <span>{tContact('email')}</span>
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#D4B483] shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <span className="text-slate-300 leading-relaxed pt-1">{tContact('address')}</span>
+              <li className="flex items-start gap-2.5 text-[13px] text-paper/75">
+                <MapPin className="w-3.5 h-3.5 text-paper/40 shrink-0 mt-0.5" />
+                <span className="leading-relaxed">{tContact('address')}</span>
               </li>
             </ul>
 
-            {/* Réseaux sociaux */}
-            <div className="flex items-center gap-3 pt-3">
+            <div className="flex items-center gap-5 mt-6">
+              {socials.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="text-paper/45 hover:text-paper transition-colors"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                );
+              })}
               <a
-                href="https://www.facebook.com/share/1MQyhaPQRG/?mibextid=wwXIfr"
+                href="https://x.com/Notaires_CSN"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a
-                href="https://fr.linkedin.com/company/notaires-de-france"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="https://x.com/Notaires_CSN?fbclid=IwVERDUAWH6C1leHRuA2FlbQIxMABwZG9mAWZkaWQWUT1WMwTRYEYLsJfb2ZRq5X_SJd6JMnNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR_rw6ny9ZkWOiR4DmD8F12ZrSK6g-zgnYSx3A7GYL4gNMpYHs0TfrWSCz_VQQ_aem_U4c5AFktSCWI5D-Jaiq9Nw"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
                 aria-label="X"
+                className="text-paper/45 hover:text-paper transition-colors"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </a>
-              <a
-                href="https://www.youtube.com/user/NotairesdeFrance1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
-                aria-label="YouTube"
-              >
-                <Youtube className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.instagram.com/notairesdefrance_?gwpx=MTdwb3NhcjJlcTZ1bw=="
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4B483] border border-white/10 hover:border-[#D4B483] text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all text-xs"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
             </div>
           </div>
 
+          {/* Institutionnel */}
+          <div className="lg:col-span-3 border-t border-white/10 pt-7 md:border-t-0 md:pt-0">
+            <div className={labelClass}>
+              {locale === 'en' ? 'Institutional' : 'Institutionnel'}
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3 w-full max-w-[260px]">
+              <a
+                href="https://www.notaires.fr"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Notaires de France"
+                className="relative h-20 sm:h-24 rounded-md overflow-hidden hover:opacity-90 transition-opacity"
+              >
+                <Image
+                  src="/images/etude-darphin-Bureau-notarial-Laval-288849504_5607480895961377_2202912798801463697_n.webp"
+                  alt="Notaires de France"
+                  fill
+                  className="object-contain"
+                />
+              </a>
+
+              <a
+                href="https://www.notaires.paris"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Notaires du Grand Paris"
+                className="relative h-20 sm:h-24 rounded-md overflow-hidden hover:opacity-90 transition-opacity"
+              >
+                <Image
+                  src="/images/notaire-grand-paris.png"
+                  alt="Notaires du Grand Paris"
+                  fill
+                  className="object-contain p-1"
+                />
+              </a>
+
+              <div className="col-span-2 relative h-14 sm:h-16 rounded-[2px] overflow-hidden">
+                <Image
+                  src="/images/drapeau-marianne.png"
+                  alt="République Française — Marianne"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* ── Barre Basse de Copyright & Liens Légaux ── */}
-      <div className="border-t border-white/10 bg-[#030712] pt-8 pb-32 lg:pb-8">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
-          
-          {/* Copyright */}
-          <p className="text-xs text-slate-400 text-center md:text-left font-normal order-2 md:order-1">
+      {/* Barre basse */}
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-[11px] text-paper/55 text-center md:text-left">
             {t('copyright')}
           </p>
 
-          {/* Liens légaux parfaitement alignés sur une seule ligne */}
-          <div className="flex items-center justify-center gap-4 sm:gap-6 text-xs text-slate-400 order-1 md:order-2">
-            <Link href="/mentions-legales" className="hover:text-[#D4B483] transition-colors whitespace-nowrap">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-6 text-[11px] text-paper/55">
+            <Link href="/mentions-legales" className="hover:text-paper transition-colors whitespace-nowrap">
               {t('legalNotice')}
             </Link>
-            <span className="text-slate-600">·</span>
-            <Link href="/confidentialite" className="hover:text-[#D4B483] transition-colors whitespace-nowrap">
+            <span className="text-paper/20">·</span>
+            <Link href="/confidentialite" className="hover:text-paper transition-colors whitespace-nowrap">
               {t('privacyPolicy')}
             </Link>
-            <span className="text-slate-600">·</span>
-            <Link href="/equipe" className="hover:text-[#D4B483] transition-colors whitespace-nowrap">
+            <span className="text-paper/20">·</span>
+            <Link href="/equipe" className="hover:text-paper transition-colors whitespace-nowrap">
               {t('sitemap')}
             </Link>
           </div>
-
         </div>
       </div>
     </footer>

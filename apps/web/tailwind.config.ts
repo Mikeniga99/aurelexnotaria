@@ -9,6 +9,52 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        /* ═══════════════════════════════════════
+           Charte définitive — papier / encre / bordeaux
+           ═══════════════════════════════════════ */
+        paper: {
+          DEFAULT: '#FAF9F6',
+          surface: '#F1EEE7',
+        },
+        line: '#E3DED3',
+        ink: {
+          DEFAULT: '#0E2244',
+          deep: '#081527',
+          muted: '#5B6472',
+        },
+        accent: {
+          DEFAULT: '#6B0F1A',
+          hover: '#56101A',
+        },
+        /* Emblème et sceau uniquement — jamais texte ni interface */
+        brass: '#A8895C',
+
+        /* Sémantique */
+        success: {
+          DEFAULT: '#1F6B45',
+          bg: '#EDF5F0',
+          border: '#C7DFD2',
+        },
+        error: {
+          DEFAULT: '#9B1C24',
+          bg: '#FBEEEE',
+          border: '#EFC9CB',
+        },
+        warning: {
+          DEFAULT: '#8A5A12',
+          bg: '#FBF4E6',
+          border: '#EAD9B4',
+        },
+        info: {
+          DEFAULT: '#1E4E79',
+          bg: '#EDF3F8',
+          border: '#C8D9E8',
+        },
+
+        /* ═══════════════════════════════════════
+           LEGACY — encore utilisé par /admin (hors périmètre)
+           et par les composants non migrés. Supprimé en Phase 5.
+           ═══════════════════════════════════════ */
         aurelex: {
           navy: {
             DEFAULT: '#0B1938',
@@ -48,8 +94,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-serif)', '"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', '"Newsreader"', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'liquid-blue': '0 8px 32px 0 rgba(37, 99, 235, 0.25)',

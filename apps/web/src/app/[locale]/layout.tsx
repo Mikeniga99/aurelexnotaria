@@ -4,7 +4,6 @@ import { NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { Navbar } from '@/components/public/Navbar';
 import { Footer } from '@/components/public/Footer';
-import { BottomNav } from '@/components/public/BottomNav';
 
 export default async function LocaleLayout({
   children,
@@ -26,7 +25,6 @@ export default async function LocaleLayout({
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
-      <BottomNav />
     </NextIntlClientProvider>
   );
 }

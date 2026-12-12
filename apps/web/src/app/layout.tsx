@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
+import { Newsreader, IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
 
-const cormorant = Cormorant_Garamond({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -64,8 +64,8 @@ export default async function RootLayout({
   const lang = localeHeader === 'en' ? 'en' : 'fr';
 
   return (
-    <html lang={lang} className={`scroll-smooth ${cormorant.variable} ${plusJakarta.variable}`}>
-      <body className="min-h-screen bg-aurelex-ivoire text-aurelex-ebene antialiased flex flex-col font-sans">
+    <html lang={lang} className={`scroll-smooth ${newsreader.variable} ${ibmPlexSans.variable}`}>
+      <body className="min-h-screen bg-paper text-ink antialiased flex flex-col font-sans">
         {children}
       </body>
     </html>

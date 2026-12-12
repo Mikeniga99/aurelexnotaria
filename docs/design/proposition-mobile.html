@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=390, initial-scale=1.0" />
+  <title>Proposition Mobile v2 — Aurelex Notaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #FFFFFF;
+      color: #0E2244;
+      width: 390px;
+      min-height: 844px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .utility {
+      background: #0E2244;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      border-bottom: 2px solid #6B0F1A;
+    }
+    .header {
+      background: #FFFFFF;
+      border-bottom: 1px solid #DCE3EE;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .brand-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: #0E2244;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 8.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #1D3E78;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang {
+      font-size: 11px;
+      font-weight: 600;
+      color: #0E2244;
+      background: #F4F7FB;
+      border: 1px solid #DCE3EE;
+      padding: 6px 9px;
+      border-radius: 2px;
+    }
+    .hamburger {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid #0E2244;
+      border-radius: 2px;
+      background: #FFFFFF;
+    }
+    .hamburger span {
+      width: 16px;
+      height: 1.5px;
+      background: #0E2244;
+      display: block;
+    }
+    .content {
+      padding: 26px 20px 32px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #1D3E78;
+      margin-bottom: 12px;
+    }
+    .eyebrow-bar {
+      width: 20px;
+      height: 2px;
+      background: #6B0F1A;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 31px;
+      font-weight: 400;
+      line-height: 1.16;
+      color: #0E2244;
+      margin-bottom: 14px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #3E4C63;
+      margin-bottom: 22px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      text-align: center;
+      padding: 13px 18px;
+      background: #0E2244;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-radius: 2px;
+      text-decoration: none;
+    }
+    .btn-outline {
+      text-align: center;
+      padding: 12px 18px;
+      border: 1px solid #C8D4E6;
+      color: #0E2244;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-radius: 2px;
+      text-decoration: none;
+      background: #F4F7FB;
+    }
+    .photo-box {
+      border: 1px solid #DCE3EE;
+      background: #F4F7FB;
+      padding: 8px;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption-bar {
+      background: #0E2244;
+      color: #FFFFFF;
+      padding: 10px 12px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .photo-caption-bar span:last-child {
+      color: rgba(255, 255, 255, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <div class="utility">
+    <span>18, Place Vendôme · Paris</span>
+    <span>01 42 68 50 00</span>
+  </div>
+  <header class="header">
+    <div class="brand">
+      <img src="../../apps/web/public/images/favicon.png" alt="Aurelex" />
+      <div>
+        <div class="brand-name">Aurelex</div>
+        <div class="brand-sub">Notaires</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="lang">EN</span>
+      <div class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="eyebrow">
+      <span class="eyebrow-bar"></span>
+      Office Notarial · Paris I<sup>er</sup>
+    </div>
+    <h1>L'authenticité des actes, la clarté du conseil patrimonial.</h1>
+    <p>
+      Accompagnement juridique en droit immobilier, droit de la famille, gestion de patrimoine et droit des sociétés, à l'étude ou en visioconférence.
+    </p>
+    <div class="actions">
+      <a href="#" class="btn-primary">Prendre rendez-vous</a>
+      <a href="#" class="btn-outline">Nos domaines d'expertise</a>
+    </div>
+    <div class="photo-box">
+      <img src="../../apps/web/public/images/etude_paris_realiste.jpg" alt="Paris" />
+      <div class="photo-caption-bar">
+        <span>Paris · Place Vendôme</span>
+        <span>Lun–Ven · 9h–19h</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

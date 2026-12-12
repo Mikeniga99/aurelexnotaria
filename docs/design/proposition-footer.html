@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1440, initial-scale=1.0" />
+  <title>Proposition Footer v2 — Aurelex Notaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #FFFFFF;
+      color: #0E2244;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Bandeau d'appel bleu marine discret en tête de footer */
+    .footer-band {
+      background: #F4F7FB;
+      border-top: 2px solid #0E2244;
+      border-bottom: 1px solid #DCE3EE;
+    }
+    .band-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .band-text {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      color: #0E2244;
+    }
+    .band-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: #0E2244;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .band-cta {
+      padding: 8px 18px;
+      background: #0E2244;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 2px;
+      text-decoration: none;
+    }
+
+    .footer {
+      background: #FFFFFF;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 44px 48px 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 3.2fr 2.6fr 3fr 3.2fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand img { width: 40px; height: 40px; object-fit: contain; }
+    .brand-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: #0E2244;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #1D3E78;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #4B5B76;
+      margin-bottom: 16px;
+    }
+    .hours-box {
+      background: #F4F7FB;
+      border: 1px solid #DCE3EE;
+      border-left: 3px solid #0E2244;
+      padding: 12px 14px;
+      border-radius: 2px;
+      font-size: 12px;
+      color: #0E2244;
+      line-height: 1.6;
+    }
+    .hours-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6B0F1A;
+      margin-bottom: 4px;
+    }
+    .col-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #0E2244;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #0E2244;
+      margin-bottom: 16px;
+    }
+    .links {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .links a {
+      text-decoration: none;
+      font-size: 13px;
+      color: #1E3254;
+    }
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      color: #1E3254;
+      line-height: 1.5;
+    }
+    .contact-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #1D3E78;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .inst-logos {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .inst-ndf { height: 56px; width: auto; border-radius: 4px; }
+    .inst-ngp { height: 56px; width: auto; }
+    .inst-marianne { height: 32px; width: auto; border-radius: 2px; display: block; margin-bottom: 12px; }
+    .reg-note {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #4B5B76;
+    }
+    .reg-note a {
+      color: #0E2244;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    /* Barre légale bleu marine tout en bas */
+    .bottom-bar {
+      background: #0E2244;
+      color: rgba(255, 255, 255, 0.8);
+      border-top: 2px solid #6B0F1A;
+    }
+    .bottom-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+    }
+    .legal-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .legal-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+    .sep { color: rgba(255, 255, 255, 0.3); }
+  </style>
+</head>
+<body>
+  <div class="footer-band">
+    <div class="band-inner">
+      <div class="band-text">
+        <span class="band-badge">Visioconférence</span>
+        <span>Rendez-vous et signature d'actes authentiques à distance sur rendez-vous.</span>
+      </div>
+      <a href="#" class="band-cta">Prendre rendez-vous</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="brand">
+            <img src="../../apps/web/public/images/favicon.png" alt="Aurelex Notaires" />
+            <div>
+              <div class="brand-name">Aurelex</div>
+              <div class="brand-sub">Notaires</div>
+            </div>
+          </div>
+          <p class="desc">
+            Office notarial à Paris — Authentification des actes, conseil patrimonial et sécurité juridique pour particuliers et entreprises.
+          </p>
+          <div class="hours-box">
+            <div class="hours-title">Horaires d'ouverture</div>
+            <div>Lundi – Vendredi : 9h00 – 13h00 / 14h00 – 19h00</div>
+            <div>Accueil physique et visioconférence</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="col-title">Navigation</div>
+          <ul class="links">
+            <li><a href="#">L'Étude &amp; nos valeurs</a></li>
+            <li><a href="#">Droit immobilier</a></li>
+            <li><a href="#">Droit de la famille &amp; successions</a></li>
+            <li><a href="#">Stratégie patrimoniale</a></li>
+            <li><a href="#">Simulateur de frais d'acte</a></li>
+            <li><a href="#">Prendre rendez-vous</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="col-title">Coordonnées &amp; Accès</div>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Adresse</span>
+              18, Place Vendôme — 75001 Paris<br />
+              Métro : Opéra (3, 7, 8) · Tuileries (1)
+            </li>
+            <li>
+              <span class="contact-label">Téléphone</span>
+              +33 (0)1 42 68 50 00
+            </li>
+            <li>
+              <span class="contact-label">Courriel</span>
+              contact@aurelex-notaires.fr
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="col-title">Cadre institutionnel</div>
+          <div class="inst-logos">
+            <img src="../../apps/web/public/images/etude-darphin-Bureau-notarial-Laval-288849504_5607480895961377_2202912798801463697_n.webp" alt="Notaires de France" class="inst-ndf" />
+            <img src="../../images/notaire du grand paris.jpg" alt="Notaires du Grand Paris" class="inst-ngp" />
+          </div>
+          <img src="../../apps/web/public/images/drapeau-marianne.png" alt="République Française" class="inst-marianne" />
+          <p class="reg-note">
+            Tarifs réglementés conformément au Code de commerce. En cas de litige : <a href="#">Médiateur du notariat</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="bottom-inner">
+        <span>© 2026 Aurelex Notaires — Office Notarial, Paris I<sup>er</sup>. Tous droits réservés.</span>
+        <div class="legal-links">
+          <a href="#">Mentions légales</a>
+          <span class="sep">·</span>
+          <a href="#">Tarifs &amp; Honoraires</a>
+          <span class="sep">·</span>
+          <a href="#">Confidentialité (RGPD)</a>
+          <span class="sep">·</span>
+          <a href="#">Médiateur du notariat</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
