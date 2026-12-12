@@ -60,8 +60,8 @@ export function HeroBackgroundCarousel({ intervalMs = 5000 }: { intervalMs?: num
         </div>
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-r from-[#060D1F]/90 via-[#060D1F]/60 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F]/70 via-transparent to-black/30" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#060D1F]/55 via-[#060D1F]/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F]/35 via-transparent to-black/5" />
 
       {/* Indicateurs discrets de carrousel */}
       <div className="absolute bottom-24 sm:bottom-28 right-5 sm:right-8 lg:right-12 z-20 flex items-center gap-2">
