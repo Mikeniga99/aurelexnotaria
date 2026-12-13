@@ -41,7 +41,7 @@ export default function AboutPage() {
         {/* Image de fond avec overlay haute lisibilité */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/arriere_grand_ecran.jpg"
+            src="/images/études notariales.jpg"
             alt="L'Étude Aurelex Notaires Paris"
             fill
             className="object-cover object-center"
