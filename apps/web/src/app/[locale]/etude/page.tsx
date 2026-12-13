@@ -3,9 +3,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
-import { ShieldCheck, Award, Users, Building2, CheckCircle2, Scale, Calendar, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Award, Users, Building2, Scale, Calendar, ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
+import { CurvedSplitHero } from '@/components/public/CurvedSplitHero';
 
 export async function generateMetadata({
   params,
@@ -36,81 +37,20 @@ export default function AboutPage() {
 
   return (
     <div className="bg-[#F8FAFC] text-slate-900">
-      {/* ── HERO IMMERSIF AVEC IMAGE ── */}
-      <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden flex flex-col justify-center bg-[#060D1F]">
-        {/* Image de fond avec overlay haute lisibilité */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/études notariales.jpg"
-            alt="L'Étude Aurelex Notaires Paris"
-            fill
-            className="object-cover object-center"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/78 to-slate-950/65" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F] via-transparent to-black/40" />
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-5">
-          <ScrollReveal variant="title" delay={120}>
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-md">
-              {t('title')}
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal variant="focus" delay={220}>
-            <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-sm">
-              {t('description')}
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      {/* ── HERO COURBÉ AVEC IMAGE ── */}
+      <CurvedSplitHero
+        title={t('title')}
+        subtitle={t('description')}
+        imageSrc="/images/etudes-notariales.jpg"
+        imageAlt="L’Étude Aurelex Notaires Paris"
+      />
 
       {/* ── NARRATIVE ── */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
           <Breadcrumbs items={[{ label: t('badge') }]} />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-            {/* Carte institutionnelle de prestige */}
-            <div className="lg:col-span-5">
-              <ScrollReveal variant="card">
-                <div className="bg-gradient-to-br from-[#0B1938] to-[#060D1F] rounded-3xl p-8 sm:p-10 text-white border border-[#D4B483]/30 shadow-xl space-y-7 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-[#D4B483]/10 rounded-full blur-3xl pointer-events-none" />
-                  <div className="relative w-16 h-16 rounded-2xl overflow-hidden shadow-lg border border-[#D4B483]/50 shrink-0 bg-white/95 p-1">
-                    <Image
-                      src="/images/favicon.png"
-                      alt="Aurelex Notaire Sceau Officiel"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <span className="text-xs font-bold tracking-[0.2em] text-[#D4B483] uppercase">Office Ministériel</span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">Aurelex Notaires Paris</h3>
-                    <p className="text-slate-300 text-sm leading-relaxed pt-1">
-                      Officiers publics investis d'une délégation de puissance publique par le Garde des Sceaux, garants de la foi publique et de la sécurité des actes notariés.
-                    </p>
-                  </div>
-                  <div className="border-t border-white/10 pt-6 space-y-3.5 text-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Fondation de l'office</span>
-                      <span className="font-bold text-[#D4B483]">1998 (28 ans d'exercice)</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Siège historique</span>
-                      <span className="font-semibold text-white">18 Place Vendôme, Paris 1er</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Instance ordinale</span>
-                      <span className="font-semibold text-white">Chambre de Paris</span>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Contenu textuel */}
-            <div className="lg:col-span-7 space-y-7">
+          <div className="space-y-7">
               <ScrollReveal variant="eyebrow" delay={80}>
                 <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-900 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                   <span>Authenticité & Rigueur</span>
@@ -133,28 +73,6 @@ export default function AboutPage() {
                   </p>
                 </div>
               </ScrollReveal>
-
-              {/* Capacités techniques */}
-              <ScrollReveal variant="glide-right" delay={300}>
-                <div className="bg-white rounded-2xl p-6 sm:p-7 border-2 border-slate-200 shadow-sm space-y-4">
-                  <h3 className="font-serif font-bold text-slate-950 text-lg">Infrastructure & Outils Notariaux</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {[
-                      'Actes authentiques électroniques avec signature qualifiée',
-                      'Téléactes & télétransmission aux hypothèques',
-                      'Visioconférence notariale certifiée à distance',
-                      'Archivage sécurisé au Minutier Central',
-                    ].map((item) => (
-                      <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-
           </div>
         </div>
       </section>

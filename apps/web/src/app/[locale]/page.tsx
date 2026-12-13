@@ -44,7 +44,7 @@ const expertisePoles = [
       '« Un Patrimoine, Une stratégie »… telle est notre approche du conseil délivré à nos clients. Pour le patrimoine de chacun d\'eux - quelle que soit leur taille ou leur importance - correspond une stratégie qu\'il convient d\'analyser et de mettre en œuvre dans le respect de leurs objectifs.',
     descEn:
       '"One Estate, One Strategy"... this is our approach to advising our clients. For each estate, regardless of size or value, we analyze and implement a custom strategy aligned with personal goals.',
-    href: '/expertises#strategie-patrimoniale',
+    href: '/expertises/strategie-patrimoniale',
   },
   {
     key: 'patrimoine',
@@ -55,7 +55,7 @@ const expertisePoles = [
       'Qu\'il s\'agisse de le constituer, de le transmettre ou de le protéger, le patrimoine est en constante évolution. Il existe de nombreux outils et techniques qui permettent de le gérer et de le transmettre en préservant son équilibre. Nous construirons avec vous un projet patrimonial sur-mesure et au long-terme.',
     descEn:
       'Whether creating, transferring, or protecting your wealth, an estate is constantly evolving. We build long-term, tailor-made strategies using balanced legal tools.',
-    href: '/expertises#patrimoine',
+    href: '/expertises/patrimoine',
   },
   {
     key: 'entreprise',
@@ -66,7 +66,7 @@ const expertisePoles = [
       'L\'entreprise est une composante sensible du patrimoine. Les opérations qui la concernent sont toujours particulières, techniques et doivent être structurées avec attention et précision. Nous savons que la volonté d\'entreprendre est avant tout une aventure humaine : le désir de partager une même réussite. Nous vous aiderons à créer, structurer et transmettre votre entreprise …',
     descEn:
       'A business is a sensitive component of wealth requiring precise structuring. Entrepreneurship is a human adventure: we support you in creating, structuring, and transmitting your business.',
-    href: '/expertises#entreprise',
+    href: '/expertises/entreprise',
   },
   {
     key: 'immobilier',
@@ -77,7 +77,7 @@ const expertisePoles = [
       'Aurelex Notaires accompagne ses clients dans la réalisation de l\'ensemble de leurs opérations immobilières. Particuliers ou professionnels, nous garantissons pour chaque projet immobilier, un conseil adapté, et des interlocuteurs disponibles dans le contexte d\'un marché où la réactivité est essentielle.',
     descEn:
       'Aurelex Notaires guides clients through all real estate transactions with responsiveness, availability, and tailored counsel for individuals and professionals alike.',
-    href: '/expertises#immobilier',
+    href: '/expertises/immobilier',
   },
   {
     key: 'famille',
@@ -88,7 +88,7 @@ const expertisePoles = [
       'Officiers ministériels, les notaires d\'Aurelex Notaires vous accompagnent dans tous les moments clefs de la vie de votre famille par un conseil juridique et fiscal adapté à chacune de vos situations. Nous vous aiderons à prendre les bonnes décisions et à rendre vos projets plus sûrs.',
     descEn:
       'As public officers, Aurelex Notaires supports your family through key life events with tailored legal and tax advice to ensure informed and secure decisions.',
-    href: '/expertises#famille',
+    href: '/expertises/famille',
   },
   {
     key: 'financement',
@@ -99,7 +99,7 @@ const expertisePoles = [
       'Aurelex Notaires assiste les établissements financiers, investisseurs et entrepreneurs dans leurs projets de financement professionnels et personnels (crédits structurés, crédit-baux, crédits professionnels…).',
     descEn:
       'Aurelex Notaires assists financial institutions, investors, and entrepreneurs with personal and professional financing projects (structured loans, leasing, commercial credit).',
-    href: '/expertises#financement',
+    href: '/expertises/financement',
   },
 ];
 
@@ -251,16 +251,6 @@ export default async function HomePage({
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
                 {tAbout('description')}
               </p>
-
-              <div className="pt-2">
-                <Link
-                  href="/etude"
-                  className="inline-flex items-center gap-2 bg-[#0B1938] hover:bg-[#060D1F] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-md transition-all hover:-translate-y-0.5 active:scale-[0.96]"
-                >
-                  <span>{isEn ? 'Learn more' : 'Découvrir l’office'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
             </div>
           </div>
         </div>

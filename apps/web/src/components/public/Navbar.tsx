@@ -27,12 +27,12 @@ interface DropdownItem {
 }
 
 const expertiseItems: DropdownItem[] = [
-  { href: '/expertises#strategie-patrimoniale', labelFr: 'Stratégie patrimoniale', labelEn: 'Asset Strategy' },
-  { href: '/expertises#patrimoine', labelFr: 'Patrimoine', labelEn: 'Wealth & Estate' },
-  { href: '/expertises#entreprise', labelFr: 'Entreprise', labelEn: 'Corporate & Business' },
-  { href: '/expertises#immobilier', labelFr: 'Immobilier', labelEn: 'Real Estate' },
-  { href: '/expertises#famille', labelFr: 'Famille', labelEn: 'Family & Succession' },
-  { href: '/expertises#financement', labelFr: 'Financement', labelEn: 'Financing & Loans' },
+  { href: '/expertises/strategie-patrimoniale', labelFr: 'Stratégie patrimoniale', labelEn: 'Asset Strategy' },
+  { href: '/expertises/patrimoine', labelFr: 'Patrimoine', labelEn: 'Wealth & Estate' },
+  { href: '/expertises/entreprise', labelFr: 'Entreprise', labelEn: 'Corporate & Business' },
+  { href: '/expertises/immobilier', labelFr: 'Immobilier', labelEn: 'Real Estate' },
+  { href: '/expertises/famille', labelFr: 'Famille', labelEn: 'Family & Succession' },
+  { href: '/expertises/financement', labelFr: 'Financement', labelEn: 'Financing & Loans' },
 ];
 
 const outilsTarifsItems: DropdownItem[] = [
