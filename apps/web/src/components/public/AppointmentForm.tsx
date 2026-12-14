@@ -3,13 +3,15 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { AppointmentCreateSchema, type AppointmentCreateInput, AppointmentMotif } from '@notaria/contracts';
 import { Calendar, CheckCircle2, AlertCircle, Loader2, Clock, ShieldCheck } from 'lucide-react';
 import { NotarialActLoader } from './NotarialActLoader';
 
 export function AppointmentForm() {
   const t = useTranslations('appointment');
+  const locale = useLocale();
+  const isEn = locale === 'en';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isActLoading, setIsActLoading] = useState(false);
   const [successData, setSuccessData] = useState<{ id: string } | null>(null);
@@ -44,7 +46,12 @@ export function AppointmentForm() {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.error?.message || 'Une erreur est survenue lors de la transmission.');
+        throw new Error(
+          result.error?.message ||
+            (isEn
+              ? 'An error occurred while sending your request.'
+              : 'Une erreur est survenue lors de la transmission.')
+        );
       }
 
       // Déclenche l'animation notariée du Parchemin & Sceau
@@ -56,7 +63,12 @@ export function AppointmentForm() {
         reset();
       }, 2100);
     } catch (err: any) {
-      setErrorMessage(err.message || 'Impossible de transmettre votre demande. Veuillez vérifier votre connexion.');
+      setErrorMessage(
+        err.message ||
+          (isEn
+            ? 'Unable to submit your request. Please check your connection.'
+            : 'Impossible de transmettre votre demande. Veuillez vérifier votre connexion.')
+      );
       setIsSubmitting(false);
     }
   };
@@ -78,12 +90,18 @@ export function AppointmentForm() {
 
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
           <div>
-            <strong className="text-slate-800">Numéro de dossier :</strong>{' '}
+            <strong className="text-slate-800">
+              {isEn ? 'Reference number:' : 'Numéro de dossier :'}
+            </strong>{' '}
             <span className="font-mono text-blue-600 font-bold">{successData.id}</span>
           </div>
           <div className="flex items-center justify-center gap-1.5 text-amber-700 font-medium">
             <Clock className="w-3.5 h-3.5" />
-            <span>Statut : En attente de confirmation par l'étude</span>
+            <span>
+              {isEn
+                ? 'Status: Pending confirmation by the office'
+                : "Statut : En attente de confirmation par l'étude"}
+            </span>
           </div>
         </div>
 
@@ -91,7 +109,7 @@ export function AppointmentForm() {
           onClick={() => setSuccessData(null)}
           className="btn-liquid-secondary text-sm font-semibold px-6 py-2.5 rounded-xl"
         >
-          Nouvelle demande
+          {isEn ? 'New request' : 'Nouvelle demande'}
         </button>
       </div>
     );
@@ -102,8 +120,12 @@ export function AppointmentForm() {
       {/* ── NOTARIAL ACT LOADING OVERLAY (CONCEPT A) ── */}
       <NotarialActLoader
         isOpen={isActLoading}
-        title="Officialisation de votre Demande"
-        subtitle="Enregistrement de la minute au greffe de l'office"
+        title={isEn ? 'Registering Your Request' : 'Officialisation de votre Demande'}
+        subtitle={
+          isEn
+            ? 'Recording your request with our office secretariat'
+            : "Enregistrement de la minute au greffe de l'office"
+        }
       />
 
       <form
@@ -217,7 +239,9 @@ export function AppointmentForm() {
           </label>
           <input
             type="text"
-            placeholder="Ex : Dès que possible ou Semaine du 15 décembre"
+            placeholder={
+              isEn ? 'e.g., As soon as possible or week of Dec 15' : 'Ex : Dès que possible ou Semaine du 15 décembre'
+            }
             {...register('preferredDate')}
             className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-blue-100 ${
               errors.preferredDate ? 'border-red-500' : 'border-slate-300 focus:border-blue-700'
@@ -238,7 +262,9 @@ export function AppointmentForm() {
           >
             <option value="Matin (09h00 - 12h00)">{t('morning')}</option>
             <option value="Après-midi (14h00 - 18h00)">{t('afternoon')}</option>
-            <option value="Indifférent">Indifférent / Selon vos disponibilités</option>
+            <option value="Indifférent">
+              {isEn ? 'Flexible / Based on availability' : 'Indifférent / Selon vos disponibilités'}
+            </option>
           </select>
         </div>
       </div>
@@ -250,7 +276,11 @@ export function AppointmentForm() {
         </label>
         <textarea
           rows={4}
-          placeholder="Décrivez brièvement les enjeux ou éléments de votre dossier (ex: vente appartement, donation parent-enfant)..."
+          placeholder={
+            isEn
+              ? 'Briefly describe your matter (e.g. apartment purchase, family gift)...'
+              : 'Décrivez brièvement les enjeux ou éléments de votre dossier (ex: vente appartement, donation parent-enfant)...'
+          }
           {...register('message')}
           className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-700 resize-none"
         />

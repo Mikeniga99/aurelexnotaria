@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { useLocale } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 
@@ -27,6 +28,8 @@ function computeDirectLineTax(taxable: number): number {
 }
 
 export function NotaryFeeSimulator() {
+  const locale = useLocale();
+  const isEn = locale === 'en';
   const [activeTab, setActiveTab] = useState<'acquisition' | 'succession'>('acquisition');
 
   const [propertyPrice, setPropertyPrice] = useState<number>(450000);
@@ -104,7 +107,7 @@ export function NotaryFeeSimulator() {
               : 'border-transparent text-ink-muted hover:text-ink'
           }`}
         >
-          Succession
+          {isEn ? 'Inheritance' : 'Succession'}
         </button>
       </div>
 
@@ -113,14 +116,20 @@ export function NotaryFeeSimulator() {
         <div className="md:col-span-7 space-y-8">
           <div className="space-y-3">
             <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-              {activeTab === 'acquisition' ? 'Type de bien' : 'Lien de parenté'}
+              {activeTab === 'acquisition'
+                ? isEn
+                  ? 'Property type'
+                  : 'Type de bien'
+                : isEn
+                  ? 'Relationship to deceased'
+                  : 'Lien de parenté'}
             </span>
 
             {activeTab === 'acquisition' ? (
               <div className="inline-flex rounded-lg bg-paper-surface p-1 gap-1">
                 {[
-                  { id: 'ancien' as const, label: 'Bien ancien' },
-                  { id: 'neuf' as const, label: 'Bien neuf (VEFA)' },
+                  { id: 'ancien' as const, label: isEn ? 'Existing property' : 'Bien ancien' },
+                  { id: 'neuf' as const, label: isEn ? 'New build (VEFA)' : 'Bien neuf (VEFA)' },
                 ].map((type) => (
                   <button
                     key={type.id}
@@ -139,9 +148,9 @@ export function NotaryFeeSimulator() {
             ) : (
               <div className="inline-flex flex-wrap rounded-lg bg-paper-surface p-1 gap-1">
                 {[
-                  { id: 'enfant' as const, label: 'Enfant' },
-                  { id: 'conjoint' as const, label: 'Conjoint / Pacsé' },
-                  { id: 'frere' as const, label: 'Frère / Sœur' },
+                  { id: 'enfant' as const, label: isEn ? 'Child' : 'Enfant' },
+                  { id: 'conjoint' as const, label: isEn ? 'Spouse / Partner' : 'Conjoint / Pacsé' },
+                  { id: 'frere' as const, label: isEn ? 'Sibling' : 'Frère / Sœur' },
                 ].map((rel) => (
                   <button
                     key={rel.id}
@@ -165,7 +174,13 @@ export function NotaryFeeSimulator() {
               htmlFor="sim-amount"
               className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted"
             >
-              {activeTab === 'acquisition' ? 'Prix du bien' : 'Montant transmis'}
+              {activeTab === 'acquisition'
+                ? isEn
+                  ? 'Property price'
+                  : 'Prix du bien'
+                : isEn
+                  ? 'Estate value'
+                  : 'Montant transmis'}
             </label>
 
             <div className="flex items-baseline gap-2 border-b-2 border-ink pb-2">
@@ -192,7 +207,15 @@ export function NotaryFeeSimulator() {
               step={10000}
               value={Math.min(2000000, Math.max(50000, currentAmount))}
               onChange={(e) => setCurrentAmount(Number(e.target.value))}
-              aria-label={activeTab === 'acquisition' ? 'Prix du bien' : 'Montant transmis'}
+              aria-label={
+                activeTab === 'acquisition'
+                  ? isEn
+                    ? 'Property price'
+                    : 'Prix du bien'
+                  : isEn
+                    ? 'Estate value'
+                    : 'Montant transmis'
+              }
               className="w-full h-1.5 bg-line rounded-lg appearance-none cursor-pointer accent-ink"
             />
 
@@ -204,7 +227,9 @@ export function NotaryFeeSimulator() {
           </div>
 
           <p className="text-xs text-ink-muted leading-relaxed">
-            Estimation indicative selon le barème national en vigueur.
+            {isEn
+              ? 'Indicative estimate based on the current French statutory scale.'
+              : 'Estimation indicative selon le barème national en vigueur.'}
           </p>
         </div>
 
@@ -212,18 +237,26 @@ export function NotaryFeeSimulator() {
         <div className="md:col-span-5 space-y-6">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-              {activeTab === 'acquisition' ? 'Frais estimés' : 'Droits estimés'}
+              {activeTab === 'acquisition'
+                ? isEn
+                  ? 'Estimated total fees'
+                  : 'Frais estimés'
+                : isEn
+                  ? 'Estimated inheritance tax'
+                  : 'Droits estimés'}
             </div>
             <div className="mt-1 font-serif text-4xl sm:text-5xl font-semibold text-ink tabular-nums whitespace-nowrap">
               {(activeTab === 'acquisition'
                 ? acquisitionCalc.total
                 : successionCalc.tax
-              ).toLocaleString('fr-FR')}{' '}
+              ).toLocaleString(isEn ? 'en-US' : 'fr-FR')}{' '}
               €
             </div>
             {activeTab === 'acquisition' && (
               <div className="mt-1 text-xs text-ink-muted tabular-nums">
-                Soit environ {acquisitionCalc.percentage} % du prix
+                {isEn
+                  ? `Approximately ${acquisitionCalc.percentage}% of purchase price`
+                  : `Soit environ ${acquisitionCalc.percentage} % du prix`}
               </div>
             )}
           </div>
@@ -232,42 +265,57 @@ export function NotaryFeeSimulator() {
             {activeTab === 'acquisition' ? (
               <>
                 <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">Taxes État (DMTO)</span>
+                  <span className="text-ink-muted">
+                    {isEn ? 'State transfer taxes (DMTO)' : 'Taxes État (DMTO)'}
+                  </span>
                   <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {acquisitionCalc.taxes.toLocaleString('fr-FR')} €
+                    {acquisitionCalc.taxes.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
                   </span>
                 </div>
                 <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">Émoluments (TTC)</span>
+                  <span className="text-ink-muted">
+                    {isEn ? 'Notarial emoluments (incl. VAT)' : 'Émoluments (TTC)'}
+                  </span>
                   <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {acquisitionCalc.emolumentsTTC.toLocaleString('fr-FR')} €
+                    {acquisitionCalc.emolumentsTTC.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
                   </span>
                 </div>
                 <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">Débours &amp; CSI</span>
+                  <span className="text-ink-muted">
+                    {isEn ? 'Disbursements & Land Registry' : 'Débours & CSI'}
+                  </span>
                   <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {(acquisitionCalc.debours + acquisitionCalc.csi).toLocaleString('fr-FR')} €
+                    {(acquisitionCalc.debours + acquisitionCalc.csi).toLocaleString(
+                      isEn ? 'en-US' : 'fr-FR'
+                    )}{' '}
+                    €
                   </span>
                 </div>
               </>
             ) : (
               <>
                 <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">Abattement légal</span>
+                  <span className="text-ink-muted">
+                    {isEn ? 'Statutory allowance' : 'Abattement légal'}
+                  </span>
                   <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {successionCalc.allowance.toLocaleString('fr-FR')} €
+                    {successionCalc.allowance.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
                   </span>
                 </div>
                 <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">Part taxable</span>
+                  <span className="text-ink-muted">
+                    {isEn ? 'Taxable share' : 'Part taxable'}
+                  </span>
                   <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {successionCalc.taxable.toLocaleString('fr-FR')} €
+                    {successionCalc.taxable.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
                   </span>
                 </div>
                 <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">Net transmis</span>
+                  <span className="text-ink-muted">
+                    {isEn ? 'Net transferred' : 'Net transmis'}
+                  </span>
                   <span className="font-semibold text-success tabular-nums whitespace-nowrap">
-                    {successionCalc.net.toLocaleString('fr-FR')} €
+                    {successionCalc.net.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
                   </span>
                 </div>
               </>
@@ -278,7 +326,7 @@ export function NotaryFeeSimulator() {
             href="/rendez-vous"
             className="inline-flex items-center justify-center gap-2 w-full bg-ink hover:bg-info text-white py-3.5 px-5 rounded-lg text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
           >
-            <span>Prendre rendez-vous</span>
+            <span>{isEn ? 'Book an appointment' : 'Prendre rendez-vous'}</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>

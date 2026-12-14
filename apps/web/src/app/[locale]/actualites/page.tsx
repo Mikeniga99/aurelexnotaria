@@ -65,13 +65,13 @@ export default async function NewsPage({
                 className="group bg-white border border-line/80 rounded-[2px] p-7 shadow-xs hover:shadow-md hover:border-ink/25 transition-all flex flex-col justify-start"
               >
                 <h3 className="font-sans text-[17px] font-semibold text-ink leading-snug group-hover:text-info transition-colors">
-                  {item.title}
+                  {isEn ? item.titleEn : item.title}
                 </h3>
                 <div className="mt-2.5 text-[12.5px] font-medium text-brass">
-                  {item.date}
+                  {isEn ? item.dateEn : item.date}
                 </div>
                 <p className="mt-3 text-[13.5px] text-ink-muted leading-relaxed">
-                  {item.excerpt}
+                  {isEn ? item.excerptEn : item.excerpt}
                 </p>
               </a>
             ))}

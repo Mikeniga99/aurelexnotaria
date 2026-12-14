@@ -3,12 +3,14 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { ContactMessageCreateSchema, type ContactMessageCreateInput } from '@notaria/contracts';
 import { Mail, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 export function ContactForm() {
   const t = useTranslations('contact');
+  const locale = useLocale();
+  const isEn = locale === 'en';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -38,13 +40,19 @@ export function ContactForm() {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.error?.message || 'Erreur lors de l’envoi de votre message.');
+        throw new Error(
+          result.error?.message ||
+            (isEn ? 'Error sending your message.' : 'Erreur lors de l’envoi de votre message.')
+        );
       }
 
       setIsSubmitted(true);
       reset();
     } catch (err: any) {
-      setErrorMessage(err.message || 'Impossible d’envoyer votre message.');
+      setErrorMessage(
+        err.message ||
+          (isEn ? 'Unable to send your message.' : 'Impossible d’envoyer votre message.')
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -62,7 +70,7 @@ export function ContactForm() {
           onClick={() => setIsSubmitted(false)}
           className="btn-liquid-primary inline-flex"
         >
-          Envoyer un autre message
+          {isEn ? 'Send another message' : 'Envoyer un autre message'}
         </button>
       </div>
     );
@@ -118,7 +126,9 @@ export function ContactForm() {
           {errors.email && <p id="contact-email-err" role="alert" className="text-xs text-red-600 font-semibold mt-1">{errors.email.message}</p>}
         </div>
         <div>
-          <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Téléphone (facultatif)</label>
+          <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
+            {isEn ? 'Phone (optional)' : 'Téléphone (facultatif)'}
+          </label>
           <input
             id="contact-phone"
             type="tel"
@@ -138,7 +148,11 @@ export function ContactForm() {
           type="text"
           aria-invalid={Boolean(errors.subject)}
           aria-describedby={errors.subject ? 'contact-subject-err' : undefined}
-          placeholder="Ex : Demande de renseignements - Succession"
+          placeholder={
+            isEn
+              ? 'e.g., Inquiry — Estate settlement'
+              : 'Ex : Demande de renseignements - Succession'
+          }
           {...register('subject')}
           className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all outline-none focus:ring-4 focus:ring-blue-100 ${
             errors.subject ? 'border-red-500' : 'border-slate-300 focus:border-blue-700'
@@ -154,7 +168,11 @@ export function ContactForm() {
           rows={5}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-err' : undefined}
-          placeholder="Votre message à l'attention de nos notaires..."
+          placeholder={
+            isEn
+              ? 'Your message to our notaries...'
+              : "Votre message à l'attention de nos notaires..."
+          }
           {...register('message')}
           className={`w-full px-4 py-3.5 rounded-xl border-2 bg-white text-slate-950 placeholder-slate-400 text-sm font-medium transition-all outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-700 resize-none ${
             errors.message ? 'border-red-500' : 'border-slate-300'
@@ -171,7 +189,7 @@ export function ContactForm() {
         {isSubmitting ? (
           <>
             <Loader2 className="w-5 h-5 animate-spin text-white" />
-            <span>Envoi en cours...</span>
+            <span>{isEn ? 'Sending...' : 'Envoi en cours...'}</span>
           </>
         ) : (
           <>

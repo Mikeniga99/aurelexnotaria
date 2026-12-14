@@ -167,6 +167,9 @@ export function Navbar() {
   const nextLocale = locale === 'fr' ? 'en' : 'fr';
   const handleLocaleSwitch = () => {
     setMobileMenuOpen(false);
+    if (typeof document !== 'undefined') {
+      document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
+    }
     router.replace(pathname || '/', { locale: nextLocale });
   };
 
@@ -334,7 +337,7 @@ export function Navbar() {
                   </a>
                 )}
                 <a
-                  href="/espace-client"
+                  href={`/espace-client?lang=${locale}`}
                   className={`${actionBase} border border-ink/15 bg-white/60 text-ink hover:border-ink/30 hover:bg-white`}
                   title={t('mySpace')}
                 >
@@ -354,7 +357,7 @@ export function Navbar() {
               </>
             ) : sessionChecked && !sessionUser ? (
               <a
-                href="/admin/login?mode=login"
+                href={`/admin/login?mode=login&lang=${locale}`}
                 className={`${actionBase} bg-info text-white hover:bg-ink shadow-sm`}
                 title={t('login')}
               >
@@ -467,7 +470,7 @@ export function Navbar() {
             {sessionChecked && sessionUser ? (
               <div className="grid grid-cols-2 gap-2">
                 <a
-                  href="/espace-client"
+                  href={`/espace-client?lang=${locale}`}
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2 h-10 rounded-lg border border-ink/15 bg-[#031b38] text-white text-[12px]"
                 >
@@ -488,7 +491,7 @@ export function Navbar() {
               </div>
             ) : (
               <a
-                href="/admin/login?mode=login"
+                href={`/admin/login?mode=login&lang=${locale}`}
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-2 h-11 rounded-lg bg-[#031b38] text-white text-[13px] font-medium hover:bg-ink transition-colors shadow-sm"
               >

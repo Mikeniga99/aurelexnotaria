@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { ChevronRight, Home } from 'lucide-react';
 
@@ -9,13 +12,15 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({
   items,
-  locale = 'fr',
+  locale: localeProp,
   className = '',
 }: {
   items: BreadcrumbItem[];
   locale?: string;
   className?: string;
 }) {
+  const activeLocale = useLocale();
+  const locale = localeProp || activeLocale || 'fr';
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aurelexnotaria.vercel.app';
   const allItems: BreadcrumbItem[] = [
     { label: locale === 'en' ? 'Home' : 'Accueil', href: '/' },
@@ -36,7 +41,10 @@ export function Breadcrumbs({
   };
 
   return (
-    <nav aria-label="Fil d'Ariane" className={`flex items-center flex-wrap gap-1.5 text-xs ${className}`}>
+    <nav
+      aria-label={locale === 'en' ? 'Breadcrumb' : "Fil d'Ariane"}
+      className={`flex items-center flex-wrap gap-1.5 text-xs ${className}`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
