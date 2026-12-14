@@ -1,10 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { ContactForm } from '@/components/public/ContactForm';
-import { MapPin, Phone, Mail, Clock, ShieldCheck, Scale } from 'lucide-react';
-import { ScrollReveal } from '@/components/public/ScrollReveal';
+import { Link } from '@/i18n/routing';
+import { MapPin, Phone, Printer, Mail, Calendar, ArrowRight } from 'lucide-react';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 
 export async function generateMetadata({
@@ -15,10 +13,10 @@ export async function generateMetadata({
   const { locale } = await params;
   const isEn = locale === 'en';
   return {
-    title: isEn ? 'Contact Us — Place Vendôme, Paris' : 'Contact — 18 Place Vendôme, Paris',
+    title: isEn ? 'Contact — Aurelex Notaires Paris' : 'CONTACT - AURELEX NOTAIRES',
     description: isEn
-      ? 'Contact Aurelex Notaires in Paris by phone, email, or online inquiry form.'
-      : 'Contactez l’office notarial Aurelex Notaires à Paris Ier par téléphone, e-mail ou formulaire sécurisé.',
+      ? 'Contact Aurelex Notaires at 18 Place Vendôme, Paris.'
+      : 'Contactez l’office notarial Aurelex Notaires à Paris Ier.',
     alternates: { canonical: `/${locale}/contact`, languages: { fr: '/fr/contact', en: '/en/contact' } },
   };
 }
@@ -27,100 +25,118 @@ export default function ContactPage() {
   const t = useTranslations('contact');
 
   return (
-    <div className="bg-[#F8FAFC] text-slate-900">
+    <div className="bg-white text-slate-950 min-h-screen pt-32 pb-20 lg:pt-36 lg:pb-28">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-12">
 
-      {/* ── HERO IMMERSIF AVEC IMAGE ── */}
-      <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden flex flex-col justify-center bg-[#060D1F]">
-        {/* Image de fond avec overlay haute lisibilité */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/arriere_grand_ecran.jpg"
-            alt="Cabinet Aurelex Notaires Contact"
-            fill
-            className="object-cover object-center"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/80 to-slate-950/65" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F] via-transparent to-black/40" />
-        </div>
+        {/* Breadcrumbs */}
+        <Breadcrumbs items={[{ label: 'Contact' }]} />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-5">
-          <ScrollReveal variant="title" delay={120}>
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-md">
-              {t('title')}
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal variant="focus" delay={220}>
-            <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-sm">
-              {t('subtitle')}
+        {/* Titre principal */}
+        <div className="text-center space-y-4">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1938] uppercase tracking-wide">
+            CONTACT - AURELEX NOTAIRES
+          </h1>
+
+          <div className="pt-4 space-y-3">
+            <p className="text-base sm:text-lg font-medium text-slate-700">
+              Prendre un rendez-vous en ligne :
             </p>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── CORPS DE PAGE ── */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
-          <Breadcrumbs items={[{ label: t('title') }]} />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-
-            {/* Colonne gauche : Coordonnées */}
-            <div className="lg:col-span-4 space-y-6">
-
-              {/* Carte principale */}
-              <ScrollReveal variant="glide-left" delay={100}>
-                <div className="bg-white rounded-3xl overflow-hidden border-2 border-slate-200 shadow-md">
-                  {/* Header uni et contrasté */}
-                  <div className="bg-[#0B1938] px-7 py-6 text-white relative">
-                    <h2 className="font-serif text-xl font-bold text-white">Aurelex Notaires</h2>
-                    <p className="text-xs text-blue-300 mt-1 uppercase tracking-wider font-semibold">Office notarial · Paris Ier</p>
-                  </div>
-
-                  {/* Infos détaillées */}
-                  <div className="p-6 space-y-5">
-                    {[
-                      { icon: MapPin, title: 'Adresse', value: t('address'), sub: 'Métro Concorde / Madeleine / Opéra' },
-                      { icon: Phone, title: 'Standard téléphonique', value: t('phone'), sub: 'Du lundi au vendredi de 9h à 18h30' },
-                      { icon: Mail, title: 'Courriel officiel', value: t('email'), sub: 'Réponse sous 24h ouvrées' },
-                      { icon: Clock, title: 'Horaires d’accueil', value: t('openingHours'), sub: 'Sur rendez-vous' },
-                    ].map(({ icon: Icon, title, value, sub }) => (
-                      <div key={title} className="flex items-start gap-4 pb-4 border-b border-slate-100 last:border-0 last:pb-0">
-                        <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
-                          <Icon className="w-5 h-5 text-blue-700" />
-                        </div>
-                        <div>
-                          <h3 className="font-serif font-bold text-slate-950 text-base">{title}</h3>
-                          <p className="text-sm text-slate-800 font-semibold mt-0.5">{value}</p>
-                          {sub && <p className="text-xs text-slate-500 mt-0.5 font-medium">{sub}</p>}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Mentions RGPD */}
-              <ScrollReveal variant="focus" delay={180}>
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-3.5 text-xs text-slate-600 shadow-xs">
-                  <ShieldCheck className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">
-                    Conformité RGPD : Les informations transmises via ce formulaire sont strictement protégées par le secret professionnel notarial.
-                  </span>
-                </div>
-              </ScrollReveal>
+            <div>
+              <Link
+                href="/rendez-vous"
+                className="inline-flex items-center gap-2 bg-[#0B1938] hover:bg-[#060D1F] text-white font-bold px-8 py-3 rounded-md text-sm uppercase tracking-wider shadow-md transition-all hover:-translate-y-0.5"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Rendez-vous</span>
+              </Link>
             </div>
-
-            {/* Colonne droite : Formulaire */}
-            <div className="lg:col-span-8">
-              <ScrollReveal variant="card" delay={120}>
-                <ContactForm />
-              </ScrollReveal>
-            </div>
-
           </div>
         </div>
-      </section>
 
+        {/* Grille deux colonnes : Accessibilité & Adresse */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8 border-t border-slate-200">
+
+          {/* Colonne gauche : Accès */}
+          <div className="space-y-6">
+            <h2 className="font-serif text-2xl font-bold text-[#0B1938]">
+              Notre étude est accessible :
+            </h2>
+
+            <div className="space-y-4 text-sm text-slate-700">
+              <div>
+                <strong className="block font-bold text-slate-950 mb-2">Par le métro :</strong>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="w-6 h-6 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center">3</span>
+                  <span className="w-6 h-6 rounded-full bg-orange-600 text-white font-bold text-xs flex items-center justify-center">7</span>
+                  <span className="w-6 h-6 rounded-full bg-purple-700 text-white font-bold text-xs flex items-center justify-center">8</span>
+                  <span className="w-6 h-6 rounded-full bg-purple-900 text-white font-bold text-xs flex items-center justify-center">14</span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Lignes 3, 7, 8, 14 (Station Opéra / Pyramides / Concorde, face à la Place Vendôme).
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <strong className="block font-bold text-slate-950 mb-1">Par le Vélib :</strong>
+                <ul className="list-disc list-inside text-xs sm:text-sm text-slate-600 space-y-1">
+                  <li>Station n° 1002 — Place Vendôme</li>
+                  <li>Station n° 1003 — Rue de la Paix</li>
+                  <li>Station n° 1010 — Avenue de l'Opéra</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Colonne droite : Adresse & Coordonnées */}
+          <div className="space-y-6">
+            <h2 className="font-serif text-2xl font-bold text-[#0B1938]">
+              Adresse
+            </h2>
+
+            <ul className="space-y-3.5 text-sm text-slate-700">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#0B1938] shrink-0 mt-1" />
+                <span>18 Place Vendôme, 75001 Paris</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-[#0B1938] shrink-0" />
+                <span>Téléphone : 01 42 68 50 00</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Printer className="w-4 h-4 text-[#0B1938] shrink-0" />
+                <span>Télécopie : 01 42 68 50 09</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-[#0B1938] shrink-0" />
+                <span>Email : contact@aurelex-notaires.fr</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Section CityMapper */}
+        <div className="pt-10 border-t border-slate-200 space-y-4">
+          <h2 className="font-serif text-2xl font-bold text-[#0B1938]">
+            CityMapper
+          </h2>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Dirigez-vous vers l'Étude Aurelex Notaires grâce à CityMapper pour planifier votre itinéraire en transports en commun, à vélo ou à pied.
+          </p>
+          <div>
+            <a
+              href="https://citymapper.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1938] hover:text-[#8A6D3B] underline transition-colors"
+            >
+              <span>Ouvrir l'itinéraire CityMapper</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+      </div>
     </div>
   );
 }

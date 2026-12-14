@@ -37,12 +37,12 @@ const expertiseItems: DropdownItem[] = [
 
 const outilsTarifsItems: DropdownItem[] = [
   { href: '/rendez-vous', labelFr: 'Prise de RDV', labelEn: 'Appointment Booking' },
-  { href: '/outils#telechargements', labelFr: 'Téléchargements utiles', labelEn: 'Useful Downloads' },
-  { href: '/outils#dossiers', labelFr: 'Dossiers thématiques', labelEn: 'Thematic Guides' },
-  { href: '/#simulateur', labelFr: 'Outils de calculs', labelEn: 'Calculation Tools' },
-  { href: '/outils#liens', labelFr: 'Liens utiles', labelEn: 'Useful Links' },
-  { href: '/outils#satisfaction', labelFr: 'Satisfaction client', labelEn: 'Client Reviews' },
-  { href: '/outils#tarifs', labelFr: 'Politique tarifaire', labelEn: 'Fee Schedule' },
+  { href: '/outils/telechargements', labelFr: 'Téléchargements utiles', labelEn: 'Useful Downloads' },
+  { href: '/outils/dossiers-thematiques', labelFr: 'Dossiers thématiques', labelEn: 'Thematic Guides' },
+  { href: '/outils/calculs', labelFr: 'Outils de calculs', labelEn: 'Calculation Tools' },
+  { href: '/outils/liens-utiles', labelFr: 'Liens utiles', labelEn: 'Useful Links' },
+  { href: '/outils/satisfaction-client', labelFr: 'Satisfaction client', labelEn: 'Client Reviews' },
+  { href: '/outils/politique-tarifaire', labelFr: 'Politique tarifaire', labelEn: 'Fee Schedule' },
 ];
 
 export function Navbar() {
@@ -155,12 +155,12 @@ export function Navbar() {
     { key: 'actualites', href: '/actualites', labelFr: 'Actualités', labelEn: 'News' },
     {
       key: 'outils-et-tarifs',
-      href: '/outils-et-tarifs',
+      href: '/outils',
       labelFr: 'Outils et tarifs',
       labelEn: 'Tools & Fees',
       dropdownItems: outilsTarifsItems,
     },
-    { key: 'simulateur', href: '/#simulateur', labelFr: 'Simulateur', labelEn: 'Simulator' },
+    { key: 'simulateur', href: '/outils/calculs', labelFr: 'Simulateur', labelEn: 'Simulator' },
     { key: 'contact', href: '/contact', labelFr: 'Contact', labelEn: 'Contact' },
   ];
 

@@ -365,35 +365,35 @@ h3 {
 
 @keyframes gavelStrike {
   0%, 100% {
+    transform: rotate(24deg);
+  }
+  25% {
+    transform: rotate(30deg);
+  }
+  44% {
     transform: rotate(0deg);
   }
-  30% {
-    transform: rotate(-28deg);
+  51% {
+    transform: rotate(4deg);
   }
-  48% {
-    transform: rotate(-30deg);
-  }
-  56% {
+  58% {
     transform: rotate(0deg);
   }
-  62% {
-    transform: rotate(-4deg);
-  }
-  68% {
+  72% {
     transform: rotate(0deg);
   }
 }
 
 @keyframes shockwavePulse {
-  0%, 55% {
+  0%, 42% {
     opacity: 0;
     transform: scale(0.6);
   }
-  57% {
+  45% {
     opacity: 1;
-    transform: scale(0.8);
+    transform: scale(0.85);
   }
-  75% {
+  65% {
     opacity: 0;
     transform: scale(2.2);
   }
@@ -404,28 +404,28 @@ h3 {
 }
 
 .anim-balance-beam {
-  transform-origin: 110px 42px;
+  transform-origin: 105px 44px;
   animation: balanceBeamSway 3.2s ease-in-out infinite;
 }
 
 .anim-plate-left {
-  transform-origin: 58px 42px;
+  transform-origin: 53px 44px;
   animation: plateSwayLeft 3.2s ease-in-out infinite;
 }
 
 .anim-plate-right {
-  transform-origin: 162px 42px;
+  transform-origin: 157px 44px;
   animation: plateSwayRight 3.2s ease-in-out infinite;
 }
 
 .anim-gavel {
-  transform-origin: 265px 125px;
-  animation: gavelStrike 2.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  transform-origin: 278px 131px;
+  animation: gavelStrike 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .anim-shockwave {
-  transform-origin: 215px 128px;
-  animation: shockwavePulse 2.2s ease-out infinite;
+  transform-origin: 215px 139px;
+  animation: shockwavePulse 1.8s ease-out infinite;
 }
 
 /* ═══════════════════════════════════════

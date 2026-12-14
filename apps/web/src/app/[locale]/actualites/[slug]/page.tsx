@@ -6,7 +6,7 @@ import { Link } from '@/i18n/routing';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 import { prisma } from '@/lib/prisma';
-import { FALLBACK_ARTICLES } from '../page';
+import { FALLBACK_ARTICLES } from '@/data/actualites';
 
 export const dynamic = 'force-dynamic';
 
