@@ -119,18 +119,18 @@ const saleItems = [
     priceEn: '€245,000',
   },
   {
-    key: 'camping-car',
-    img: '/images/camping-cars.jpg',
-    tagFr: 'Véhicule · Millésime 2025',
-    tagEn: 'Motorhome · 2025 Model',
-    titleFr: 'Camping-car Mercedes Sprinter 415 CDI',
-    titleEn: 'Mercedes Sprinter 415 CDI Motorhome',
+    key: 'maison-boulazac',
+    img: '/images/maison.jpg',
+    tagFr: 'Immobilier · Boulazac (24750)',
+    tagEn: 'Real Estate · Boulazac (24750)',
+    titleFr: 'Maison 8 pièces · 116 m² à Boulazac',
+    titleEn: '8-Room House · 116 m² in Boulazac',
     descFr:
-      'Mercedes Sprinter 415 CDI Traction (2,0 l · 150 ch, boîte automatique) • 4 places carte grise, 2 couchages (lits jumeaux) • Dimensions : 6,92 × 2,30 × 2,75 m • Frigo 142 l, chauffage gasoil 6 000 W.',
+      'À 5 min de Périgueux (secteur Barnabé) : maison de 116 m², 8 pièces, 3 chambres, salon lumineux, cuisine aménagée. Jardin intime de 80 m² avec petite piscine, garage, aucun travaux à prévoir (2 586 €/m²).',
     descEn:
-      'Mercedes Sprinter 415 CDI FWD (2.0L · 150 hp, automatic) • 4 seats, 2 twin berths • 6.92 × 2.30 × 2.75 m • 142L fridge, 6,000 W diesel heater.',
-    priceFr: 'À partir de 88 375 €',
-    priceEn: 'From €88,375',
+      '5 min from Périgueux (Barnabé): 116 m² house, 8 rooms, 3 bedrooms, bright living room, fitted kitchen. Private 80 m² garden with small pool, garage, move-in ready (€2,586/m²).',
+    priceFr: '300 000 €',
+    priceEn: '€300,000',
   },
   {
     key: 'terrain-alleriot',
@@ -190,7 +190,7 @@ export default async function HomePage({
       />
 
       {/* ── HERO ── */}
-      <section className="relative min-h-[80vh] flex flex-col justify-center overflow-hidden pt-36 pb-24 lg:pt-40 lg:pb-28">
+      <section className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-32 pb-24 lg:pt-36 lg:pb-28">
         <HeroBackgroundCarousel />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
@@ -202,6 +202,12 @@ export default async function HomePage({
           <div className="max-w-2xl space-y-7 sm:space-y-8">
             <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-white/95 leading-[1.35]">
               {tHero('title')}
+            </p>
+
+            <p className="text-sm sm:text-base text-slate-200/90 max-w-xl leading-relaxed">
+              {isEn
+                ? 'Office notarial at Place Vendôme in Paris. We assist individuals and businesses with real estate deeds, family law, and wealth structuring, in person or by video conference.'
+                : 'Office notarial place Vendôme à Paris. Nous accompagnons particuliers et entreprises en droit immobilier, famille et patrimoine, à l’étude ou en visioconférence.'}
             </p>
 
             <div className="flex flex-wrap items-center gap-5 pt-4">
@@ -224,32 +230,55 @@ export default async function HomePage({
       </section>
 
       {/* ── PRÉSENTATION DE L'ÉTUDE ── */}
-      <section className="py-20 lg:py-28 relative overflow-hidden">
+      <section className="py-20 lg:py-28 bg-paper border-t border-line">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] max-h-[500px] overflow-hidden rounded-3xl shadow-xl border border-slate-200 bg-white">
-                <Image
-                  src="/images/etude_paris_realiste.jpg"
-                  alt="Immeuble de l’office notarial Aurelex Notaires à Paris"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center"
-                />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+                {isEn ? '18, Place Vendôme · Paris Ier' : '18, Place Vendôme · Paris Ier'}
+              </p>
+
+              <h2 className="font-serif text-4xl sm:text-5xl font-medium text-ink leading-[1.12] tracking-tight">
+                {isEn ? 'Welcome to the Office' : 'Bienvenue à l’office'}
+              </h2>
+
+              <div className="space-y-4 text-[15px] sm:text-base text-ink-muted leading-[1.75]">
+                <p>
+                  {isEn
+                    ? 'Located at 18 Place Vendôme in Paris, Aurelex Notaires brings together Maître Alexandre de Saint-Germain, Maître Éléonore Vaneau-Rocher, and their legal clerks. We advise individuals, families, and business owners at every stage of their real estate, family, and wealth projects.'
+                    : 'Installée au 18, Place Vendôme à Paris, l’étude réunit Maître Alexandre de Saint-Germain, Maître Éléonore Vaneau-Rocher et leurs collaborateurs. Nous accompagnons particuliers, familles et dirigeants dans leurs projets immobiliers, familiaux et patrimoniaux.'}
+                </p>
+                <p>
+                  {isEn
+                    ? 'As public officers appointed by the Minister of Justice, we give your deeds a certain date, evidential weight, and enforceable authority. Before every signing, we take the time to listen and explain each commitment clearly.'
+                    : 'Officiers publics nommés par le garde des Sceaux, nos notaires donnent à vos actes date certaine, valeur probante et force exécutoire. Avant chaque signature, nous prenons le temps d’écouter votre situation et de vous expliquer clairement vos engagements.'}
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  href="/etude"
+                  className="inline-flex items-center gap-2.5 border border-ink text-ink hover:bg-ink hover:text-white px-6 py-3 rounded-[2px] text-[11.5px] font-semibold uppercase tracking-[0.16em] transition-colors"
+                >
+                  <span>{isEn ? 'Discover the office' : 'Découvrir l’office'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#8A6D3B]">
-                {tAbout('badge')}
-              </span>
-
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-950 leading-tight">
-                {tAbout('title')}
-              </h2>
-
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                {tAbout('description')}
+            <div className="lg:col-span-6 space-y-2.5">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-[2px] border border-line bg-paper-surface">
+                <Image
+                  src="/images/etudes-notariales.jpg"
+                  alt={isEn ? 'Notarial deed signing at Aurelex Notaires Paris' : 'Signature d’acte au sein de l’office Aurelex Notaires à Paris'}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <p className="text-[11.5px] text-ink-muted flex justify-between">
+                <span>{isEn ? 'In-person or video consultations' : 'Accueil à l’étude ou en visioconférence'}</span>
+                <span>{isEn ? 'Mon – Fri · 9:00 AM – 7:00 PM' : 'Lun – Ven · 9h00 – 19h00'}</span>
               </p>
             </div>
           </div>
@@ -402,34 +431,6 @@ export default async function HomePage({
               <span>{isEn ? 'View more listings' : "Voir plus d'articles"}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── BANNIÈRE CTA ── */}
-      <section className="py-14 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-        <div className="bg-[#0B1938] rounded-3xl p-8 sm:p-10 lg:p-12 relative overflow-hidden shadow-xl text-white border border-[#D4B483]/25">
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 text-center lg:text-left max-w-2xl">
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold">
-                {isEn ? 'Need legal assistance for your project?' : 'Un projet immobilier, familial ou professionnel ?'}
-              </h2>
-              <p className="text-sm text-slate-300">
-                {isEn
-                  ? 'Contact Aurelex Notaires to arrange a consultation with a civil law notary in Paris.'
-                  : 'Prenez rendez-vous avec un notaire de l’étude Aurelex Notaires pour concrétiser vos démarches.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
-              <Link
-                href="/rendez-vous"
-                className="inline-flex items-center gap-2 bg-[#D4B483] hover:bg-[#c5a065] text-slate-950 font-bold px-7 py-3.5 rounded-full text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5 active:scale-[0.96] shadow-lg shadow-black/30"
-              >
-                <Calendar className="w-4 h-4 text-slate-950" />
-                <span>{isEn ? 'Book an appointment' : 'Prendre rendez-vous'}</span>
-              </Link>
-            </div>
           </div>
         </div>
       </section>

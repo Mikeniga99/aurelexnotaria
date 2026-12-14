@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import { ArrowRight, CheckCircle2, Calendar, Scale } from 'lucide-react';
-import { CurvedSplitHero } from '@/components/public/CurvedSplitHero';
+import { FullWidthHero } from '@/components/public/FullWidthHero';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 import { EXPERTISE_BRANCHES, getExpertiseBySlug } from '@/data/expertises';
 
@@ -58,7 +58,7 @@ export default async function ExpertiseDetailPage({
 
   return (
     <div className="bg-paper text-ink min-h-screen">
-      <CurvedSplitHero
+      <FullWidthHero
         title={isEn ? branch.titleEn : branch.titleFr}
         subtitle={isEn ? branch.subtitleEn : branch.subtitleFr}
         imageSrc={branch.img}

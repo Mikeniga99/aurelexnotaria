@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { Newsreader, IBM_Plex_Sans } from 'next/font/google';
+import { EB_Garamond, Source_Sans_3 } from 'next/font/google';
 import './globals.css';
 
-const newsreader = Newsreader({
+const ebGaramond = EB_Garamond({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
+const sourceSans3 = Source_Sans_3({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
@@ -64,7 +65,7 @@ export default async function RootLayout({
   const lang = localeHeader === 'en' ? 'en' : 'fr';
 
   return (
-    <html lang={lang} className={`scroll-smooth ${newsreader.variable} ${ibmPlexSans.variable}`}>
+    <html lang={lang} className={`scroll-smooth ${ebGaramond.variable} ${sourceSans3.variable}`}>
       <body className="min-h-screen bg-paper text-ink antialiased flex flex-col font-sans">
         {children}
       </body>

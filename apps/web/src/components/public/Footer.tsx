@@ -79,12 +79,12 @@ export function Footer() {
               className="inline-flex items-center gap-3.5 group"
               title="Accueil Aurelex Notaires"
             >
-              <span className="relative w-11 h-11 rounded-[2px] overflow-hidden bg-paper border border-white/20 shrink-0">
+              <span className="relative w-16 h-14 shrink-0">
                 <Image
-                  src="/images/favicon.png"
-                  alt="Aurelex Notaires"
+                  src="/images/logo-blanc-notaires-de-france.png"
+                  alt="Notaires de France — Aurelex Notaires"
                   fill
-                  className="object-contain p-0.5"
+                  className="object-contain"
                 />
               </span>
               <span className="flex flex-col leading-none">
@@ -113,14 +113,6 @@ export function Footer() {
                     : 'Rendez-vous en visioconférence'}
                 </span>
               </Link>
-
-              <Image
-                src="/images/drapeau-france.png"
-                alt="France"
-                width={240}
-                height={16}
-                className="w-full h-4 object-cover rounded-[1px]"
-              />
             </div>
           </div>
 
@@ -201,7 +193,7 @@ export function Footer() {
             <div className={labelClass}>
               {locale === 'en' ? 'Institutional' : 'Institutionnel'}
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 w-full max-w-[260px]">
+            <div className="mt-4 grid grid-cols-3 gap-3 w-full max-w-[300px] items-center">
               <a
                 href="https://www.notaires.fr"
                 target="_blank"
@@ -232,14 +224,18 @@ export function Footer() {
                 />
               </a>
 
-              <div className="col-span-2 relative h-14 sm:h-16 rounded-[2px] overflow-hidden">
+              <Link
+                href="/rendez-vous"
+                title={locale === 'en' ? 'Video conference appointments' : 'Rendez-vous en visioconférence'}
+                className="relative h-16 sm:h-20 rounded-full overflow-hidden hover:opacity-90 transition-opacity"
+              >
                 <Image
-                  src="/images/drapeau-marianne.png"
-                  alt="République Française — Marianne"
+                  src="/images/camera.png"
+                  alt={locale === 'en' ? 'Video conference' : 'Visioconférence'}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                 />
-              </div>
+              </Link>
             </div>
           </div>
         </div>

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import { ArrowRight, ExternalLink, CheckCircle2, FileText, Calendar, Scale } from 'lucide-react';
-import { CurvedSplitHero } from '@/components/public/CurvedSplitHero';
+import { FullWidthHero } from '@/components/public/FullWidthHero';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 import { NotaryFeeSimulator } from '@/components/public/NotaryFeeSimulator';
 import {
@@ -60,7 +60,7 @@ export default async function OutilDetailPage({
 
   return (
     <div className="bg-paper text-ink min-h-screen">
-      <CurvedSplitHero
+      <FullWidthHero
         title={isEn ? page.titleEn : page.titleFr}
         subtitle={isEn ? page.subtitleEn : page.subtitleFr}
         imageSrc={page.img}

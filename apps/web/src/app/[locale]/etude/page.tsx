@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { ShieldCheck, Award, Users, Building2, Scale, Calendar, ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
-import { CurvedSplitHero } from '@/components/public/CurvedSplitHero';
+import { FullWidthHero } from '@/components/public/FullWidthHero';
 
 export async function generateMetadata({
   params,
@@ -38,7 +38,7 @@ export default function AboutPage() {
   return (
     <div className="bg-[#F8FAFC] text-slate-900">
       {/* ── HERO COURBÉ AVEC IMAGE ── */}
-      <CurvedSplitHero
+      <FullWidthHero
         title={t('title')}
         subtitle={t('description')}
         imageSrc="/images/etudes-notariales.jpg"

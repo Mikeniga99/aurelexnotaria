@@ -15,10 +15,10 @@ export function CurvedSplitHero({
   imageAlt,
 }: CurvedSplitHeroProps) {
   return (
-    <section className="relative pt-[68px] lg:pt-[72px] bg-[#1D3E82] overflow-hidden">
-      <div className="relative min-h-[340px] lg:min-h-[420px] flex flex-col lg:flex-row items-stretch">
-        {/* Image à droite (largeur contenue pour rester nette sans pixellisation) */}
-        <div className="relative order-2 lg:order-none h-60 sm:h-72 lg:h-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%] z-0">
+    <section className="relative min-h-screen flex flex-col pt-[68px] lg:pt-[72px] bg-[#1D3E82] overflow-hidden">
+      <div className="relative flex-1 flex flex-col lg:flex-row items-stretch">
+        {/* Image à droite */}
+        <div className="relative order-2 lg:order-none min-h-[45vh] lg:min-h-0 lg:h-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%] z-0">
           <Image
             src={imageSrc}
             alt={imageAlt}

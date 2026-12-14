@@ -198,17 +198,17 @@ export function Navbar() {
               className="flex items-center gap-3 shrink-0 group"
               title="Accueil Aurelex Notaires"
             >
-              <span className="relative w-9 h-9 rounded-lg overflow-hidden shrink-0">
+              <span className="relative w-12 h-12 sm:w-14 sm:h-12 rounded-lg overflow-hidden bg-ink shrink-0">
                 <Image
-                  src="/images/favicon.png"
-                  alt="Aurelex Notaires"
+                  src="/images/logo-blanc-notaires-de-france.png"
+                  alt="Notaires de France — Aurelex Notaires"
                   fill
-                  className="object-contain p-0.5"
+                  className="object-contain scale-[1.25]"
                   priority
                 />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-serif text-[20px] tracking-[0.005em] text-ink">
+                <span className="font-serif text-[22px] tracking-[0.005em] text-ink">
                   Aurelex
                 </span>
                 <span className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.28em] text-ink/60">
@@ -216,22 +216,6 @@ export function Navbar() {
                 </span>
               </span>
             </a>
-
-            <span className="hidden sm:block h-6 w-px bg-ink/15" aria-hidden="true" />
-
-            <span
-              title="République Française — Officier public et ministériel"
-              className="hidden sm:inline-flex items-center justify-center h-8 w-[114px] rounded-md overflow-hidden border border-ink/10 shrink-0"
-            >
-              <Image
-                src="/images/drapeau-marianne.png"
-                alt="République Française — Marianne"
-                width={114}
-                height={32}
-                className="object-cover w-full h-full"
-                priority
-              />
-            </span>
           </div>
 
           {/* Navigation desktop */}

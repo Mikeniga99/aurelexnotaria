@@ -13,10 +13,6 @@ const HERO_SLIDES = [
     alt: 'Panonceau officiel de notaire — Paris',
   },
   {
-    src: '/images/accueil-hero-3.jpg',
-    alt: 'Place des Vosges — Paris',
-  },
-  {
     src: '/images/accueil-hero-4.jpg',
     alt: 'Sceau Notaires de France — Apostille et Légalisation',
   },
@@ -54,7 +50,9 @@ export function HeroBackgroundCarousel({ intervalMs = 5000 }: { intervalMs?: num
             alt={slide.alt}
             fill
             sizes="100vw"
-            className="object-cover object-center"
+            className={`object-cover object-center motion-safe:transition-transform motion-safe:duration-[6000ms] motion-safe:ease-out ${
+              idx === activeIndex ? 'motion-safe:scale-110' : 'motion-safe:scale-100'
+            }`}
             priority={idx === 0}
           />
         </div>
