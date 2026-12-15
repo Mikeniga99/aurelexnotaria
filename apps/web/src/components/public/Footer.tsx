@@ -88,11 +88,12 @@ export function Footer() {
                 />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-serif text-[22px] tracking-[0.005em] text-paper">
+                <span className="font-logo text-[21px] font-semibold tracking-[0.08em] text-paper">
                   Aurelex
                 </span>
-                <span className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.28em] text-paper/50">
-                  Notaires
+                <span className="mt-1.5 flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.34em] text-paper/60">
+                  <span className="w-3.5 h-[1px] bg-brass" aria-hidden="true" />
+                  <span>Notaires</span>
                 </span>
               </span>
             </a>

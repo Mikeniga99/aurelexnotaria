@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from 'react';
 
 interface TypingTitleProps {
-  text: string;
+  text?: string;
+  phrases?: string[];
   typeSpeedMs?: number;
   deleteSpeedMs?: number;
   pauseMs?: number;
@@ -11,45 +12,52 @@ interface TypingTitleProps {
 }
 
 export function TypingTitle({
-  text,
-  typeSpeedMs = 75,
-  deleteSpeedMs = 45,
+  text = '',
+  phrases,
+  typeSpeedMs = 65,
+  deleteSpeedMs = 35,
   pauseMs = 2000,
   className = '',
 }: TypingTitleProps) {
-  const [displayed, setDisplayed] = useState(text);
+  const list = phrases && phrases.length > 0 ? phrases : [text];
+  const serializedList = list.join('||');
+  const [displayed, setDisplayed] = useState(list[0] ?? '');
 
   useEffect(() => {
+    const items = serializedList.split('||');
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
-      setDisplayed(text);
+      setDisplayed(items[0] ?? '');
       return;
     }
 
     let timeoutId: number;
-    let index = 0;
+    let phraseIdx = 0;
+    let charIdx = 0;
     let deleting = false;
 
     setDisplayed('');
 
     const tick = () => {
+      const current = items[phraseIdx] ?? '';
       if (!deleting) {
-        index += 1;
-        setDisplayed(text.slice(0, index));
-        if (index >= text.length) {
+        charIdx += 1;
+        setDisplayed(current.slice(0, charIdx));
+        if (charIdx >= current.length) {
           deleting = true;
           timeoutId = window.setTimeout(tick, pauseMs);
         } else {
           timeoutId = window.setTimeout(tick, typeSpeedMs);
         }
       } else {
-        index -= 1;
-        setDisplayed(text.slice(0, index));
-        if (index <= 0) {
+        charIdx -= 1;
+        setDisplayed(current.slice(0, charIdx));
+        if (charIdx <= 0) {
           deleting = false;
+          phraseIdx = (phraseIdx + 1) % items.length;
           timeoutId = window.setTimeout(tick, 300);
         } else {
           timeoutId = window.setTimeout(tick, deleteSpeedMs);
@@ -60,10 +68,10 @@ export function TypingTitle({
     timeoutId = window.setTimeout(tick, typeSpeedMs);
 
     return () => window.clearTimeout(timeoutId);
-  }, [text, typeSpeedMs, deleteSpeedMs, pauseMs]);
+  }, [serializedList, typeSpeedMs, deleteSpeedMs, pauseMs]);
 
   return (
-    <h1 className={className} aria-label={text}>
+    <h1 className={className} aria-label={list[0] ?? ''}>
       <span>{displayed}</span>
       <span
         aria-hidden="true"

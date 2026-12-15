@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { FullWidthHero } from '@/components/public/FullWidthHero';
+import { CurvedSplitHero } from '@/components/public/CurvedSplitHero';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 import { NOTAIRES_FRANCE_NEWS } from '@/data/actualites';
 
@@ -33,7 +33,7 @@ export default async function NewsPage({
 
   return (
     <div className="bg-paper text-ink min-h-screen">
-      <FullWidthHero
+      <CurvedSplitHero
         title={isEn ? 'Insights & Notarial Guides' : 'Actualités & Guides Notariaux'}
         subtitle={
           isEn

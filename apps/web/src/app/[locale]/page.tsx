@@ -12,7 +12,9 @@ import {
   Building2,
   HeartHandshake,
   Scale,
+  ExternalLink,
 } from 'lucide-react';
+import { OFFICIAL_LINKS } from '@/data/outils';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
 import { TypingTitle } from '@/components/public/TypingTitle';
 import { HeroBackgroundCarousel } from '@/components/public/HeroBackgroundCarousel';
@@ -195,8 +197,20 @@ export default async function HomePage({
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
           <TypingTitle
-            text="Aurelex Notaires"
-            className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight [word-spacing:0.25em] text-white leading-[1.08] min-h-[1.08em] text-center w-full mb-12 sm:mb-14 lg:mb-16"
+            phrases={
+              isEn
+                ? [
+                    'Listen, advise, secure',
+                    'Protect today, pass on tomorrow',
+                    'A notary close to you, deeds that endure',
+                  ]
+                : [
+                    'Écouter, conseiller, sécuriser',
+                    'Protéger aujourd’hui, transmettre demain',
+                    'Un notaire proche de vous, des actes qui durent',
+                  ]
+            }
+            className="font-serif text-[2.45rem] sm:text-[3.9rem] lg:text-[4.875rem] font-bold tracking-tight text-white leading-[1.15] min-h-[2.3em] text-center max-w-6xl mx-auto mb-10 sm:mb-12 lg:mb-14"
           />
 
           <div className="max-w-2xl space-y-7 sm:space-y-8">
@@ -429,6 +443,70 @@ export default async function HomePage({
               className="inline-flex items-center gap-2.5 bg-ink hover:bg-info text-white px-7 py-3.5 rounded-lg text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
             >
               <span>{isEn ? 'View more listings' : "Voir plus d'articles"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── LES LIENS UTILES ── */}
+      <section className="py-20 lg:py-24 bg-white border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b border-line">
+            <div className="lg:col-span-6 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+                {isEn ? 'Official Resources' : 'Ressources Officielles'}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink tracking-tight">
+                {isEn ? 'Useful Links' : 'Les liens utiles'}
+              </h2>
+            </div>
+
+            <div className="lg:col-span-6">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl lg:ml-auto">
+                {isEn
+                  ? 'Direct links to French public services, official registries, property databases, and notarial media.'
+                  : 'Accès direct aux services publics français, registres officiels, bases foncières et médias notariaux.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 border-t border-line">
+            {OFFICIAL_LINKS.map((link, idx) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group py-6 border-b border-line hover:border-ink/40 transition-colors flex items-start justify-between gap-6"
+              >
+                <div className="space-y-2">
+                  <div className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-accent">
+                    <span>{link.category}</span>
+                  </div>
+
+                  <h3 className="font-serif text-xl sm:text-[22px] font-semibold text-ink leading-snug group-hover:text-accent transition-colors">
+                    {isEn ? link.labelEn : link.labelFr}
+                  </h3>
+
+                  <p className="text-[13.5px] text-ink-muted leading-relaxed max-w-lg">
+                    {isEn ? link.descEn : link.descFr}
+                  </p>
+                </div>
+
+                <span className="mt-1 p-2 rounded-full border border-line text-ink-muted group-hover:border-accent group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0">
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <div className="pt-2 text-center">
+            <Link
+              href="/outils"
+              className="inline-flex items-center gap-2.5 bg-ink hover:bg-info text-white px-7 py-3.5 rounded-lg text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+            >
+              <span>{isEn ? 'View all tools & links' : 'Découvrir tous les outils et liens'}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

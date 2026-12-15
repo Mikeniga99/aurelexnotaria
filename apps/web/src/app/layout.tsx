@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { EB_Garamond, Source_Sans_3 } from 'next/font/google';
+import { Playfair_Display, DM_Sans, Cinzel } from 'next/font/google';
 import './globals.css';
 
-const ebGaramond = EB_Garamond({
+const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
@@ -11,9 +11,17 @@ const ebGaramond = EB_Garamond({
   display: 'swap',
 });
 
-const sourceSans3 = Source_Sans_3({
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-logo',
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -65,7 +73,7 @@ export default async function RootLayout({
   const lang = localeHeader === 'en' ? 'en' : 'fr';
 
   return (
-    <html lang={lang} className={`scroll-smooth ${ebGaramond.variable} ${sourceSans3.variable}`}>
+    <html lang={lang} className={`scroll-smooth ${playfairDisplay.variable} ${dmSans.variable} ${cinzel.variable}`}>
       <body className="min-h-screen bg-paper text-ink antialiased flex flex-col font-sans">
         {children}
       </body>

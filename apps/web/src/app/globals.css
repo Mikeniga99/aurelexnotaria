@@ -59,7 +59,7 @@ html {
 body {
   color: var(--ink);
   background-color: var(--paper);
-  font-family: var(--font-sans), 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans), 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -94,12 +94,17 @@ h3 {
    ═══════════════════════════════════════ */
 
 .font-serif {
-  font-family: var(--font-serif), 'EB Garamond', Georgia, serif;
+  font-family: var(--font-serif), 'Playfair Display', Georgia, serif;
   font-feature-settings: 'liga' 1, 'kern' 1;
 }
 
 .font-sans {
-  font-family: var(--font-sans), 'Source Sans 3', system-ui, sans-serif;
+  font-family: var(--font-sans), 'DM Sans', system-ui, sans-serif;
+}
+
+.font-logo {
+  font-family: var(--font-logo), 'Cinzel', Georgia, serif;
+  font-feature-settings: 'liga' 1, 'kern' 1;
 }
 
 /* ═══════════════════════════════════════

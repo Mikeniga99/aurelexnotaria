@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { AppointmentForm } from '@/components/public/AppointmentForm';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
-import { FullWidthHero } from '@/components/public/FullWidthHero';
+import { CurvedSplitHero } from '@/components/public/CurvedSplitHero';
 
 export async function generateMetadata({
   params,
@@ -43,7 +43,7 @@ function AppointmentContent({ locale, isEn }: { locale: string; isEn: boolean })
     <div className="bg-[#F8FAFC] text-slate-900 min-h-screen">
 
       {/* ── HERO COURBÉ AVEC IMAGE ── */}
-      <FullWidthHero
+      <CurvedSplitHero
         title={t('title')}
         subtitle={t('subtitle')}
         imageSrc="/images/rdv.webp"

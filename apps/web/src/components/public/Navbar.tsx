@@ -179,7 +179,7 @@ export function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 text-ink">
       <div
-        className={`bg-white/[0.96] backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-200 border-b border-ink/10 ${
+        className={`bg-white/85 backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-200 border-b border-ink/10 ${
           scrolled
             ? 'shadow-[inset_0_1px_0_rgba(255,255,255,1),0_12px_32px_-8px_rgba(14,34,68,0.16)]'
             : 'shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_24px_-6px_rgba(14,34,68,0.10)]'
@@ -208,11 +208,12 @@ export function Navbar() {
                 />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-serif text-[22px] tracking-[0.005em] text-ink">
+                <span className="font-logo text-[22px] sm:text-[24px] font-semibold tracking-[0.08em] text-ink">
                   Aurelex
                 </span>
-                <span className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.28em] text-ink/60">
-                  Notaires
+                <span className="mt-1 flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.34em] text-ink/65">
+                  <span className="w-3.5 h-[1px] bg-brass" aria-hidden="true" />
+                  <span>Notaires</span>
                 </span>
               </span>
             </a>
@@ -220,15 +221,22 @@ export function Navbar() {
 
           {/* Navigation desktop */}
           <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 ml-4">
-            {navLinks.map((link) => {
-              const label = locale === 'fr' ? link.labelFr : link.labelEn;
-              const hasDropdown = Boolean(link.dropdownItems && link.dropdownItems.length > 0);
-              const isOpen = openDropdown === link.key;
-              const isActive =
-                link.key !== 'home' &&
-                (link.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(link.href) && !link.href.includes('#'));
+            {(() => {
+              const activeHref = navLinks
+                .filter(
+                  (l) =>
+                    l.key !== 'home' &&
+                    l.href !== '/' &&
+                    !l.href.includes('#') &&
+                    (pathname === l.href || pathname.startsWith(`${l.href}/`))
+                )
+                .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+
+              return navLinks.map((link) => {
+                const label = locale === 'fr' ? link.labelFr : link.labelEn;
+                const hasDropdown = Boolean(link.dropdownItems && link.dropdownItems.length > 0);
+                const isOpen = openDropdown === link.key;
+                const isActive = link.key !== 'home' && link.href === activeHref;
 
               if (hasDropdown) {
                 return (
@@ -303,7 +311,8 @@ export function Navbar() {
                   {label.toUpperCase()}
                 </a>
               );
-            })}
+            });
+            })()}
           </nav>
 
           {/* Actions desktop */}
