@@ -5,7 +5,6 @@ import './globals.css';
 
 const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
@@ -13,14 +12,12 @@ const playfairDisplay = Playfair_Display({
 
 const cinzel = Cinzel({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
   variable: '--font-logo',
   display: 'swap',
 });
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-sans',
   display: 'swap',
