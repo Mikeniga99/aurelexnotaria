@@ -94,8 +94,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-serif)', '"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', '"DM Sans"', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', '"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', '"Manrope"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'liquid-blue': '0 8px 32px 0 rgba(37, 99, 235, 0.25)',

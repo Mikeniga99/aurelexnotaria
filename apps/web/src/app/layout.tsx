@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { Playfair_Display, DM_Sans, Cinzel } from 'next/font/google';
+import { Instrument_Serif, Manrope, Cinzel } from 'next/font/google';
 import './globals.css';
 
-const playfairDisplay = Playfair_Display({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
+  weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
@@ -16,9 +17,8 @@ const cinzel = Cinzel({
   display: 'swap',
 });
 
-const dmSans = DM_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -70,7 +70,7 @@ export default async function RootLayout({
   const lang = localeHeader === 'en' ? 'en' : 'fr';
 
   return (
-    <html lang={lang} className={`scroll-smooth ${playfairDisplay.variable} ${dmSans.variable} ${cinzel.variable}`}>
+    <html lang={lang} className={`scroll-smooth ${instrumentSerif.variable} ${manrope.variable} ${cinzel.variable}`}>
       <body className="min-h-screen bg-paper text-ink antialiased flex flex-col font-sans">
         {children}
       </body>
