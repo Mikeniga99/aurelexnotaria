@@ -2,333 +2,276 @@
 
 import React, { useMemo, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { ArrowRight } from 'lucide-react';
-import { Link } from '@/i18n/routing';
 
-function computeDirectLineTax(taxable: number): number {
-  if (taxable <= 0) return 0;
-  const brackets = [
-    { limit: 8072, rate: 0.05 },
-    { limit: 12109, rate: 0.1 },
-    { limit: 15932, rate: 0.15 },
-    { limit: 552324, rate: 0.2 },
-    { limit: 902838, rate: 0.3 },
-    { limit: 1805677, rate: 0.4 },
-    { limit: Infinity, rate: 0.45 },
-  ];
-  let tax = 0;
-  let prev = 0;
-  for (const b of brackets) {
-    if (taxable <= prev) break;
-    const slice = Math.min(taxable, b.limit) - prev;
-    tax += slice * b.rate;
-    prev = b.limit;
-  }
-  return Math.round(tax);
+interface Bracket {
+  min: number;
+  max: number;
+  rate: number;
+  deduction: number;
+  labelFr: string;
+  labelEn: string;
 }
+
+const LPP_BRACKETS: Bracket[] = [
+  { min: 0, max: 106346, rate: 0, deduction: 0, labelFr: 'jusqu’à 106 346,00 €', labelEn: 'up to €106,346.00' },
+  { min: 106346.01, max: 145470, rate: 0.02, deduction: 2126.92, labelFr: 'de 106 346,01 à 145 470,00 €', labelEn: 'from €106,346.01 to €145,470.00' },
+  { min: 145470.01, max: 198347, rate: 0.05, deduction: 6491.02, labelFr: 'de 145 470,01 à 198 347,00 €', labelEn: 'from €145,470.01 to €198,347.00' },
+  { min: 198347.01, max: 330539, rate: 0.07, deduction: 10457.96, labelFr: 'de 198 347,01 à 330 539,00 €', labelEn: 'from €198,347.01 to €330,539.00' },
+  { min: 330539.01, max: 660982, rate: 0.08, deduction: 13763.35, labelFr: 'de 330 539,01 à 660 982,00 €', labelEn: 'from €330,539.01 to €660,982.00' },
+  { min: 660982.01, max: 1150853, rate: 0.06, deduction: 0, labelFr: 'de 660 982,01 à 1 150 853,00 €', labelEn: 'from €660,982.01 to €1,150,853.00' },
+  { min: 1150853.01, max: Infinity, rate: 0.075, deduction: 0, labelFr: 'plus de 1 150 853,01 €', labelEn: 'more than €1,150,853.01' },
+];
 
 export function NotaryFeeSimulator() {
   const locale = useLocale();
   const isEn = locale === 'en';
-  const [activeTab, setActiveTab] = useState<'acquisition' | 'succession'>('acquisition');
 
-  const [propertyPrice, setPropertyPrice] = useState<number>(450000);
-  const [propertyType, setPropertyType] = useState<'ancien' | 'neuf'>('ancien');
+  const [location, setLocation] = useState<'continental' | 'autonomes'>('continental');
+  const [objective, setObjective] = useState<'lpp' | 'secondaire' | 'terrain'>('lpp');
+  const [propertyPrice, setPropertyPrice] = useState<number>(0);
+  const [buyerAge, setBuyerAge] = useState<'>35' | '<35'>('>35');
+  const [imtJovem, setImtJovem] = useState<'non' | 'oui'>('non');
 
-  const [assetValue, setAssetValue] = useState<number>(300000);
-  const [relation, setRelation] = useState<'enfant' | 'conjoint' | 'frere'>('enfant');
-
-  const acquisitionCalc = useMemo(() => {
+  const calculation = useMemo(() => {
     const price = Math.max(0, propertyPrice);
-    const taxesRate = propertyType === 'ancien' ? 0.058 : 0.00715;
-    const taxes = Math.round(price * taxesRate);
+    let imt = 0;
 
-    let emolumentsHT = 0;
-    if (price > 0) {
-      const t1 = Math.min(price, 6500) * 0.0387;
-      const t2 = Math.max(0, Math.min(price, 17000) - 6500) * 0.01596;
-      const t3 = Math.max(0, Math.min(price, 60000) - 17000) * 0.01064;
-      const t4 = Math.max(0, price - 60000) * 0.00799;
-      emolumentsHT = t1 + t2 + t3 + t4;
+    if (buyerAge === '<35' && imtJovem === 'oui' && objective === 'lpp') {
+      if (price <= 316772) {
+        imt = 0;
+      } else if (price <= 633453) {
+        const taxableSlice = price - 316772;
+        imt = Math.max(0, taxableSlice * 0.05);
+      } else {
+        imt = price * 0.075;
+      }
+    } else {
+      if (price <= 106346) {
+        imt = 0;
+      } else if (price <= 145470) {
+        imt = price * 0.02 - 2126.92;
+      } else if (price <= 198347) {
+        imt = price * 0.05 - 6491.02;
+      } else if (price <= 330539) {
+        imt = price * 0.07 - 10457.96;
+      } else if (price <= 660982) {
+        imt = price * 0.08 - 13763.35;
+      } else if (price <= 1150853) {
+        imt = price * 0.06;
+      } else {
+        imt = price * 0.075;
+      }
     }
-    const emolumentsTTC = Math.round(emolumentsHT * 1.2);
-    const debours = price > 0 ? (propertyType === 'ancien' ? 1200 : 900) : 0;
-    const csi = price > 0 ? Math.max(15, Math.round(price * 0.001)) : 0;
-    const total = taxes + emolumentsTTC + debours + csi;
-    const percentage = price > 0 ? ((total / price) * 100).toFixed(1) : '0.0';
 
-    return { taxes, emolumentsTTC, debours, csi, total, percentage };
-  }, [propertyPrice, propertyType]);
+    imt = Math.max(0, Math.round(imt));
+    const stampDuty = Math.round(price * 0.008);
+    const total = imt + stampDuty;
 
-  const successionCalc = useMemo(() => {
-    const val = Math.max(0, assetValue);
-    if (relation === 'conjoint') {
-      return { allowance: val, taxable: 0, tax: 0, net: val };
-    }
-    if (relation === 'enfant') {
-      const allowance = 100000;
-      const taxable = Math.max(0, val - allowance);
-      const tax = computeDirectLineTax(taxable);
-      return { allowance, taxable, tax, net: Math.max(0, val - tax) };
-    }
-    const allowance = 15932;
-    const taxable = Math.max(0, val - allowance);
-    const tax = Math.round(
-      taxable <= 24430 ? taxable * 0.35 : 24430 * 0.35 + (taxable - 24430) * 0.45
-    );
-    return { allowance, taxable, tax, net: Math.max(0, val - tax) };
-  }, [assetValue, relation]);
+    return { imt, stampDuty, total };
+  }, [propertyPrice, buyerAge, imtJovem, objective]);
 
-  const currentAmount = activeTab === 'acquisition' ? propertyPrice : assetValue;
-  const setCurrentAmount = activeTab === 'acquisition' ? setPropertyPrice : setAssetValue;
+  const formatCurrency = (val: number) => {
+    return val.toLocaleString(isEn ? 'en-US' : 'fr-FR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }) + ' €';
+  };
+
+  const objectiveLabel =
+    objective === 'lpp'
+      ? isEn ? 'Primary and permanent residence' : 'Logement propre et permanent'
+      : objective === 'secondaire'
+      ? isEn ? 'Secondary residence' : 'Résidence secondaire'
+      : isEn ? 'Building land' : 'Terrain à bâtir';
 
   return (
-    <div className="max-w-4xl mx-auto">
-      {/* Onglets simples */}
-      <div className="flex items-center gap-8 border-b border-line">
-        <button
-          type="button"
-          onClick={() => setActiveTab('acquisition')}
-          className={`pb-3.5 text-xs font-semibold uppercase tracking-[0.16em] border-b-2 transition-colors ${
-            activeTab === 'acquisition'
-              ? 'border-ink text-ink'
-              : 'border-transparent text-ink-muted hover:text-ink'
-          }`}
-        >
-          Acquisition
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('succession')}
-          className={`pb-3.5 text-xs font-semibold uppercase tracking-[0.16em] border-b-2 transition-colors ${
-            activeTab === 'succession'
-              ? 'border-ink text-ink'
-              : 'border-transparent text-ink-muted hover:text-ink'
-          }`}
-        >
-          {isEn ? 'Inheritance' : 'Succession'}
-        </button>
+    <div className="space-y-12">
+      <div className="space-y-2">
+        <p className="font-serif text-xl sm:text-2xl font-semibold text-ink">
+          {isEn ? 'Dear citizen,' : 'Cher citoyen,'}
+        </p>
+        <p className="text-sm sm:text-base text-ink-muted">
+          {isEn
+            ? 'Find out how much tax you will have to pay when acquiring your property'
+            : 'Découvrez combien d’impôt vous devrez payer lors de l’acquisition de votre bien'}
+        </p>
       </div>
 
-      <div className="pt-8 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
-        {/* Saisie libre sans cadres */}
-        <div className="md:col-span-7 space-y-8">
-          <div className="space-y-3">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-              {activeTab === 'acquisition'
-                ? isEn
-                  ? 'Property type'
-                  : 'Type de bien'
-                : isEn
-                  ? 'Relationship to deceased'
-                  : 'Lien de parenté'}
-            </span>
-
-            {activeTab === 'acquisition' ? (
-              <div className="inline-flex rounded-lg bg-paper-surface p-1 gap-1">
-                {[
-                  { id: 'ancien' as const, label: isEn ? 'Existing property' : 'Bien ancien' },
-                  { id: 'neuf' as const, label: isEn ? 'New build (VEFA)' : 'Bien neuf (VEFA)' },
-                ].map((type) => (
-                  <button
-                    key={type.id}
-                    type="button"
-                    onClick={() => setPropertyType(type.id)}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                      propertyType === type.id
-                        ? 'bg-ink text-white'
-                        : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {type.label}
-                  </button>
-                ))}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Formulaire avec cadre arrondi */}
+        <div className="lg:col-span-6 bg-white border border-slate-300 rounded-xl p-6 sm:p-8 space-y-6 shadow-xs">
+          <div className="space-y-2">
+            <label className="block text-xs font-semibold text-ink">
+              {isEn ? 'Location of the property' : 'Emplacement de la propriété'}
+            </label>
+            <div className="relative">
+              <select
+                value={location}
+                onChange={(e) => setLocation(e.target.value as any)}
+                className="w-full bg-paper border border-line rounded-lg px-4 py-3.5 text-sm text-ink font-normal appearance-none focus:outline-none focus:border-ink transition-colors pr-10"
+              >
+                <option value="continental">{isEn ? 'Continental Portugal' : 'Portugal continental'}</option>
+                <option value="autonomes">{isEn ? 'Autonomous Regions' : 'Régions Autonomes'}</option>
+              </select>
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-ink-muted">
+                ▼
               </div>
-            ) : (
-              <div className="inline-flex flex-wrap rounded-lg bg-paper-surface p-1 gap-1">
-                {[
-                  { id: 'enfant' as const, label: isEn ? 'Child' : 'Enfant' },
-                  { id: 'conjoint' as const, label: isEn ? 'Spouse / Partner' : 'Conjoint / Pacsé' },
-                  { id: 'frere' as const, label: isEn ? 'Sibling' : 'Frère / Sœur' },
-                ].map((rel) => (
-                  <button
-                    key={rel.id}
-                    type="button"
-                    onClick={() => setRelation(rel.id)}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                      relation === rel.id
-                        ? 'bg-ink text-white'
-                        : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {rel.label}
-                  </button>
-                ))}
-              </div>
-            )}
+            </div>
           </div>
 
-          <div className="space-y-4">
-            <label
-              htmlFor="sim-amount"
-              className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted"
-            >
-              {activeTab === 'acquisition'
-                ? isEn
-                  ? 'Property price'
-                  : 'Prix du bien'
-                : isEn
-                  ? 'Estate value'
-                  : 'Montant transmis'}
+          <div className="space-y-2">
+            <label className="block text-xs font-semibold text-ink">
+              {isEn ? 'Property objective' : 'Objectif de la propriété'}
             </label>
+            <div className="relative">
+              <select
+                value={objective}
+                onChange={(e) => setObjective(e.target.value as any)}
+                className="w-full bg-paper border border-line rounded-lg px-4 py-3.5 text-sm text-ink font-normal appearance-none focus:outline-none focus:border-ink transition-colors pr-10"
+              >
+                <option value="lpp">{isEn ? 'Primary and permanent residence' : 'Logement propre et permanent'}</option>
+                <option value="secondaire">{isEn ? 'Secondary residence' : 'Résidence secondaire'}</option>
+                <option value="terrain">{isEn ? 'Building land' : 'Terrain à bâtir'}</option>
+              </select>
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-ink-muted">
+                ▼
+              </div>
+            </div>
+          </div>
 
-            <div className="flex items-baseline gap-2 border-b-2 border-ink pb-2">
+          <div className="space-y-2">
+            <label htmlFor="price-property-input" className="block text-xs font-semibold text-ink">
+              {isEn ? 'Property price' : 'Prix de la propriété'}
+            </label>
+            <div className="relative">
               <input
-                id="sim-amount"
+                id="price-property-input"
                 type="number"
                 min={0}
-                max={10000000}
-                step={5000}
-                value={currentAmount}
-                onChange={(e) => {
-                  const val = Number(e.target.value);
-                  setCurrentAmount(Number.isFinite(val) && val >= 0 ? val : 0);
-                }}
-                className="w-full bg-transparent font-serif text-3xl sm:text-4xl font-semibold text-ink tabular-nums focus:outline-none"
+                step={1000}
+                placeholder=""
+                value={propertyPrice || ''}
+                onChange={(e) => setPropertyPrice(Math.max(0, Number(e.target.value)))}
+                className="w-full bg-paper border border-line rounded-lg px-4 py-3.5 text-sm text-ink font-normal focus:outline-none focus:border-ink transition-colors pr-10 tabular-nums"
               />
-              <span className="font-serif text-2xl text-ink-muted shrink-0">€</span>
-            </div>
-
-            <input
-              type="range"
-              min={50000}
-              max={2000000}
-              step={10000}
-              value={Math.min(2000000, Math.max(50000, currentAmount))}
-              onChange={(e) => setCurrentAmount(Number(e.target.value))}
-              aria-label={
-                activeTab === 'acquisition'
-                  ? isEn
-                    ? 'Property price'
-                    : 'Prix du bien'
-                  : isEn
-                    ? 'Estate value'
-                    : 'Montant transmis'
-              }
-              className="w-full h-1.5 bg-line rounded-lg appearance-none cursor-pointer accent-ink"
-            />
-
-            <div className="flex justify-between text-[11px] text-ink-muted tabular-nums">
-              <span>50 000 €</span>
-              <span>1 000 000 €</span>
-              <span>2 000 000 €</span>
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-muted font-serif">€</span>
             </div>
           </div>
 
-          <p className="text-xs text-ink-muted leading-relaxed">
-            {isEn
-              ? 'Indicative estimate based on the current French statutory scale.'
-              : 'Estimation indicative selon le barème national en vigueur.'}
-          </p>
+          <div className="space-y-2">
+            <label className="block text-xs font-semibold text-ink">
+              {isEn ? 'What is the buyer’s age?' : 'Quel est l’âge de l’acheteur ?'}
+            </label>
+            <div className="relative">
+              <select
+                value={buyerAge}
+                onChange={(e) => setBuyerAge(e.target.value as any)}
+                className="w-full bg-paper border border-line rounded-lg px-4 py-3.5 text-sm text-ink font-normal appearance-none focus:outline-none focus:border-ink transition-colors pr-10"
+              >
+                <option value=">35">{isEn ? 'Over 35 years old' : 'Plus de 35 ans'}</option>
+                <option value="<35">{isEn ? 'Under 35 years old' : 'Moins de 35 ans'}</option>
+              </select>
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-ink-muted">
+                ▼
+              </div>
+            </div>
+          </div>
+
+          {buyerAge === '<35' && objective === 'lpp' && (
+            <div className="space-y-2 pt-2">
+              <label className="block text-xs font-semibold text-ink">
+                {isEn ? 'Do you meet all other conditions to benefit from IMT Jovem?' : 'Remplissez-vous toutes les autres conditions pour bénéficier d’IMT Jovem ?'}
+              </label>
+              <div className="relative">
+                <select
+                  value={imtJovem}
+                  onChange={(e) => setImtJovem(e.target.value as any)}
+                  className="w-full bg-paper border border-line rounded-lg px-4 py-3.5 text-sm text-ink font-normal appearance-none focus:outline-none focus:border-ink transition-colors pr-10"
+                >
+                  <option value="non">{isEn ? 'No' : 'Non'}</option>
+                  <option value="oui">{isEn ? 'Yes' : 'Oui'}</option>
+                </select>
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-ink-muted">
+                  ▼
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Résultat épuré sans encadré */}
-        <div className="md:col-span-5 space-y-6">
-          <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-              {activeTab === 'acquisition'
-                ? isEn
-                  ? 'Estimated total fees'
-                  : 'Frais estimés'
-                : isEn
-                  ? 'Estimated inheritance tax'
-                  : 'Droits estimés'}
-            </div>
-            <div className="mt-1 font-serif text-4xl sm:text-5xl font-semibold text-ink tabular-nums whitespace-nowrap">
-              {(activeTab === 'acquisition'
-                ? acquisitionCalc.total
-                : successionCalc.tax
-              ).toLocaleString(isEn ? 'en-US' : 'fr-FR')}{' '}
-              €
-            </div>
-            {activeTab === 'acquisition' && (
-              <div className="mt-1 text-xs text-ink-muted tabular-nums">
-                {isEn
-                  ? `Approximately ${acquisitionCalc.percentage}% of purchase price`
-                  : `Soit environ ${acquisitionCalc.percentage} % du prix`}
-              </div>
-            )}
+        {/* Résultat de la simulation */}
+        <div className="lg:col-span-6 space-y-6">
+          <div className="space-y-1">
+            <h3 className="font-serif text-3xl font-normal text-ink">
+              {isEn ? 'Simulation result' : 'Résultat de la simulation'}
+            </h3>
+            <p className="text-sm text-ink">
+              {isEn ? 'Simplified table corresponding for IMT calculation for' : 'Tableau simplifié correspondant pour le calcul IMT pour'}
+            </p>
           </div>
 
-          <div className="divide-y divide-line border-t border-b border-line">
-            {activeTab === 'acquisition' ? (
-              <>
-                <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">
-                    {isEn ? 'State transfer taxes (DMTO)' : 'Taxes État (DMTO)'}
-                  </span>
-                  <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {acquisitionCalc.taxes.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
-                  </span>
-                </div>
-                <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">
-                    {isEn ? 'Notarial emoluments (incl. VAT)' : 'Émoluments (TTC)'}
-                  </span>
-                  <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {acquisitionCalc.emolumentsTTC.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
-                  </span>
-                </div>
-                <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">
-                    {isEn ? 'Disbursements & Land Registry' : 'Débours & CSI'}
-                  </span>
-                  <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {(acquisitionCalc.debours + acquisitionCalc.csi).toLocaleString(
-                      isEn ? 'en-US' : 'fr-FR'
-                    )}{' '}
-                    €
-                  </span>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">
-                    {isEn ? 'Statutory allowance' : 'Abattement légal'}
-                  </span>
-                  <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {successionCalc.allowance.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
-                  </span>
-                </div>
-                <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">
-                    {isEn ? 'Taxable share' : 'Part taxable'}
-                  </span>
-                  <span className="font-semibold text-ink tabular-nums whitespace-nowrap">
-                    {successionCalc.taxable.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
-                  </span>
-                </div>
-                <div className="py-3 flex justify-between gap-4 text-sm">
-                  <span className="text-ink-muted">
-                    {isEn ? 'Net transferred' : 'Net transmis'}
-                  </span>
-                  <span className="font-semibold text-success tabular-nums whitespace-nowrap">
-                    {successionCalc.net.toLocaleString(isEn ? 'en-US' : 'fr-FR')} €
-                  </span>
-                </div>
-              </>
-            )}
+          <div className="bg-[#F0F4F8] border border-line rounded-xl p-6 space-y-2 shadow-xs">
+            <span className="text-sm text-ink">
+              {isEn ? 'Total payable' : 'Au total, vous allez payer'}
+            </span>
+            <div className="font-sans text-4xl sm:text-5xl font-bold text-ink tabular-nums">
+              {formatCurrency(calculation.total)}
+            </div>
           </div>
 
-          <Link
-            href="/rendez-vous"
-            className="inline-flex items-center justify-center gap-2 w-full bg-ink hover:bg-info text-white py-3.5 px-5 rounded-lg text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
-          >
-            <span>{isEn ? 'Book an appointment' : 'Prendre rendez-vous'}</span>
-            <ArrowRight className="w-4 h-4 shrink-0" />
-          </Link>
+          <div className="space-y-2 text-sm text-ink pt-2 font-medium">
+            <div>
+              <span className="text-ink">Prix de l’immobilier :</span>{' '}
+              <span className="tabular-nums">{formatCurrency(propertyPrice)}</span>
+            </div>
+            <div>
+              <span className="text-ink">IMT :</span>{' '}
+              <span className="tabular-nums">{formatCurrency(calculation.imt)}</span>
+            </div>
+            <div>
+              <span className="text-ink">Droits de timbre :</span>{' '}
+              <span className="tabular-nums">{formatCurrency(calculation.stampDuty)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tableau simplifié correspondant pour le calcul IMT */}
+      <div className="bg-white border border-slate-300 rounded-xl p-6 sm:p-8 space-y-6 shadow-xs">
+        <div className="space-y-1">
+          <p className="text-sm text-ink">
+            {isEn ? 'Simplified table corresponding for IMT calculation for' : 'Tableau simplifié correspondant pour le calcul IMT pour'}
+          </p>
+          <h3 className="font-serif text-2xl font-normal text-info">
+            {objectiveLabel}
+          </h3>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b-2 border-ink text-xs font-semibold uppercase tracking-wider text-ink">
+                <th className="py-3 px-4">{isEn ? 'Property value' : 'Valeur du bien immobilier'}</th>
+                <th className="py-3 px-4">{isEn ? 'Rate' : 'Taux'}</th>
+                <th className="py-3 px-4 text-right">{isEn ? 'Deduction portion' : 'Portion à déduire'}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line text-sm">
+              {LPP_BRACKETS.map((b, idx) => {
+                const isExempt = b.rate === 0;
+                const isEven = idx % 2 === 0;
+                return (
+                  <tr key={idx} className={isEven ? 'bg-[#EDF3F8]/50' : 'bg-white'}>
+                    <td className="py-4 px-4 text-ink">{isEn ? b.labelEn : b.labelFr}</td>
+                    <td className="py-4 px-4 text-ink">{isExempt ? (isEn ? 'exempt' : 'exempté') : `${b.rate * 100}%`}</td>
+                    <td className="py-4 px-4 text-right text-ink tabular-nums">
+                      {b.deduction.toLocaleString(isEn ? 'en-US' : 'fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
