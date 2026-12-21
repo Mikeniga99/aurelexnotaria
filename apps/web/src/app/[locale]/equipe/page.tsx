@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { getTranslations } from 'next-intl/server';
 import { CurvedSplitHero } from '@/components/public/CurvedSplitHero';
@@ -33,6 +34,7 @@ interface TeamMemberView {
   email: string;
   phone: string;
   bio: string;
+  photoUrl: string | null;
 }
 
 const FALLBACK_MEMBERS = [
@@ -42,10 +44,11 @@ const FALLBACK_MEMBERS = [
     roleTitleEn: 'Founding Partner Notary',
     email: 'a.saint-germain@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 01',
+    photoUrl: '/images/team-alexandre.jpg',
     bioFr:
-      'Plus de vingt ans d’expérience auprès d’investisseurs privés, de familles et d’institutionnels. Spécialiste des VEFA et des opérations immobilières complexes.',
+      'Investisseurs privés, familles et institutionnels. Opérations immobilières complexes et VEFA.',
     bioEn:
-      'Over twenty years advising private investors, families, and institutions. Specialist in off-plan developments and complex real estate transactions.',
+      'Private investors, families, and institutions. Complex real estate and off-plan developments.',
   },
   {
     fullName: 'Me Éléonore Vaneau-Rocher',
@@ -53,10 +56,11 @@ const FALLBACK_MEMBERS = [
     roleTitleEn: 'Partner Notary',
     email: 'e.vaneau@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 02',
+    photoUrl: '/images/team-eleonore.jpg',
     bioFr:
-      'Dédiée au droit de la famille et à la transmission patrimoniale : donations-partages transgénérationnelles, contrats de mariage et règlements successoraux.',
+      'Droit de la famille, donations-partages transgénérationnelles et règlements successoraux.',
     bioEn:
-      'Focused on family law and estate planning: intergenerational gifts, marriage contracts, and cross-border estate settlements.',
+      'Family law, intergenerational gifts, and cross-border estate settlements.',
   },
   {
     fullName: 'Me Thibault Delacroix',
@@ -64,10 +68,11 @@ const FALLBACK_MEMBERS = [
     roleTitleEn: 'Associate Notary',
     email: 't.delacroix@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 03',
+    photoUrl: '/images/team-thibault.jpg',
     bioFr:
-      'Accompagnement des dirigeants de PME et ETI sur les pactes d’associés, cessions de fonds de commerce, opérations de haut de bilan et Pactes Dutreil.',
+      'Pactes d’associés, cessions de fonds de commerce et transmission d’entreprise Dutreil.',
     bioEn:
-      'Advises business owners and mid-cap executives on shareholder agreements, business transfers, corporate structuring, and Dutreil pacts.',
+      'Shareholder agreements, business transfers, and Dutreil corporate succession pacts.',
   },
   {
     fullName: 'Mme Sophie Marchand',
@@ -75,10 +80,11 @@ const FALLBACK_MEMBERS = [
     roleTitleEn: 'Senior Legal Clerk',
     email: 's.marchand@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 04',
+    photoUrl: '/images/team-sophie.jpg',
     bioFr:
-      'Instruction des dossiers de vente immobilière résidentielle, vérification des titres de propriété, suivi des délais légaux et coordination foncière.',
+      'Ventes immobilières résidentielles, vérification des titres et coordination foncière.',
     bioEn:
-      'Manages residential real estate transactions, title verification, statutory deadlines, and land registry coordination.',
+      'Residential real estate sales, title verification, and land registry coordination.',
   },
   {
     fullName: 'M. Bastien Lefèvre',
@@ -86,10 +92,11 @@ const FALLBACK_MEMBERS = [
     roleTitleEn: 'Wealth Planning Jurist',
     email: 'b.lefevre@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 05',
+    photoUrl: '/images/team-bastien.jpg',
     bioFr:
-      'Audits civils et fiscaux, démembrement de propriété, structuration de sociétés civiles immobilières et optimisation des clauses bénéficiaires d’assurance-vie.',
+      'Audits civils et fiscaux, démembrement de propriété et structuration de SCI.',
     bioEn:
-      'Civil and tax audits, split-interest property ownership, real estate holding structuring, and life insurance beneficiary optimization.',
+      'Civil and tax audits, split-interest ownership, and real estate holding structuring.',
   },
   {
     fullName: 'Mme Claire Beaumont',
@@ -97,10 +104,11 @@ const FALLBACK_MEMBERS = [
     roleTitleEn: 'Head of Formalities & Billing',
     email: 'c.beaumont@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 06',
+    photoUrl: '/images/team-claire.jpg',
     bioFr:
-      'Supervision des formalités préalables et postérieures à la signature, enregistrement fiscal, publication au SPF et établissement des décomptes définitifs.',
+      'Formalités préalables et postérieures, enregistrement fiscal et publication au SPF.',
     bioEn:
-      'Oversees pre- and post-signing formalities, tax registration, land registry filings, and final deed settlement statements.',
+      'Pre- and post-signing formalities, tax registration, and land registry filings.',
   },
 ];
 
@@ -128,6 +136,7 @@ export default async function TeamPage({
     email: m.email,
     phone: m.phone,
     bio: isEn ? m.bioEn : m.bioFr,
+    photoUrl: m.photoUrl,
   }));
 
   let members: TeamMemberView[] = localizedFallback;
@@ -151,6 +160,12 @@ export default async function TeamPage({
           email: m.email || 'contact@aurelex-notaires.fr',
           phone: m.phone || '+33 (0)1 42 68 50 00',
           bio: tr?.bio || '',
+          photoUrl:
+            m.photoUrl ||
+            localizedFallback.find(
+              (f) => f.email.toLowerCase() === (m.email || '').toLowerCase()
+            )?.photoUrl ||
+            null,
         };
       });
 
@@ -200,51 +215,72 @@ export default async function TeamPage({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-l border-t border-line">
-            {members.map((member, idx) => (
-              <article
-                key={member.email + idx}
-                className="border-r border-b border-line p-8 sm:p-9 flex flex-col justify-between gap-8 hover:bg-paper-surface/60 transition-colors"
-              >
-                <div className="space-y-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="w-12 h-12 rounded-[2px] bg-ink text-paper flex items-center justify-center shrink-0">
-                      <span className="font-serif text-lg tracking-wide">
-                        {getInitials(member.fullName)}
-                      </span>
-                    </div>
-                    <span className="font-serif text-lg text-ink/30 tabular-nums select-none">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
+          <div className="relative overflow-x-clip py-2">
+            {/* Ruban diagonal discret façon référence éditoriale */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none select-none absolute -top-12 -left-16 w-[520px] h-[520px] border-[14px] border-ink/[0.06] rotate-45"
+            />
+
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-10 gap-y-12 lg:gap-y-16">
+              {members.map((member, idx) => (
+                <article
+                  key={member.email + idx}
+                  className="flex flex-col"
+                >
+                  {/* Portrait vertical net 4:5 sans bordure ni arrondi */}
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-paper-surface">
+                    {member.photoUrl ? (
+                      <Image
+                        src={member.photoUrl}
+                        alt={member.fullName}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-top"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-paper-surface select-none">
+                        <span
+                          aria-hidden="true"
+                          className="font-serif text-[52px] font-normal tracking-[0.06em] text-ink/25 leading-none"
+                        >
+                          {getInitials(member.fullName)}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="space-y-2">
-                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-accent">
-                      {member.roleTitle}
-                    </p>
-                    <h3 className="font-serif text-[26px] font-normal text-ink leading-[1.18]">
+                  {/* Texte épuré aligné à gauche exactement sous la photo */}
+                  <div className="pt-4 flex flex-col items-start">
+                    <h3 className="font-sans text-[19px] font-bold text-ink leading-[1.3] tracking-[-0.01em]">
                       {member.fullName}
                     </h3>
-                  </div>
-
-                  {member.bio && (
-                    <p className="text-[14.5px] text-ink-muted leading-[1.75]">
-                      {member.bio}
+                    <p className="text-[15.5px] font-normal text-ink/85 leading-[1.4] mt-0.5">
+                      {member.roleTitle}
                     </p>
-                  )}
-                </div>
 
-                <div className="pt-5 border-t border-line/80 space-y-2 text-[13px]">
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="block text-ink hover:text-accent transition-colors truncate"
-                  >
-                    {member.email}
-                  </a>
-                  <p className="text-ink-muted tabular-nums">{member.phone}</p>
-                </div>
-              </article>
-            ))}
+                    {member.bio && (
+                      <p className="mt-5 text-[15px] text-ink/90 leading-[1.65]">
+                        {member.bio}
+                      </p>
+                    )}
+
+                    <a
+                      href={`mailto:${member.email}`}
+                      className="mt-1 inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-0.5 text-[15px] text-ink underline underline-offset-4 decoration-ink/70 hover:text-accent hover:decoration-accent transition-colors break-all"
+                    >
+                      {member.email}
+                    </a>
+                    <a
+                      href={`tel:${member.phone.replace(/[^+\d]/g, '')}`}
+                      className="inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-0.5 text-[13.5px] text-ink-muted hover:text-ink transition-colors tabular-nums"
+                    >
+                      {member.phone}
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -71,7 +71,7 @@ export default async function OutilDetailPage({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
           <Breadcrumbs
             items={[
-              { label: isEn ? 'Tools & Fees' : 'Outils et Tarifs', href: '/outils' },
+              { label: isEn ? 'Tools & Fees' : 'Outils et Tarifs' },
               { label: isEn ? page.shortTitleEn : page.shortTitleFr },
             ]}
           />

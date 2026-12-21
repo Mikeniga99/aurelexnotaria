@@ -57,6 +57,30 @@ export function Navbar() {
   const [sessionUser, setSessionUser] = useState<SessionUser | null>(null);
   const [sessionChecked, setSessionChecked] = useState(false);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    if (!openDropdown) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        const key = openDropdown;
+        setOpenDropdown(null);
+        triggerRefs.current[key]?.focus();
+      }
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [openDropdown]);
 
   const handleMouseEnter = (key: string) => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
@@ -247,7 +271,7 @@ export function Navbar() {
           </div>
 
           {/* Navigation desktop */}
-          <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 ml-4">
+          <nav ref={navRef} className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 ml-4">
             {(() => {
               const activeHref = navLinks
                 .filter(
@@ -266,6 +290,7 @@ export function Navbar() {
                 const isActive = link.key !== 'home' && link.href === activeHref;
 
               if (hasDropdown) {
+                const submenuId = `desktop-submenu-${link.key}`;
                 return (
                   <div
                     key={link.key}
@@ -273,12 +298,21 @@ export function Navbar() {
                     onMouseEnter={() => handleMouseEnter(link.key)}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <a
-                      href={`/${locale}${link.href}`}
-                      onClick={handleNavClick(link.href)}
-                      aria-current={isActive ? 'page' : undefined}
+                    <button
+                      ref={(el) => {
+                        triggerRefs.current[link.key] = el;
+                      }}
+                      type="button"
+                      onClick={(e) => {
+                        if (e.detail === 0) {
+                          setOpenDropdown(isOpen ? null : link.key);
+                        } else {
+                          setOpenDropdown(link.key);
+                        }
+                      }}
                       aria-expanded={isOpen}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-bold text-[12px] xl:text-[13px] tracking-wider uppercase transition-all duration-200 ${
+                      aria-controls={submenuId}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-bold text-[12px] xl:text-[13px] tracking-wider uppercase transition-all duration-200 cursor-pointer ${
                         isTransparent
                           ? isOpen || isActive
                             ? 'bg-white/15 text-white'
@@ -293,11 +327,13 @@ export function Navbar() {
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
                           isOpen ? 'rotate-180 text-white' : 'text-current'
                         }`}
+                        aria-hidden="true"
                       />
-                    </a>
+                    </button>
 
                     {/* Menu déroulant au hover */}
                     <div
+                      id={submenuId}
                       className={`absolute left-0 top-full pt-1.5 w-64 z-50 transition-all duration-200 origin-top-left ${
                         isOpen
                           ? 'opacity-100 scale-100 pointer-events-auto visible'
@@ -463,31 +499,29 @@ export function Navbar() {
               const isAccordionOpen = mobileAccordion === link.key;
 
               if (hasDropdown) {
+                const mobileSubmenuId = `mobile-submenu-${link.key}`;
                 return (
                   <div key={link.key} className="border-b border-ink/10">
-                    <div className="flex items-center justify-between py-3.5">
-                      <a
-                        href={`/${locale}${link.href}`}
-                        onClick={handleNavClick(link.href)}
-                        className="text-[15px] text-ink/85 font-semibold hover:text-ink transition-colors"
-                      >
-                        <span>{label}</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setMobileAccordion(isAccordionOpen ? null : link.key)}
-                        className="p-1.5 rounded-md text-ink/50 hover:text-ink hover:bg-slate-100 transition-colors"
-                        aria-label={`Afficher le sous-menu ${label}`}
-                      >
-                        <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-200 ${
-                            isAccordionOpen ? 'rotate-180 text-ink' : ''
-                          }`}
-                        />
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setMobileAccordion(isAccordionOpen ? null : link.key)}
+                      aria-expanded={isAccordionOpen}
+                      aria-controls={mobileSubmenuId}
+                      className="w-full flex items-center justify-between py-3.5 min-h-[44px] text-[15px] text-ink/85 font-semibold hover:text-ink transition-colors text-left cursor-pointer"
+                    >
+                      <span>{label}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                          isAccordionOpen ? 'rotate-180 text-ink' : 'text-ink/50'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
                     {isAccordionOpen && (
-                      <div className="pl-4 pb-3 space-y-1 border-t border-ink/5 pt-2 bg-slate-50/70 rounded-lg mb-2">
+                      <div
+                        id={mobileSubmenuId}
+                        className="pl-4 pb-3 space-y-1 border-t border-ink/5 pt-2 bg-slate-50/70 rounded-lg mb-2"
+                      >
                         {link.dropdownItems!.map((item) => (
                           <a
                             key={item.labelFr}

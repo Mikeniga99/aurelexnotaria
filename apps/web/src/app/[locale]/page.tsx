@@ -12,12 +12,11 @@ import {
   Building2,
   HeartHandshake,
   Scale,
-  ExternalLink,
 } from 'lucide-react';
-import { OFFICIAL_LINKS } from '@/data/outils';
 import { ScrollReveal } from '@/components/public/ScrollReveal';
 import { TypingTitle } from '@/components/public/TypingTitle';
 import { HeroBackgroundCarousel } from '@/components/public/HeroBackgroundCarousel';
+import { OfficeWelcomeSection } from '@/components/public/OfficeWelcomeSection';
 
 export async function generateMetadata({
   params,
@@ -244,60 +243,7 @@ export default async function HomePage({
       </section>
 
       {/* ── PRÉSENTATION DE L'ÉTUDE ── */}
-      <section className="py-20 lg:py-28 bg-paper border-t border-line">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-                {isEn ? '18, Place Vendôme · Paris Ier' : '18, Place Vendôme · Paris Ier'}
-              </p>
-
-              <h2 className="font-serif text-4xl sm:text-5xl font-medium text-ink leading-[1.12] tracking-tight">
-                {isEn ? 'Welcome to the Office' : 'Bienvenue à l’office'}
-              </h2>
-
-              <div className="space-y-4 text-[15px] sm:text-base text-ink-muted leading-[1.75]">
-                <p>
-                  {isEn
-                    ? 'Located at 18 Place Vendôme in Paris, Aurelex Notaires brings together Maître Alexandre de Saint-Germain, Maître Éléonore Vaneau-Rocher, and their legal clerks. We advise individuals, families, and business owners at every stage of their real estate, family, and wealth projects.'
-                    : 'Installée au 18, Place Vendôme à Paris, l’étude réunit Maître Alexandre de Saint-Germain, Maître Éléonore Vaneau-Rocher et leurs collaborateurs. Nous accompagnons particuliers, familles et dirigeants dans leurs projets immobiliers, familiaux et patrimoniaux.'}
-                </p>
-                <p>
-                  {isEn
-                    ? 'As public officers appointed by the Minister of Justice, we give your deeds a certain date, evidential weight, and enforceable authority. Before every signing, we take the time to listen and explain each commitment clearly.'
-                    : 'Officiers publics nommés par le garde des Sceaux, nos notaires donnent à vos actes date certaine, valeur probante et force exécutoire. Avant chaque signature, nous prenons le temps d’écouter votre situation et de vous expliquer clairement vos engagements.'}
-                </p>
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  href="/etude"
-                  className="inline-flex items-center gap-2.5 border border-ink text-ink hover:bg-ink hover:text-white px-6 py-3 rounded-[2px] text-[11.5px] font-semibold uppercase tracking-[0.16em] transition-colors"
-                >
-                  <span>{isEn ? 'Discover the office' : 'Découvrir l’office'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 space-y-2.5">
-              <div className="relative aspect-[5/4] overflow-hidden rounded-[2px] border border-line bg-paper-surface">
-                <Image
-                  src="/images/etudes-notariales.jpg"
-                  alt={isEn ? 'Notarial deed signing at Aurelex Notaires Paris' : 'Signature d’acte au sein de l’office Aurelex Notaires à Paris'}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
-              <p className="text-[11.5px] text-ink-muted flex justify-between">
-                <span>{isEn ? 'In-person or video consultations' : 'Accueil à l’étude ou en visioconférence'}</span>
-                <span>{isEn ? 'Mon – Fri · 9:00 AM – 7:00 PM' : 'Lun – Ven · 9h00 – 19h00'}</span>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <OfficeWelcomeSection isEn={isEn} />
 
       {/* ── NOTRE EXPERTISE ── */}
       <section className="py-20 lg:py-28 bg-white border-t border-line">
@@ -439,74 +385,10 @@ export default async function HomePage({
 
           <div className="pt-2 text-center">
             <Link
-              href="/expertises#immobilier"
+              href="/expertises/immobilier"
               className="inline-flex items-center gap-2.5 bg-ink hover:bg-info text-white px-7 py-3.5 rounded-lg text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
             >
               <span>{isEn ? 'View more listings' : "Voir plus d'articles"}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── LES LIENS UTILES ── */}
-      <section className="py-20 lg:py-24 bg-white border-t border-line">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b border-line">
-            <div className="lg:col-span-6 space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-                {isEn ? 'Official Resources' : 'Ressources Officielles'}
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink tracking-tight">
-                {isEn ? 'Useful Links' : 'Les liens utiles'}
-              </h2>
-            </div>
-
-            <div className="lg:col-span-6">
-              <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl lg:ml-auto">
-                {isEn
-                  ? 'Direct links to French public services, official registries, property databases, and notarial media.'
-                  : 'Accès direct aux services publics français, registres officiels, bases foncières et médias notariaux.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 border-t border-line">
-            {OFFICIAL_LINKS.map((link, idx) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group py-6 border-b border-line hover:border-ink/40 transition-colors flex items-start justify-between gap-6"
-              >
-                <div className="space-y-2">
-                  <div className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-accent">
-                    <span>{link.category}</span>
-                  </div>
-
-                  <h3 className="font-serif text-xl sm:text-[22px] font-semibold text-ink leading-snug group-hover:text-accent transition-colors">
-                    {isEn ? link.labelEn : link.labelFr}
-                  </h3>
-
-                  <p className="text-[13.5px] text-ink-muted leading-relaxed max-w-lg">
-                    {isEn ? link.descEn : link.descFr}
-                  </p>
-                </div>
-
-                <span className="mt-1 p-2 rounded-full border border-line text-ink-muted group-hover:border-accent group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0">
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <div className="pt-2 text-center">
-            <Link
-              href="/outils"
-              className="inline-flex items-center gap-2.5 bg-ink hover:bg-info text-white px-7 py-3.5 rounded-lg text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
-            >
-              <span>{isEn ? 'View all tools & links' : 'Découvrir tous les outils et liens'}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

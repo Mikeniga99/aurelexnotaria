@@ -261,7 +261,7 @@ export default function EspaceClientPage() {
           </Link>
 
           <Link
-            href="/fr/expertises"
+            href="/fr/outils/calculs"
             className="group bg-white rounded-2xl p-6 border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div className="space-y-3">

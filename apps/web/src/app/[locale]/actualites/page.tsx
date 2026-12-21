@@ -40,7 +40,7 @@ export default async function NewsPage({
             ? 'Official news, legislative updates, and real estate market reports from Notaires de France.'
             : 'Les actualités officielles, évolutions législatives et notes de conjoncture des Notaires de France.'
         }
-        imageSrc="/images/etude_paris_realiste.jpg"
+        imageSrc="/images/actualités.webp"
         imageAlt={isEn ? 'Insights & Notarial Guides — Paris' : 'Actualités juridiques Aurelex Notaires Paris'}
       />
 

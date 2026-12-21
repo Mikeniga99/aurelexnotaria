@@ -21,7 +21,7 @@ export function BottomNav() {
 
   const navItems = [
     { href: '/', label: 'Accueil', icon: Home },
-    { href: '/expertises', label: 'Domaines', icon: Briefcase },
+    { href: '/etude', label: 'Étude', icon: Briefcase },
     { href: '/rendez-vous', label: 'RDV', icon: Calendar, highlight: true },
     { href: '/equipe', label: 'Office', icon: Users },
     { href: '/contact', label: 'Contact', icon: Phone },

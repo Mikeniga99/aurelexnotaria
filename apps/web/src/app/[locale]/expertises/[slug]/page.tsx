@@ -69,7 +69,7 @@ export default async function ExpertiseDetailPage({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12 lg:space-y-16">
           <Breadcrumbs
             items={[
-              { label: isEn ? 'Expertise' : 'Expertises', href: '/expertises' },
+              { label: isEn ? 'Expertise' : 'Expertises' },
               { label: isEn ? branch.shortTitleEn : branch.shortTitleFr },
             ]}
           />

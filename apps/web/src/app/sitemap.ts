@@ -5,7 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/etude',
-    '/expertises',
     '/equipe',
     '/actualites',
     '/contact',
@@ -21,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${baseUrl}/${locale}${route}`,
         lastModified: new Date(),
         changeFrequency: route === '' || route === '/actualites' ? 'weekly' : 'monthly',
-        priority: route === '' ? 1.0 : route === '/expertises' || route === '/rendez-vous' ? 0.9 : 0.7,
+        priority: route === '' ? 1.0 : route === '/rendez-vous' ? 0.9 : 0.7,
       });
     }
   }
