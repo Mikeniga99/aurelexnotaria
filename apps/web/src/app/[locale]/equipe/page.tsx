@@ -1,10 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { getTranslations } from 'next-intl/server';
-import { Mail, Calendar, Phone } from 'lucide-react';
-import { ScrollReveal } from '@/components/public/ScrollReveal';
+import { CurvedSplitHero } from '@/components/public/CurvedSplitHero';
 import { Breadcrumbs } from '@/components/public/Breadcrumbs';
 import { prisma } from '@/lib/prisma';
 
@@ -20,44 +18,89 @@ export async function generateMetadata({
   return {
     title: isEn ? 'Our Team' : 'L’Équipe de l’Office',
     description: isEn
-      ? 'Meet the partner notaries, associate notaries, and legal clerks at Aurelex Notaires Paris.'
-      : 'Rencontrez les notaires associés, notaires salariés et clercs de l’office Aurelex Notaires à Paris Ier.',
-    alternates: { canonical: `/${locale}/equipe`, languages: { fr: '/fr/equipe', en: '/en/equipe' } },
+      ? 'Meet the partner notaries, associate notaries, legal clerks, and wealth planning specialists at Aurelex Notaires Paris.'
+      : 'Rencontrez les notaires associés, notaires salariés, clercs et juristes de l’office Aurelex Notaires à Paris Ier.',
+    alternates: {
+      canonical: `/${locale}/equipe`,
+      languages: { fr: '/fr/equipe', en: '/en/equipe' },
+    },
   };
+}
+
+interface TeamMemberView {
+  fullName: string;
+  roleTitle: string;
+  email: string;
+  phone: string;
+  bio: string;
 }
 
 const FALLBACK_MEMBERS = [
   {
     fullName: 'Me Alexandre de Saint-Germain',
-    roleTitle: 'Notaire Associé Fondateur',
+    roleTitleFr: 'Notaire associé fondateur',
+    roleTitleEn: 'Founding Partner Notary',
     email: 'a.saint-germain@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 01',
-    bio: "Plus de 20 ans d'expérience au service d'investisseurs privés, de familles et d'institutionnels. Spécialiste des VEFA et des opérations immobilières complexes.",
-    headerBg: 'bg-[#0B1938]',
+    bioFr:
+      'Plus de vingt ans d’expérience auprès d’investisseurs privés, de familles et d’institutionnels. Spécialiste des VEFA et des opérations immobilières complexes.',
+    bioEn:
+      'Over twenty years advising private investors, families, and institutions. Specialist in off-plan developments and complex real estate transactions.',
   },
   {
     fullName: 'Me Éléonore Vaneau-Rocher',
-    roleTitle: 'Notaire Associée',
+    roleTitleFr: 'Notaire associée',
+    roleTitleEn: 'Partner Notary',
     email: 'e.vaneau@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 02',
-    bio: "Dédiée au droit de la famille et à la transmission de patrimoine : donations-partages transgénérationnelles, contrats de mariage et règlements successoraux.",
-    headerBg: 'bg-[#1E3A8A]',
+    bioFr:
+      'Dédiée au droit de la famille et à la transmission patrimoniale : donations-partages transgénérationnelles, contrats de mariage et règlements successoraux.',
+    bioEn:
+      'Focused on family law and estate planning: intergenerational gifts, marriage contracts, and cross-border estate settlements.',
   },
   {
     fullName: 'Me Thibault Delacroix',
-    roleTitle: 'Notaire Salarié',
+    roleTitleFr: 'Notaire salarié',
+    roleTitleEn: 'Associate Notary',
     email: 't.delacroix@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 03',
-    bio: "Accompagnement des dirigeants de PME et ETI sur les pactes d'associés, cessions de fonds de commerce et Pactes Dutreil.",
-    headerBg: 'bg-[#102146]',
+    bioFr:
+      'Accompagnement des dirigeants de PME et ETI sur les pactes d’associés, cessions de fonds de commerce, opérations de haut de bilan et Pactes Dutreil.',
+    bioEn:
+      'Advises business owners and mid-cap executives on shareholder agreements, business transfers, corporate structuring, and Dutreil pacts.',
   },
   {
     fullName: 'Mme Sophie Marchand',
-    roleTitle: 'Premier Clerc de Notaire',
+    roleTitleFr: 'Premier clerc de notaire',
+    roleTitleEn: 'Senior Legal Clerk',
     email: 's.marchand@aurelex-notaires.fr',
     phone: '+33 (0)1 42 68 50 04',
-    bio: "Instruction des dossiers de vente immobilière résidentielle, suivi des délais légaux et liaison avec les services de publicité foncière.",
-    headerBg: 'bg-slate-800',
+    bioFr:
+      'Instruction des dossiers de vente immobilière résidentielle, vérification des titres de propriété, suivi des délais légaux et coordination foncière.',
+    bioEn:
+      'Manages residential real estate transactions, title verification, statutory deadlines, and land registry coordination.',
+  },
+  {
+    fullName: 'M. Bastien Lefèvre',
+    roleTitleFr: 'Juriste en ingénierie patrimoniale',
+    roleTitleEn: 'Wealth Planning Jurist',
+    email: 'b.lefevre@aurelex-notaires.fr',
+    phone: '+33 (0)1 42 68 50 05',
+    bioFr:
+      'Audits civils et fiscaux, démembrement de propriété, structuration de sociétés civiles immobilières et optimisation des clauses bénéficiaires d’assurance-vie.',
+    bioEn:
+      'Civil and tax audits, split-interest property ownership, real estate holding structuring, and life insurance beneficiary optimization.',
+  },
+  {
+    fullName: 'Mme Claire Beaumont',
+    roleTitleFr: 'Responsable des formalités et de la taxe',
+    roleTitleEn: 'Head of Formalities & Billing',
+    email: 'c.beaumont@aurelex-notaires.fr',
+    phone: '+33 (0)1 42 68 50 06',
+    bioFr:
+      'Supervision des formalités préalables et postérieures à la signature, enregistrement fiscal, publication au SPF et établissement des décomptes définitifs.',
+    bioEn:
+      'Oversees pre- and post-signing formalities, tax registration, land registry filings, and final deed settlement statements.',
   },
 ];
 
@@ -79,8 +122,15 @@ export default async function TeamPage({
   const isEn = locale === 'en';
   const t = await getTranslations('team');
 
-  const headerPalette = ['bg-[#0B1938]', 'bg-[#1E3A8A]', 'bg-[#102146]', 'bg-slate-800'];
-  let members = FALLBACK_MEMBERS;
+  const localizedFallback: TeamMemberView[] = FALLBACK_MEMBERS.map((m) => ({
+    fullName: m.fullName,
+    roleTitle: isEn ? m.roleTitleEn : m.roleTitleFr,
+    email: m.email,
+    phone: m.phone,
+    bio: isEn ? m.bioEn : m.bioFr,
+  }));
+
+  let members: TeamMemberView[] = localizedFallback;
 
   try {
     const dbMembers = await prisma.teamMember.findMany({
@@ -90,7 +140,7 @@ export default async function TeamPage({
     });
 
     if (dbMembers.length > 0) {
-      members = dbMembers.map((m, idx) => {
+      const fromDb: TeamMemberView[] = dbMembers.map((m) => {
         const tr =
           m.translations.find((x) => x.locale === locale) ||
           m.translations.find((x) => x.locale === 'fr') ||
@@ -101,104 +151,126 @@ export default async function TeamPage({
           email: m.email || 'contact@aurelex-notaires.fr',
           phone: m.phone || '+33 (0)1 42 68 50 00',
           bio: tr?.bio || '',
-          headerBg: headerPalette[idx % headerPalette.length],
         };
       });
+
+      if (fromDb.length < 6) {
+        const existingEmails = new Set(fromDb.map((m) => m.email.toLowerCase()));
+        const extras = localizedFallback.filter(
+          (m) => !existingEmails.has(m.email.toLowerCase())
+        );
+        members = [...fromDb, ...extras].slice(0, 6);
+      } else {
+        members = fromDb;
+      }
     }
   } catch {
-    // Fallback to static members if DB is temporarily unreachable
+    // Fallback statique si la base est temporairement indisponible
   }
 
   return (
-    <div className="bg-[#F8FAFC] text-slate-900">
-      <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden flex flex-col justify-center bg-[#060D1F]">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/domaine_international.jpg"
-            alt="L'Équipe Aurelex Notaires"
-            fill
-            className="object-cover object-center"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#060D1F]/90 via-[#060D1F]/80 to-[#060D1F]/65" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#060D1F] via-transparent to-black/40" />
-        </div>
+    <div className="bg-paper text-ink min-h-screen">
+      <CurvedSplitHero
+        title={t('title')}
+        subtitle={t('subtitle')}
+        imageSrc="/images/domaine_international.jpg"
+        imageAlt={isEn ? 'Aurelex Notaires Team' : 'L’Équipe Aurelex Notaires'}
+      />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-5">
-          <ScrollReveal variant="title" delay={60}>
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
-              {t('title')}
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal variant="focus" delay={120}>
-            <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed font-normal">
-              {t('subtitle')}
-            </p>
-          </ScrollReveal>
+      <section className="py-12 lg:py-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12 lg:space-y-16">
+          <Breadcrumbs
+            locale={locale}
+            items={[{ label: isEn ? 'Our Team' : 'L’Équipe' }]}
+          />
+
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-ink/15">
+            <div className="space-y-3 max-w-[54ch]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+                {isEn ? '18, Place Vendôme · Paris Ier' : '18, Place Vendôme · Paris Ier'}
+              </p>
+              <h2 className="font-serif text-[32px] sm:text-[40px] font-normal text-ink leading-[1.12]">
+                {isEn
+                  ? 'Six dedicated specialists at your service'
+                  : 'Six professionnels dédiés à vos actes'}
+              </h2>
+            </div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted tabular-nums">
+              {String(members.length).padStart(2, '0')} {isEn ? 'members' : 'collaborateurs'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-l border-t border-line">
+            {members.map((member, idx) => (
+              <article
+                key={member.email + idx}
+                className="border-r border-b border-line p-8 sm:p-9 flex flex-col justify-between gap-8 hover:bg-paper-surface/60 transition-colors"
+              >
+                <div className="space-y-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="w-12 h-12 rounded-[2px] bg-ink text-paper flex items-center justify-center shrink-0">
+                      <span className="font-serif text-lg tracking-wide">
+                        {getInitials(member.fullName)}
+                      </span>
+                    </div>
+                    <span className="font-serif text-lg text-ink/30 tabular-nums select-none">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-accent">
+                      {member.roleTitle}
+                    </p>
+                    <h3 className="font-serif text-[26px] font-normal text-ink leading-[1.18]">
+                      {member.fullName}
+                    </h3>
+                  </div>
+
+                  {member.bio && (
+                    <p className="text-[14.5px] text-ink-muted leading-[1.75]">
+                      {member.bio}
+                    </p>
+                  )}
+                </div>
+
+                <div className="pt-5 border-t border-line/80 space-y-2 text-[13px]">
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="block text-ink hover:text-accent transition-colors truncate"
+                  >
+                    {member.email}
+                  </a>
+                  <p className="text-ink-muted tabular-nums">{member.phone}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
-          <Breadcrumbs locale={locale} items={[{ label: isEn ? 'Our Team' : 'L’Équipe' }]} />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {members.map((member, idx) => (
-              <ScrollReveal key={idx} variant="card" delay={idx * 50} className="h-full">
-                <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col justify-between">
-                  <div className={`${member.headerBg} px-8 py-7 text-white relative`}>
-                    <div className="flex items-center gap-4">
-                      <div className="w-16 h-16 rounded-full border-2 border-[#D4B483] bg-white/10 flex items-center justify-center shrink-0">
-                        <span className="font-serif text-2xl font-extrabold text-white">
-                          {getInitials(member.fullName)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-xs uppercase tracking-wider text-[#D4B483] font-bold block">
-                          {member.roleTitle}
-                        </span>
-                        <h2 className="font-serif text-2xl font-bold text-white mt-0.5 leading-tight">
-                          {member.fullName}
-                        </h2>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-7 space-y-5 flex-1 flex flex-col justify-between">
-                    <div className="space-y-4">
-                      {member.bio && (
-                        <p className="text-sm text-slate-700 leading-relaxed font-normal">
-                          {member.bio}
-                        </p>
-                      )}
-                      {member.phone && (
-                        <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-                          <Phone className="w-3.5 h-3.5 text-[#B08D55]" />
-                          <span>{member.phone}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                      <a
-                        href={`mailto:${member.email}`}
-                        className="flex items-center gap-2 text-xs font-bold text-[#0B1938] hover:text-blue-700 transition-colors"
-                      >
-                        <Mail className="w-4 h-4 text-[#B08D55]" />
-                        <span>{member.email}</span>
-                      </a>
-                      <Link
-                        href="/rendez-vous"
-                        className="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#0B1938] transition-all active:scale-[0.96] bg-slate-100 hover:bg-[#F9F5EE] px-3.5 py-1.5 rounded-full"
-                      >
-                        <Calendar className="w-3.5 h-3.5 text-[#B08D55]" />
-                        <span>{isEn ? 'Appointment' : 'Rendez-vous'}</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
+      <section className="bg-ink text-paper py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="space-y-4 max-w-[54ch]">
+            <div className="w-10 h-[1px] bg-brass" aria-hidden="true" />
+            <h2 className="font-serif text-[30px] sm:text-[36px] font-normal text-paper leading-[1.15]">
+              {isEn
+                ? 'Speak directly with the right specialist'
+                : 'Échanger avec l’interlocuteur adapté à votre dossier'}
+            </h2>
+            <p className="text-[15px] text-paper/75 leading-[1.75] font-light">
+              {isEn
+                ? 'Each case is assigned to a dedicated partner notary and clerk from initial consultation through final signature.'
+                : 'Chaque dossier est suivi par un notaire et un clerc référents, du premier rendez-vous jusqu’à la signature authentique.'}
+            </p>
           </div>
+
+          <Link
+            href="/rendez-vous"
+            className="inline-flex items-center justify-center bg-paper hover:bg-paper-surface text-ink px-8 py-4 rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors whitespace-nowrap shrink-0"
+          >
+            {isEn ? 'Request an appointment' : 'Prendre rendez-vous'}
+          </Link>
         </div>
       </section>
     </div>

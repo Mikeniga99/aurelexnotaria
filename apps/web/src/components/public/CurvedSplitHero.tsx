@@ -15,44 +15,47 @@ export function CurvedSplitHero({
   imageAlt,
 }: CurvedSplitHeroProps) {
   return (
-    <section className="relative min-h-[380px] lg:min-h-[440px] flex flex-col pt-[68px] lg:pt-[72px] bg-[#1D3E82] overflow-hidden">
-      <div className="relative flex-1 flex flex-col lg:flex-row items-stretch">
-        {/* Image à droite */}
-        <div className="relative order-2 lg:order-none min-h-[260px] lg:min-h-0 lg:h-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%] z-0">
-          <Image
-            src={imageSrc}
-            alt={imageAlt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 54vw"
-            className="object-cover object-center"
-            priority
-          />
-        </div>
-
-        {/* Panneau bleu gauche avec courbe organique qui recouvre une partie de l'image */}
-        <div className="relative order-1 lg:order-none z-10 w-full lg:w-[50%] bg-[#1D3E82] flex items-center">
-          <div className="w-full max-w-[680px] lg:ml-auto px-5 sm:px-8 lg:pl-12 lg:pr-8 py-12 lg:py-16 space-y-5">
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.14] tracking-tight">
+    <section className="relative flex flex-col pt-[68px] lg:pt-[72px] bg-ink overflow-hidden">
+      <div className="relative grid grid-cols-1 lg:grid-cols-12 min-h-[380px] lg:min-h-[460px]">
+        {/* Colonne éditoriale — encre profonde & filet laiton */}
+        <div className="relative z-10 lg:col-span-6 flex items-center bg-ink">
+          <div className="w-full max-w-[640px] lg:ml-auto px-6 sm:px-10 lg:pl-12 lg:pr-14 py-14 sm:py-16 lg:py-20">
+            <div className="w-12 h-[1px] bg-brass mb-7" aria-hidden="true" />
+            <h1 className="font-serif text-[36px] sm:text-[44px] lg:text-[52px] font-normal text-paper leading-[1.08] tracking-[-0.01em]">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl">
+              <p className="mt-6 text-[15px] sm:text-[16px] text-paper/75 leading-[1.7] max-w-[46ch] font-light">
                 {subtitle}
               </p>
             )}
           </div>
+        </div>
 
-          {/* Courbe vectorielle nette côté droit (desktop) */}
-          <svg
-            className="hidden lg:block absolute top-0 bottom-0 left-full h-full w-28 xl:w-36 -ml-px pointer-events-none text-[#1D3E82]"
-            viewBox="0 0 120 400"
-            preserveAspectRatio="none"
+        {/* Colonne photographique — cadrage architectural net */}
+        <div className="relative lg:col-span-6 min-h-[280px] sm:min-h-[340px] lg:min-h-full bg-ink-deep lg:border-l lg:border-white/10 overflow-hidden">
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-[center_22%]"
+            priority
+          />
+          {/* Voile de transition discret à la jonction */}
+          <div
+            className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-ink/45 to-transparent pointer-events-none"
             aria-hidden="true"
-          >
-            <path d="M0,0 C115,85 115,315 0,400 L0,0 Z" fill="currentColor" />
-          </svg>
+          />
+          <div
+            className="lg:hidden absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink/50 to-transparent pointer-events-none"
+            aria-hidden="true"
+          />
         </div>
       </div>
+
+      {/* Filet signature bordeaux 2px en base de section */}
+      <div className="h-[2px] w-full bg-accent" aria-hidden="true" />
     </section>
   );
 }

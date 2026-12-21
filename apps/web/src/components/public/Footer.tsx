@@ -159,33 +159,40 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="flex items-center gap-5 mt-6">
-              {socials.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="text-paper/45 hover:text-paper transition-colors"
-                  >
-                    <Icon className="w-4 h-4" />
-                  </a>
-                );
-              })}
-              <a
-                href="https://x.com/Notaires_CSN"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X"
-                className="text-paper/45 hover:text-paper transition-colors"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
+            <div className="mt-6 pt-5 border-t border-white/10">
+              <div className={`${labelClass} mb-3`}>
+                {locale === 'en' ? 'Follow us' : 'Nous suivre'}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {socials.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      title={social.label}
+                      className="w-11 h-11 inline-flex items-center justify-center rounded-[2px] border border-white/15 bg-white/[0.03] text-paper/65 hover:text-paper hover:border-white/35 hover:bg-white/[0.08] transition-colors"
+                    >
+                      <Icon className="w-[29px] h-[29px]" strokeWidth={1.6} />
+                    </a>
+                  );
+                })}
+                <a
+                  href="https://x.com/Notaires_CSN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
+                  title="X"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded-[2px] border border-white/15 bg-white/[0.03] text-paper/65 hover:text-paper hover:border-white/35 hover:bg-white/[0.08] transition-colors"
+                >
+                  <svg className="w-[24px] h-[24px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
 

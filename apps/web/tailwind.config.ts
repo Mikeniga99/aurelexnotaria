@@ -94,7 +94,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-serif)', '"Instrument Serif"', 'Georgia', 'serif'],
+        serif: ['var(--font-serif)', '"Libre Caslon Display"', 'Georgia', 'serif'],
         sans: ['var(--font-sans)', '"Manrope"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {

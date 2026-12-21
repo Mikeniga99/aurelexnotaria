@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { Instrument_Serif, Manrope, Cinzel } from 'next/font/google';
+import { Libre_Caslon_Display, Manrope, Cinzel } from 'next/font/google';
 import './globals.css';
 
-const instrumentSerif = Instrument_Serif({
+const libreCaslonDisplay = Libre_Caslon_Display({
   subsets: ['latin'],
   weight: '400',
-  style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
 });
@@ -70,7 +69,7 @@ export default async function RootLayout({
   const lang = localeHeader === 'en' ? 'en' : 'fr';
 
   return (
-    <html lang={lang} className={`scroll-smooth ${instrumentSerif.variable} ${manrope.variable} ${cinzel.variable}`}>
+    <html lang={lang} className={`scroll-smooth ${libreCaslonDisplay.variable} ${manrope.variable} ${cinzel.variable}`}>
       <body className="min-h-screen bg-paper text-ink antialiased flex flex-col font-sans">
         {children}
       </body>

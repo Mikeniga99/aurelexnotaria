@@ -139,9 +139,21 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const hasDarkHero =
+    pathname === '/' ||
+    pathname === '/etude' ||
+    pathname === '/equipe' ||
+    pathname === '/actualites' ||
+    pathname === '/rendez-vous' ||
+    pathname.startsWith('/expertises/') ||
+    pathname.startsWith('/outils/');
+
+  const isTransparent = hasDarkHero && !scrolled && !mobileMenuOpen;
 
   const navLinks = [
     { key: 'home', href: '/', labelFr: 'Accueil', labelEn: 'Home' },
@@ -153,6 +165,7 @@ export function Navbar() {
       dropdownItems: expertiseItems,
     },
     { key: 'actualites', href: '/actualites', labelFr: 'Actualités', labelEn: 'News' },
+    { key: 'equipe', href: '/equipe', labelFr: 'Équipe', labelEn: 'Team' },
     {
       key: 'outils-et-tarifs',
       href: '/outils',
@@ -177,16 +190,18 @@ export function Navbar() {
     'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-[12px] font-medium transition-all duration-150';
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 text-ink">
+    <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${isTransparent ? 'text-white' : 'text-ink'}`}>
       <div
-        className={`bg-white/85 backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-200 border-b border-ink/10 ${
-          scrolled
-            ? 'shadow-[inset_0_1px_0_rgba(255,255,255,1),0_12px_32px_-8px_rgba(14,34,68,0.16)]'
-            : 'shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_24px_-6px_rgba(14,34,68,0.10)]'
+        className={`transition-all duration-300 ${
+          isTransparent
+            ? 'bg-transparent'
+            : scrolled
+              ? 'bg-white/95 backdrop-blur-xl backdrop-saturate-150 border-b border-ink/10 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_12px_32px_-8px_rgba(14,34,68,0.16)]'
+              : 'bg-white/85 backdrop-blur-xl backdrop-saturate-150 border-b border-ink/10 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_24px_-6px_rgba(14,34,68,0.10)]'
         }`}
       >
         <div
-          className={`max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4 transition-[padding] duration-200 ${
+          className={`max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4 transition-[padding] duration-300 ${
             scrolled ? 'py-2.5' : 'py-3.5'
           }`}
         >
@@ -198,7 +213,11 @@ export function Navbar() {
               className="flex items-center gap-3 shrink-0 group"
               title="Accueil Aurelex Notaires"
             >
-              <span className="relative w-12 h-12 sm:w-14 sm:h-12 rounded-lg overflow-hidden bg-ink shrink-0">
+              <span
+                className={`relative w-12 h-12 sm:w-14 sm:h-12 rounded-lg overflow-hidden shrink-0 transition-colors duration-300 ${
+                  isTransparent ? 'bg-transparent' : 'bg-ink'
+                }`}
+              >
                 <Image
                   src="/images/logo-blanc-notaires-de-france.png"
                   alt="Notaires de France — Aurelex Notaires"
@@ -208,10 +227,18 @@ export function Navbar() {
                 />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-logo text-[22px] sm:text-[24px] font-semibold tracking-[0.08em] text-ink">
+                <span
+                  className={`font-logo text-[22px] sm:text-[24px] font-semibold tracking-[0.08em] transition-colors duration-300 ${
+                    isTransparent ? 'text-white' : 'text-ink'
+                  }`}
+                >
                   Aurelex
                 </span>
-                <span className="mt-1 flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.34em] text-ink/65">
+                <span
+                  className={`mt-1 flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.34em] transition-colors duration-300 ${
+                    isTransparent ? 'text-white/75' : 'text-ink/65'
+                  }`}
+                >
                   <span className="w-3.5 h-[1px] bg-brass" aria-hidden="true" />
                   <span>Notaires</span>
                 </span>
@@ -252,9 +279,13 @@ export function Navbar() {
                       aria-current={isActive ? 'page' : undefined}
                       aria-expanded={isOpen}
                       className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-bold text-[12px] xl:text-[13px] tracking-wider uppercase transition-all duration-200 ${
-                        isOpen || isActive
-                          ? 'bg-[#031b38] text-white shadow-sm'
-                          : 'text-ink/85 hover:text-white hover:bg-[#031b38]'
+                        isTransparent
+                          ? isOpen || isActive
+                            ? 'bg-white/15 text-white'
+                            : 'text-white/90 hover:text-white hover:bg-white/15'
+                          : isOpen || isActive
+                            ? 'bg-[#031b38] text-white shadow-sm'
+                            : 'text-ink/85 hover:text-white hover:bg-[#031b38]'
                       }`}
                     >
                       <span>{label.toUpperCase()}</span>
@@ -303,9 +334,13 @@ export function Navbar() {
                   onClick={handleNavClick(link.href)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`inline-flex items-center px-3.5 py-2 rounded-lg font-bold text-[12px] xl:text-[13px] tracking-wider uppercase transition-all duration-200 ${
-                    isActive
-                      ? 'bg-[#031b38] text-white shadow-sm'
-                      : 'text-ink/85 hover:text-white hover:bg-[#031b38]'
+                    isTransparent
+                      ? isActive
+                        ? 'bg-white/15 text-white'
+                        : 'text-white/90 hover:text-white hover:bg-white/15'
+                      : isActive
+                        ? 'bg-[#031b38] text-white shadow-sm'
+                        : 'text-ink/85 hover:text-white hover:bg-[#031b38]'
                   }`}
                 >
                   {label.toUpperCase()}
@@ -322,7 +357,9 @@ export function Navbar() {
                 {isAdmin && (
                   <a
                     href="/admin"
-                    className={`${actionBase} text-ink/75 hover:text-ink`}
+                    className={`${actionBase} ${
+                      isTransparent ? 'text-white/85 hover:text-white' : 'text-ink/75 hover:text-ink'
+                    }`}
                     title={t('admin')}
                   >
                     <LayoutDashboard className="w-3.5 h-3.5" />
@@ -331,7 +368,11 @@ export function Navbar() {
                 )}
                 <a
                   href={`/espace-client?lang=${locale}`}
-                  className={`${actionBase} border border-ink/15 bg-white/60 text-ink hover:border-ink/30 hover:bg-white`}
+                  className={`${actionBase} ${
+                    isTransparent
+                      ? 'border border-white/30 bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm'
+                      : 'border border-ink/15 bg-white/60 text-ink hover:border-ink/30 hover:bg-white'
+                  }`}
                   title={t('mySpace')}
                 >
                   <User className="w-3.5 h-3.5" />
@@ -342,7 +383,9 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className={`${actionBase} text-ink/55 hover:text-ink`}
+                  className={`${actionBase} ${
+                    isTransparent ? 'text-white/75 hover:text-white' : 'text-ink/55 hover:text-ink'
+                  }`}
                   title={t('logout')}
                 >
                   <LogOut className="w-3.5 h-3.5" />
@@ -351,20 +394,28 @@ export function Navbar() {
             ) : sessionChecked && !sessionUser ? (
               <a
                 href={`/admin/login?mode=login&lang=${locale}`}
-                className={`${actionBase} bg-info text-white hover:bg-ink shadow-sm`}
+                className={`${actionBase} ${
+                  isTransparent
+                    ? 'bg-white/15 border border-white/30 text-white hover:bg-white/25 backdrop-blur-sm'
+                    : 'bg-info text-white hover:bg-ink shadow-sm'
+                }`}
                 title={t('login')}
               >
                 <User className="w-3.5 h-3.5" />
                 <span>{t('login')}</span>
               </a>
             ) : (
-              <span className="h-9 w-24 rounded-lg border border-ink/10" aria-hidden="true" />
+              <span className="h-9 w-24 opacity-0 pointer-events-none" aria-hidden="true" />
             )}
 
             <button
               type="button"
               onClick={handleLocaleSwitch}
-              className="h-9 px-3 rounded-lg border border-ink/15 bg-white/60 text-[11px] font-semibold tracking-[0.12em] uppercase text-ink/75 hover:text-ink hover:border-ink/30 hover:bg-white transition-all"
+              className={`h-9 px-3 rounded-lg border text-[11px] font-semibold tracking-[0.12em] uppercase transition-all ${
+                isTransparent
+                  ? 'border-white/30 bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm'
+                  : 'border-ink/15 bg-white/60 text-ink/75 hover:text-ink hover:border-ink/30 hover:bg-white'
+              }`}
               title={locale === 'fr' ? 'Switch to English' : 'Passer en français'}
             >
               {nextLocale}
@@ -376,7 +427,11 @@ export function Navbar() {
             <button
               type="button"
               onClick={handleLocaleSwitch}
-              className="h-9 px-3 rounded-lg border border-ink/15 bg-white/60 text-[11px] font-semibold tracking-[0.12em] uppercase text-ink/80"
+              className={`h-9 px-3 rounded-lg border text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+                isTransparent
+                  ? 'border-white/30 bg-white/10 text-white backdrop-blur-sm'
+                  : 'border-ink/15 bg-white/60 text-ink/80'
+              }`}
               title={locale === 'fr' ? 'Switch to English' : 'Passer en français'}
             >
               {nextLocale}
@@ -384,7 +439,11 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex items-center justify-center w-9 h-9 rounded-lg border border-ink/15 bg-white/60 text-ink hover:border-ink/30 transition-colors"
+              className={`flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
+                isTransparent
+                  ? 'border-white/30 bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm'
+                  : 'border-ink/15 bg-white/60 text-ink hover:border-ink/30'
+              }`}
               aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={mobileMenuOpen}
             >
